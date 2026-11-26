@@ -584,6 +584,13 @@ def main():
             name = write_icon(app["words"])
         if name not in app_drawables:
             app_drawables.append(name)
+        # "alt": glifos alternativos. Solo van al selector (categoría "ilo", junto al principal).
+        # NO se repite el componente en appfilter.xml: unos launchers usan la primera coincidencia
+        # y otros (Lawnchair) la última, así que el icono cambiaría según el launcher.
+        for alt in app.get("alt", []):
+            n = write_icon(alt)
+            if n not in app_drawables:
+                app_drawables.append(n)
         for comp in app["components"]:
             if comp in seen:
                 raise SystemExit(f"Componente duplicado: {comp}")

@@ -5,6 +5,8 @@ An icon pack that writes your apps in sitelen pona, the script of the toki pona 
 • Glyph editor with colours, stroke weight and SVG/PNG export
 • Home screen shortcuts with any glyph, for any launcher
 
+You need a launcher that supports icon packs, such as Niagara, Nova, Lawnchair, Smart Launcher, Kvaesitso or ADW. Many built-in launchers, like the Pixel Launcher, don't support them.
+
 No ads, no tracking, no internet permission.
 
 Glyphs from the Fairfax HD font by Kreative Software (Open Font License). Open source, MIT License.

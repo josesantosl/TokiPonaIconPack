@@ -10,7 +10,8 @@
     ]},
     { "label": "payments", "words": "mani", "packages": [
       "com.google.android.apps.walletnfcrel", "com.samsung.android.spay", "com.paypal.android.p2pmobile",
-      "com.venmo", "com.squareup.cash"
+      "com.venmo", "com.squareup.cash",
+      "com.huawei.wallet", "com.hihonor.wallet"
     ]},
     { "label": "crypto", "words": "mani", "packages": [
       "com.binance.dev", "com.coinbase.android", "com.kraken.trade", "com.kraken.pay.app"
@@ -18,7 +19,7 @@
     { "label": "email", "words": "toki", "packages": [
       "com.google.android.gm", "com.microsoft.office.outlook", "com.yahoo.mobile.client.android.mail",
       "com.readdle.spark", "eu.faircode.email", "net.thunderbird.android", "com.fsck.k9",
-      "com.samsung.android.email.provider"
+      "com.samsung.android.email.provider", "com.huawei.email", "com.hihonor.email", "com.huawei.petalmail"
     ]},
     { "label": "messaging", "words": "toki", "packages": [
       "com.whatsapp", "com.whatsapp.w4b", "com.facebook.orca", "com.viber.voip", "jp.naver.line.android",
@@ -38,15 +39,24 @@
       "com.google.android.youtube", "com.netflix.mediaclient", "com.amazon.avod.thirdpartyclient",
       "com.disney.disneyplus", "com.hbo.hbonow", "com.wbd.stream", "com.crunchyroll.crunchyroid",
       "com.plexapp.android", "org.jellyfin.mobile", "org.videolan.vlc", "org.schabi.newpipe",
-      "tv.twitch.android.app", "com.kick.mobile"
+      "tv.twitch.android.app", "com.kick.mobile",
+      "com.samsung.android.video", "com.samsung.android.videolist", "com.miui.videoplayer", "com.huawei.himovie"
     ]},
     { "label": "music", "words": "kalama musi", "packages": [
       "com.spotify.music", "com.google.android.apps.youtube.music", "deezer.android.app",
       "com.soundcloud.android", "com.apple.android.music", "com.aspiro.tidal", "com.amazon.mp3",
-      "com.shazam.android"
+      "com.shazam.android",
+      "com.sec.android.app.music", "com.miui.player", "com.huawei.music", "com.hihonor.hnmusicplayer"
     ]},
     { "label": "podcasts", "words": "kalama", "packages": [
       "de.danoeh.antennapod", "au.com.shiftyjelly.pocketcasts"
+    ]},
+    { "label": "radio", "words": "kalama", "packages": [
+      "com.sec.android.app.fm", "com.miui.fm", "com.huawei.android.FMRadio", "com.hihonor.android.fmradio"
+    ]},
+    { "label": "app stores", "words": "esun", "packages": [
+      "com.sec.android.app.samsungapps", "com.xiaomi.mipicks", "com.xiaomi.market", "com.huawei.appmarket",
+      "com.hihonor.appmarket"
     ]},
     { "label": "shopping", "words": "esun", "packages": [
       "com.amazon.mShop.android.shopping", "com.alibaba.aliexpresshd", "com.ebay.mobile",
@@ -77,13 +87,16 @@
     { "label": "browsers", "words": "linluwi", "packages": [
       "com.android.chrome", "com.brave.browser", "com.microsoft.emmx", "com.opera.browser",
       "com.sec.android.app.sbrowser", "com.vivaldi.browser", "org.torproject.torbrowser",
-      "org.mozilla.firefox", "com.duckduckgo.mobile.android", "org.mozilla.focus"
+      "org.mozilla.firefox", "com.duckduckgo.mobile.android", "org.mozilla.focus",
+      "com.mi.globalbrowser", "com.mi.globalbrowser.mini", "com.huawei.browser", "com.sec.android.app.sbrowser.lite"
     ], "components": [
       "org.mozilla.firefox/org.mozilla.fenix.HomeActivity"
     ]},
     { "label": "notes", "words": "lipu", "packages": [
       "com.google.android.keep", "notion.id", "md.obsidian", "com.evernote", "com.microsoft.office.onenote",
-      "net.cozic.joplin", "com.standardnotes", "org.fossify.notes"
+      "net.cozic.joplin", "com.standardnotes", "org.fossify.notes",
+      "com.samsung.android.app.notes", "com.samsung.android.app.memo", "com.miui.notes", "com.huawei.notepad",
+      "com.huawei.hinote", "com.hihonor.notepad"
     ]},
     { "label": "tasks", "words": "pali", "packages": [
       "com.todoist", "com.microsoft.todos", "com.google.android.apps.tasks", "com.ticktick.task"
@@ -98,7 +111,8 @@
     ]},
     { "label": "ai assistants", "words": "sona", "packages": [
       "com.openai.chatgpt", "com.google.android.apps.bard", "com.anthropic.claude",
-      "ai.perplexity.app.android", "com.microsoft.copilot", "ai.mistral.chat", "com.deepseek.chat"
+      "ai.perplexity.app.android", "com.microsoft.copilot", "ai.mistral.chat", "com.deepseek.chat",
+      "com.samsung.android.bixby.agent", "com.huawei.vassistant"
     ], "components": [
       "com.anthropic.claude/com.anthropic.claude.mainactivity.MainActivity"
     ]},
@@ -115,34 +129,53 @@
       "com.google.android.apps.magazines", "com.devhd.feedly", "flipboard.app", "com.innologica.inoreader",
       "bbc.mobile.news.ww"
     ]},
-    { "label": "cloud storage", "words": "poki", "packages": [
+    { "label": "cloud storage", "words": "poki linluwi", "packages": [
       "com.dropbox.android", "com.microsoft.skydrive", "me.proton.android.drive", "com.nextcloud.client",
-      "mega.privacy.android.app", "com.google.android.apps.docs"
+      "mega.privacy.android.app", "com.google.android.apps.docs", "com.samsung.android.scloud"
     ]},
     { "label": "photos", "words": "sitelen", "packages": [
       "com.google.android.apps.photos", "com.adobe.lrmobile", "com.niksoftware.snapseed", "com.vsco.cam",
       "com.picsart.studio", "org.fossify.gallery"
     ]},
     { "label": "weather", "words": "suno", "packages": [
-      "uk.co.openweather", "com.accuweather.android", "com.weather.Weather", "org.breezyweather"
+      "uk.co.openweather", "com.accuweather.android", "com.weather.Weather", "org.breezyweather",
+      "com.sec.android.daemonapp", "com.miui.weather2", "com.huawei.android.totemweather",
+      "com.huawei.android.totemweatherapp", "com.hihonor.android.totemweather"
     ]},
     { "label": "health", "words": "sijelo", "packages": [
       "com.strava", "com.google.android.apps.fitness", "com.sec.android.app.shealth",
-      "com.fitbit.FitbitMobile", "com.myfitnesspal.android"
+      "com.fitbit.FitbitMobile", "com.myfitnesspal.android",
+      "com.huawei.health", "com.hihonor.health", "com.mi.health", "com.xiaomi.wearable"
     ]},
     { "label": "carriers", "words": "linja", "packages": [
       "it.iliad", "com.orange.orangeetmoi", "com.claro.miclaro", "it.fastweb.myfastweb"
     ]},
     { "label": "smart home", "words": "tomo", "packages": [
       "com.tuya.smartlife", "com.philips.lighting.hue2", "com.tplink.iot",
-      "io.homeassistant.companion.android", "com.google.android.apps.chromecast.app"
+      "io.homeassistant.companion.android", "com.google.android.apps.chromecast.app",
+      "com.samsung.android.oneconnect", "com.xiaomi.smarthome", "com.huawei.smarthome"
+    ]},
+    { "label": "device care", "words": "awen", "packages": [
+      "com.miui.securitycenter", "com.huawei.systemmanager", "com.samsung.android.app.sprotect"
+    ]},
+    { "label": "themes", "words": "kule", "packages": [
+      "com.android.thememanager", "com.huawei.android.thememanager", "com.hihonor.android.thememanager",
+      "com.samsung.android.themestore"
+    ]},
+    { "label": "compass", "words": "ijo+nasin", "packages": [
+      "com.miui.compass", "com.huawei.compass", "com.hihonor.compass"
     ]},
     { "label": "keyboards", "words": "ilo nimi", "packages": [
       "com.google.android.inputmethod.latin", "com.touchtype.swiftkey", "org.futo.inputmethod.latin",
       "helium314.keyboard", "org.fossify.keyboard", "com.tavultesoft.kmapro"
     ]},
     { "label": "launchers", "words": "tomo", "packages": [
-      "bitpit.launcher", "com.teslacoilsw.launcher", "app.lawnchair", "app.prolauncher"
+      "bitpit.launcher", "com.teslacoilsw.launcher", "app.lawnchair", "app.prolauncher",
+      "ginlemon.flowerfree", "ginlemon.flowerpro", "de.mm20.launcher2.release",
+      "org.adw.launcher", "org.adwfreak.launcher", "com.mi.android.globallauncher",
+      "com.mi.android.go.globallauncher"
+    ], "components": [
+      "de.mm20.launcher2.release/de.mm20.launcher2.ui.launcher.LauncherActivity"
     ]},
     { "label": "terminal", "words": "ilo", "packages": [
       "com.termux", "com.server.auditor.ssh.client", "org.connectbot"

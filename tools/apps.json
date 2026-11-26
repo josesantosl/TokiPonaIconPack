@@ -1,67 +1,142 @@
 {
-  "_comment": "Specific glyphs for specific apps. They always win over the generic glyph of their category (tools/categories.json). words: 'toki' | 'sewi1' or 'sewi:1' (variant) | 'ilo tenpo' (automatic: the second word goes inside if the first has a hollow, otherwise stacked with the first word at the bottom) | 'jan^pona' (force stacking) | 'pilin+pona' (force nesting). Run tools/generate_icons.py after editing.",
+  "_comment": "Specific glyphs for specific apps. They always win over the generic glyph of their category (tools/categories.json). words: 'toki' | 'sewi1' or 'sewi:1' (variant) | 'ilo tenpo' (automatic: the second word goes inside if the first has a hollow, otherwise stacked with the first word at the bottom) | 'jan^pona' (force stacking) | 'pilin+pona' (force nesting). Optional alt: ['ilo sitelen'] = alternative glyphs, listed next to the main one in the launcher's icon picker (not in appfilter: launchers disagree on which duplicate wins). Run tools/generate_icons.py after editing.",
   "icons": [
     { "label": "Phone", "words": "ilo toki", "components": [
       "com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity",
       "com.android.dialer/com.android.dialer.main.impl.MainActivity",
       "com.android.dialer/com.android.dialer.DialtactsActivity",
-      "com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity"
+      "com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity",
+      "com.samsung.android.contacts/com.android.dialer.DialtactsActivity",
+      "com.sec.android.app.dialertab/com.sec.android.app.dialertab.DialerTabActivity",
+      "com.android.contacts/com.android.contacts.activities.TwelveKeyDialer",
+      "com.huawei.contacts/com.android.contacts.activities.DialtactsActivity",
+      "com.huawei.android.dialer/com.huawei.android.dialer.TwelveKeyDialer",
+      "com.hihonor.contacts/com.android.contacts.activities.DialtactsActivity"
     ]},
     { "label": "SMS", "words": "nimi", "components": [
       "com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity",
       "com.android.messaging/com.android.messaging.ui.conversationlist.ConversationListActivity",
-      "com.samsung.android.messaging/com.android.mms.ui.ConversationComposer"
+      "com.samsung.android.messaging/com.android.mms.ui.ConversationComposer",
+      "com.samsung.android.messaging/com.samsung.android.messaging.ui.ConversationList",
+      "com.samsung.android.messaging/com.samsung.android.messaging.ui.ConversationListActivity",
+      "com.android.mms/com.android.mms.ui.MmsTabActivity",
+      "com.android.mms/com.android.mms.ui.ConversationList",
+      "com.hihonor.mms/com.android.mms.ui.ConversationList"
     ]},
     { "label": "Contacts", "words": "jan", "components": [
       "com.google.android.contacts/com.android.contacts.activities.PeopleActivity",
-      "com.android.contacts/com.android.contacts.activities.PeopleActivity"
+      "com.android.contacts/com.android.contacts.activities.PeopleActivity",
+      "com.samsung.android.contacts/com.android.contacts.activities.PeopleActivity",
+      "com.samsung.android.contacts/com.samsung.android.contacts.contactslist.PeopleActivity",
+      "com.samsung.android.app.contacts/com.samsung.android.contacts.contactslist.PeopleActivity",
+      "com.huawei.contacts/com.android.contacts.activities.PeopleActivity",
+      "com.hihonor.contacts/com.android.contacts.activities.PeopleActivity"
     ]},
-    { "label": "Camera", "words": "ilo sitelen", "components": [
+    { "label": "Camera", "words": "sitelen", "alt": ["ilo sitelen"], "components": [
       "com.google.android.GoogleCamera/com.android.camera.CameraLauncher",
       "com.android.camera2/com.android.camera.CameraLauncher",
       "org.lineageos.aperture/org.lineageos.aperture.CameraLauncher",
       "com.sec.android.app.camera/com.sec.android.app.camera.Camera",
       "com.fp5.camera/com.android.camera.CameraLauncher",
-      "org.fossify.camera/org.fossify.camera.activities.SplashActivity.Grey_black"
+      "org.fossify.camera/org.fossify.camera.activities.SplashActivity.Grey_black",
+      "com.android.camera/com.android.camera.Camera",
+      "com.miui.camera/com.miui.camera.Camera",
+      "com.huawei.camera/com.huawei.camera",
+      "com.hihonor.camera/com.hihonor.camera"
     ]},
     { "label": "Gallery", "words": "sitelen", "components": [
       "com.android.gallery3d/com.android.gallery3d.app.GalleryActivity",
-      "com.sec.android.gallery3d/com.sec.android.gallery3d.app.GalleryActivity"
+      "com.sec.android.gallery3d/com.sec.android.gallery3d.app.GalleryActivity",
+      "com.sec.android.gallery3d/com.sec.android.gallery3d.app.Gallery",
+      "com.sec.android.gallery3d/com.sec.android.gallery3d.app.GalleryOpaqueActivity",
+      "com.sec.android.gallery3d/com.samsung.android.gallery.app.activity.GalleryActivity",
+      "com.miui.gallery/com.miui.gallery.activity.HomePageActivity",
+      "com.miui.gallery/com.miui.gallery.app.Gallery",
+      "com.miui.gallery/com.miui.gallery.MainActivity",
+      "com.huawei.photos/com.huawei.gallery.app.GalleryMain",
+      "com.hihonor.photos/com.hihonor.gallery.app.GalleryMain",
+      "com.hihonor.photos/com.huawei.gallery.app.GalleryMain"
     ]},
     { "label": "Settings", "words": "ilo", "components": [
-      "com.android.settings/com.android.settings.Settings"
+      "com.android.settings/com.android.settings.Settings",
+      "com.android.settings/com.android.settings.MainSettings",
+      "com.android.settings/com.android.settings.HWSettings"
     ]},
     { "label": "Clock", "words": "tenpo", "components": [
       "com.google.android.deskclock/com.android.deskclock.DeskClock",
       "com.android.deskclock/com.android.deskclock.DeskClock",
-      "com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage"
+      "com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage",
+      "com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.common.activity.ClockPackage",
+      "com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.TabletClockPackage",
+      "com.android.deskclock/com.android.deskclock.DeskClockTabActivity",
+      "com.android.deskclock/com.android.deskclock.AlarmsMainActivity",
+      "com.huawei.deskclock/com.android.deskclock.AlarmsMainActivity",
+      "com.hihonor.deskclock/com.android.deskclock.AlarmsMainActivity"
     ]},
     { "label": "Calendar", "words": "tenpo", "components": [
       "com.google.android.calendar/com.android.calendar.AllInOneActivity",
       "com.android.calendar/com.android.calendar.AllInOneActivity",
-      "com.samsung.android.calendar/com.android.calendar.AllInOneActivity"
+      "com.samsung.android.calendar/com.android.calendar.AllInOneActivity",
+      "com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity",
+      "com.xiaomi.calendar/com.android.calendar.homepage.AllInOneActivity",
+      "com.android.calendar/com.android.calendar.homepage.AllInOneActivity",
+      "com.huawei.calendar/com.android.calendar.AllInOneActivity",
+      "com.hihonor.calendar/com.android.calendar.AllInOneActivity"
     ]},
     { "label": "Calculator", "words": "nanpa", "components": [
       "com.google.android.calculator/com.android.calculator2.Calculator",
       "com.android.calculator2/com.android.calculator2.Calculator",
-      "com.sec.android.app.popupcalculator/com.sec.android.app.popupcalculator.Calculator"
+      "com.sec.android.app.popupcalculator/com.sec.android.app.popupcalculator.Calculator",
+      "com.sec.android.app.calculator/com.sec.android.app.calculator.Calculator",
+      "com.miui.calculator/com.miui.calculator.cal.CalculatorActivity",
+      "com.miui.calculator/com.miui.calculator.cal.NormalCalculatorActivity",
+      "com.miui.calculator/com.miui.calculator.MainActivity",
+      "com.miui.calculator.go/com.miui.calculator.cal.CalculatorActivity",
+      "com.huawei.calculator/com.huawei.calculator.Calculator",
+      "com.hihonor.calculator/com.hihonor.calculator.Calculator",
+      "com.hihonor.calculator/com.huawei.calculator.Calculator"
     ]},
     { "label": "Files", "words": "poki", "components": [
       "com.google.android.apps.nbu.files/com.google.android.apps.nbu.files.home.HomeActivity",
       "com.android.documentsui/com.android.documentsui.LauncherActivity",
-      "org.fossify.filemanager/org.fossify.filemanager.activities.SplashActivity.Grey_black"
+      "com.google.android.documentsui/com.android.documentsui.LauncherActivity",
+      "org.fossify.filemanager/org.fossify.filemanager.activities.SplashActivity.Grey_black",
+      "com.sec.android.app.myfiles/com.sec.android.app.myfiles.common.MainActivity",
+      "com.sec.android.app.myfiles/com.sec.android.app.myfiles.MainActivity",
+      "com.sec.android.app.myfiles/com.sec.android.app.myfiles.external.ui.MainActivity",
+      "com.sec.android.app.myfiles/com.sec.android.app.myfiles.external.ui.LaunchActivity",
+      "com.sec.android.app.myfiles/com.sec.android.app.myfiles.ui.MainActivity",
+      "com.sec.android.app.myfiles/com.sec.android.app.myfiles.ui.ForMyFilesAppIconInHomeScreenActivity",
+      "com.mi.android.globalFileexplorer/com.android.fileexplorer.FileExplorerTabActivity",
+      "com.mi.android.globalFileexplorer/com.android.fileexplorer.MainActivity",
+      "com.android.fileexplorer/com.android.fileexplorer.FileExplorerTabActivity",
+      "com.huawei.hidisk/com.huawei.hidisk.filemanager.FileManager",
+      "com.huawei.hidisk/com.huawei.hidisk.Main",
+      "com.hihonor.filemanager/com.hihonor.honorcloud.filemanager.FileManager",
+      "com.hihonor.filemanager/com.hihonor.filemanager.common.view.activity.SplashActivity"
     ]},
-    { "label": "Google Drive", "words": "poki", "components": [
+    { "label": "SIM Toolkit", "words": "linja", "components": [
+      "com.android.stk/com.android.stk.StkMain"
+    ]},
+    { "label": "Google Drive", "words": "poki linluwi", "components": [
       "com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity"
     ]},
     { "label": "Recorder", "words": "kute", "components": [
-      "com.google.android.apps.recorder/com.google.android.apps.recorder.ui.main.MainActivity"
+      "com.google.android.apps.recorder/com.google.android.apps.recorder.ui.main.MainActivity",
+      "com.sec.android.app.voicenote/com.sec.android.app.voicenote.main.VNMainActivity",
+      "com.sec.android.app.voicerecorder/com.sec.android.app.voicerecorder.VoiceRecorderMainActivity",
+      "com.android.soundrecorder/com.android.soundrecorder.SoundRecorder",
+      "com.huawei.soundrecorder/com.android.soundrecorder.RecordListActivity",
+      "com.hihonor.soundrecorder/com.android.soundrecorder.RecordListActivity"
     ]},
     { "label": "Google", "words": "alasa", "components": [
       "com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity"
     ]},
     { "label": "Translate", "words": "toki ante", "components": [
-      "com.google.android.apps.translate/com.google.android.apps.translate.TranslateActivity"
+      "com.google.android.apps.translate/com.google.android.apps.translate.TranslateActivity",
+      "com.sec.android.app.translator/com.sec.android.app.translator.MainActivity",
+      "com.samsung.android.app.interpreter/com.samsung.android.app.interpreter.interpretation.view.InterpretationLauncherActivity",
+      "com.hihonor.magictranslate/com.hihonor.magictranslate.facetoface.ui.activity.FaceToFaceMainActivity"
     ]},
     { "label": "Play Store", "words": "esun", "components": [
       "com.android.vending/com.android.vending.AssetBrowserActivity"
@@ -117,13 +192,13 @@
 
     { "label": "Toki Pona Icon Pack", "words": "toki pona", "components": ["com.pepesantos.tokiponaiconpack/com.pepesantos.tokiponaiconpack.MainActivity"]},
     { "label": "Scontrino", "words": "lipu mani", "components": ["com.pepesantos.scontrino/com.pepesantos.scontrino.MainActivity", "com.pepesantos.scontrino/com.pepesantos.scontrino.LauncherDark"]},
-    { "label": "Compass", "words": "nasin", "components": ["app.chompass/app.chompass.LauncherGraphite"]},
+    { "label": "Compass", "words": "ijo+nasin", "components": ["app.chompass/app.chompass.LauncherGraphite"]},
     { "label": "Organic Maps", "words": "ma", "components": ["app.organicmaps/app.organicmaps.DownloadResourcesActivity"]},
     { "label": "Bitpit Launcher", "words": "tomo", "components": ["bitpit.launcher/bitpit.launcher.ui.HomeActivity"]},
     { "label": "Minimal Detox Launcher", "words": "lili", "components": ["com.minimaa.minimal.detox.launcher/com.minimaa.minimal.detox.launcher.MainActivity"]},
     { "label": "Proton Mail", "words": "toki", "components": ["ch.protonmail.android/ch.protonmail.android.RoutingActivity"]},
     { "label": "Tuta Mail", "words": "toki", "components": ["de.tutao.tutanota/de.tutao.tutanota.MainActivity"]},
-    { "label": "Proton Drive", "words": "poki", "components": ["me.proton.android.drive/me.proton.android.drive.ui.MainActivity"]},
+    { "label": "Proton Drive", "words": "poki linluwi", "components": ["me.proton.android.drive/me.proton.android.drive.ui.MainActivity"]},
     { "label": "Proton Pass", "words": "len+nimi", "components": ["proton.android.pass/proton.android.pass.ui.MainActivity"]},
     { "label": "Proton Authenticator", "words": "len+nanpa", "components": ["proton.android.authenticator/proton.android.authenticator.app.ui.MainActivity"]},
     { "label": "Bring!", "words": "esun", "components": ["ch.publisheria.bring/ch.publisheria.bring.activities.BringMainActivity"]},

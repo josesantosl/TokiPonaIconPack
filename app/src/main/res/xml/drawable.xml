@@ -5,12 +5,14 @@
     <item drawable="ilo_toki" />
     <item drawable="nimi" />
     <item drawable="jan" />
-    <item drawable="ilo_sitelen" />
     <item drawable="sitelen" />
+    <item drawable="ilo_sitelen" />
     <item drawable="ilo" />
     <item drawable="tenpo" />
     <item drawable="nanpa" />
     <item drawable="poki" />
+    <item drawable="linja" />
+    <item drawable="poki_en_linluwi" />
     <item drawable="kute" />
     <item drawable="alasa" />
     <item drawable="toki_en_ante" />
@@ -29,7 +31,7 @@
     <item drawable="sona" />
     <item drawable="toki_en_pona" />
     <item drawable="lipu_en_mani" />
-    <item drawable="nasin" />
+    <item drawable="ijo_en_nasin" />
     <item drawable="ma" />
     <item drawable="lili" />
     <item drawable="toki" />
@@ -43,7 +45,6 @@
     <item drawable="moku" />
     <item drawable="lipu" />
     <item drawable="sijelo" />
-    <item drawable="linja" />
     <item drawable="ilo_nimi" />
     <item drawable="tomo_en_sona" />
     <item drawable="linluwi" />
@@ -52,7 +53,6 @@
     <item drawable="pana" />
     <item drawable="lipu_en_musi" />
     <item drawable="mani_en_linluwi" />
-    <item drawable="kama_ilo" />
     <item drawable="tomo_en_tawa" />
     <item drawable="jan_en_toki" />
     <item drawable="pona_kalama" />
@@ -64,6 +64,7 @@
     <item drawable="kama_sona" />
     <item drawable="lipu_en_sin" />
     <item drawable="suno" />
+    <item drawable="kule" />
     <category title="nimi ale (all words)" />
     <item drawable="a" />
     <item drawable="akesi" />
@@ -230,11 +231,13 @@
     <category title="nimi tu (compounds)" />
     <item drawable="ilo_toki" />
     <item drawable="ilo_sitelen" />
+    <item drawable="poki_en_linluwi" />
     <item drawable="toki_en_ante" />
     <item drawable="tawa_musi" />
     <item drawable="toki_en_len" />
     <item drawable="toki_en_pona" />
     <item drawable="lipu_en_mani" />
+    <item drawable="ijo_en_nasin" />
     <item drawable="len_en_nimi" />
     <item drawable="len_en_nanpa" />
     <item drawable="sitelen_en_musi" />
@@ -242,7 +245,6 @@
     <item drawable="tomo_en_sona" />
     <item drawable="lipu_en_musi" />
     <item drawable="mani_en_linluwi" />
-    <item drawable="kama_ilo" />
     <item drawable="tomo_en_tawa" />
     <item drawable="jan_en_toki" />
     <item drawable="pona_kalama" />

@@ -8,66 +8,214 @@
     <item component="ComponentInfo{com.android.dialer/com.android.dialer.DialtactsActivity}" drawable="ilo_toki" />
     <!-- Phone : ilo toki -->
     <item component="ComponentInfo{com.samsung.android.dialer/com.samsung.android.dialer.DialtactsActivity}" drawable="ilo_toki" />
+    <!-- Phone : ilo toki -->
+    <item component="ComponentInfo{com.samsung.android.contacts/com.android.dialer.DialtactsActivity}" drawable="ilo_toki" />
+    <!-- Phone : ilo toki -->
+    <item component="ComponentInfo{com.sec.android.app.dialertab/com.sec.android.app.dialertab.DialerTabActivity}" drawable="ilo_toki" />
+    <!-- Phone : ilo toki -->
+    <item component="ComponentInfo{com.android.contacts/com.android.contacts.activities.TwelveKeyDialer}" drawable="ilo_toki" />
+    <!-- Phone : ilo toki -->
+    <item component="ComponentInfo{com.huawei.contacts/com.android.contacts.activities.DialtactsActivity}" drawable="ilo_toki" />
+    <!-- Phone : ilo toki -->
+    <item component="ComponentInfo{com.huawei.android.dialer/com.huawei.android.dialer.TwelveKeyDialer}" drawable="ilo_toki" />
+    <!-- Phone : ilo toki -->
+    <item component="ComponentInfo{com.hihonor.contacts/com.android.contacts.activities.DialtactsActivity}" drawable="ilo_toki" />
     <!-- SMS : nimi -->
     <item component="ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}" drawable="nimi" />
     <!-- SMS : nimi -->
     <item component="ComponentInfo{com.android.messaging/com.android.messaging.ui.conversationlist.ConversationListActivity}" drawable="nimi" />
     <!-- SMS : nimi -->
     <item component="ComponentInfo{com.samsung.android.messaging/com.android.mms.ui.ConversationComposer}" drawable="nimi" />
+    <!-- SMS : nimi -->
+    <item component="ComponentInfo{com.samsung.android.messaging/com.samsung.android.messaging.ui.ConversationList}" drawable="nimi" />
+    <!-- SMS : nimi -->
+    <item component="ComponentInfo{com.samsung.android.messaging/com.samsung.android.messaging.ui.ConversationListActivity}" drawable="nimi" />
+    <!-- SMS : nimi -->
+    <item component="ComponentInfo{com.android.mms/com.android.mms.ui.MmsTabActivity}" drawable="nimi" />
+    <!-- SMS : nimi -->
+    <item component="ComponentInfo{com.android.mms/com.android.mms.ui.ConversationList}" drawable="nimi" />
+    <!-- SMS : nimi -->
+    <item component="ComponentInfo{com.hihonor.mms/com.android.mms.ui.ConversationList}" drawable="nimi" />
     <!-- Contacts : jan -->
     <item component="ComponentInfo{com.google.android.contacts/com.android.contacts.activities.PeopleActivity}" drawable="jan" />
     <!-- Contacts : jan -->
     <item component="ComponentInfo{com.android.contacts/com.android.contacts.activities.PeopleActivity}" drawable="jan" />
-    <!-- Camera : ilo sitelen -->
-    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraLauncher}" drawable="ilo_sitelen" />
-    <!-- Camera : ilo sitelen -->
-    <item component="ComponentInfo{com.android.camera2/com.android.camera.CameraLauncher}" drawable="ilo_sitelen" />
-    <!-- Camera : ilo sitelen -->
-    <item component="ComponentInfo{org.lineageos.aperture/org.lineageos.aperture.CameraLauncher}" drawable="ilo_sitelen" />
-    <!-- Camera : ilo sitelen -->
-    <item component="ComponentInfo{com.sec.android.app.camera/com.sec.android.app.camera.Camera}" drawable="ilo_sitelen" />
-    <!-- Camera : ilo sitelen -->
-    <item component="ComponentInfo{com.fp5.camera/com.android.camera.CameraLauncher}" drawable="ilo_sitelen" />
-    <!-- Camera : ilo sitelen -->
-    <item component="ComponentInfo{org.fossify.camera/org.fossify.camera.activities.SplashActivity.Grey_black}" drawable="ilo_sitelen" />
+    <!-- Contacts : jan -->
+    <item component="ComponentInfo{com.samsung.android.contacts/com.android.contacts.activities.PeopleActivity}" drawable="jan" />
+    <!-- Contacts : jan -->
+    <item component="ComponentInfo{com.samsung.android.contacts/com.samsung.android.contacts.contactslist.PeopleActivity}" drawable="jan" />
+    <!-- Contacts : jan -->
+    <item component="ComponentInfo{com.samsung.android.app.contacts/com.samsung.android.contacts.contactslist.PeopleActivity}" drawable="jan" />
+    <!-- Contacts : jan -->
+    <item component="ComponentInfo{com.huawei.contacts/com.android.contacts.activities.PeopleActivity}" drawable="jan" />
+    <!-- Contacts : jan -->
+    <item component="ComponentInfo{com.hihonor.contacts/com.android.contacts.activities.PeopleActivity}" drawable="jan" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.google.android.GoogleCamera/com.android.camera.CameraLauncher}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.android.camera2/com.android.camera.CameraLauncher}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{org.lineageos.aperture/org.lineageos.aperture.CameraLauncher}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.sec.android.app.camera/com.sec.android.app.camera.Camera}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.fp5.camera/com.android.camera.CameraLauncher}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{org.fossify.camera/org.fossify.camera.activities.SplashActivity.Grey_black}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.android.camera/com.android.camera.Camera}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.miui.camera/com.miui.camera.Camera}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.huawei.camera/com.huawei.camera}" drawable="sitelen" />
+    <!-- Camera : sitelen -->
+    <item component="ComponentInfo{com.hihonor.camera/com.hihonor.camera}" drawable="sitelen" />
     <!-- Gallery : sitelen -->
     <item component="ComponentInfo{com.android.gallery3d/com.android.gallery3d.app.GalleryActivity}" drawable="sitelen" />
     <!-- Gallery : sitelen -->
     <item component="ComponentInfo{com.sec.android.gallery3d/com.sec.android.gallery3d.app.GalleryActivity}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.sec.android.gallery3d/com.sec.android.gallery3d.app.Gallery}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.sec.android.gallery3d/com.sec.android.gallery3d.app.GalleryOpaqueActivity}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.sec.android.gallery3d/com.samsung.android.gallery.app.activity.GalleryActivity}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.miui.gallery/com.miui.gallery.activity.HomePageActivity}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.miui.gallery/com.miui.gallery.app.Gallery}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.miui.gallery/com.miui.gallery.MainActivity}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.huawei.photos/com.huawei.gallery.app.GalleryMain}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.hihonor.photos/com.hihonor.gallery.app.GalleryMain}" drawable="sitelen" />
+    <!-- Gallery : sitelen -->
+    <item component="ComponentInfo{com.hihonor.photos/com.huawei.gallery.app.GalleryMain}" drawable="sitelen" />
     <!-- Settings : ilo -->
     <item component="ComponentInfo{com.android.settings/com.android.settings.Settings}" drawable="ilo" />
+    <!-- Settings : ilo -->
+    <item component="ComponentInfo{com.android.settings/com.android.settings.MainSettings}" drawable="ilo" />
+    <!-- Settings : ilo -->
+    <item component="ComponentInfo{com.android.settings/com.android.settings.HWSettings}" drawable="ilo" />
     <!-- Clock : tenpo -->
     <item component="ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}" drawable="tenpo" />
     <!-- Clock : tenpo -->
     <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClock}" drawable="tenpo" />
     <!-- Clock : tenpo -->
     <item component="ComponentInfo{com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.ClockPackage}" drawable="tenpo" />
+    <!-- Clock : tenpo -->
+    <item component="ComponentInfo{com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.common.activity.ClockPackage}" drawable="tenpo" />
+    <!-- Clock : tenpo -->
+    <item component="ComponentInfo{com.sec.android.app.clockpackage/com.sec.android.app.clockpackage.TabletClockPackage}" drawable="tenpo" />
+    <!-- Clock : tenpo -->
+    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.DeskClockTabActivity}" drawable="tenpo" />
+    <!-- Clock : tenpo -->
+    <item component="ComponentInfo{com.android.deskclock/com.android.deskclock.AlarmsMainActivity}" drawable="tenpo" />
+    <!-- Clock : tenpo -->
+    <item component="ComponentInfo{com.huawei.deskclock/com.android.deskclock.AlarmsMainActivity}" drawable="tenpo" />
+    <!-- Clock : tenpo -->
+    <item component="ComponentInfo{com.hihonor.deskclock/com.android.deskclock.AlarmsMainActivity}" drawable="tenpo" />
     <!-- Calendar : tenpo -->
     <item component="ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}" drawable="tenpo" />
     <!-- Calendar : tenpo -->
     <item component="ComponentInfo{com.android.calendar/com.android.calendar.AllInOneActivity}" drawable="tenpo" />
     <!-- Calendar : tenpo -->
     <item component="ComponentInfo{com.samsung.android.calendar/com.android.calendar.AllInOneActivity}" drawable="tenpo" />
+    <!-- Calendar : tenpo -->
+    <item component="ComponentInfo{com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity}" drawable="tenpo" />
+    <!-- Calendar : tenpo -->
+    <item component="ComponentInfo{com.xiaomi.calendar/com.android.calendar.homepage.AllInOneActivity}" drawable="tenpo" />
+    <!-- Calendar : tenpo -->
+    <item component="ComponentInfo{com.android.calendar/com.android.calendar.homepage.AllInOneActivity}" drawable="tenpo" />
+    <!-- Calendar : tenpo -->
+    <item component="ComponentInfo{com.huawei.calendar/com.android.calendar.AllInOneActivity}" drawable="tenpo" />
+    <!-- Calendar : tenpo -->
+    <item component="ComponentInfo{com.hihonor.calendar/com.android.calendar.AllInOneActivity}" drawable="tenpo" />
     <!-- Calculator : nanpa -->
     <item component="ComponentInfo{com.google.android.calculator/com.android.calculator2.Calculator}" drawable="nanpa" />
     <!-- Calculator : nanpa -->
     <item component="ComponentInfo{com.android.calculator2/com.android.calculator2.Calculator}" drawable="nanpa" />
     <!-- Calculator : nanpa -->
     <item component="ComponentInfo{com.sec.android.app.popupcalculator/com.sec.android.app.popupcalculator.Calculator}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.sec.android.app.calculator/com.sec.android.app.calculator.Calculator}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.miui.calculator/com.miui.calculator.cal.CalculatorActivity}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.miui.calculator/com.miui.calculator.cal.NormalCalculatorActivity}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.miui.calculator/com.miui.calculator.MainActivity}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.miui.calculator.go/com.miui.calculator.cal.CalculatorActivity}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.huawei.calculator/com.huawei.calculator.Calculator}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.hihonor.calculator/com.hihonor.calculator.Calculator}" drawable="nanpa" />
+    <!-- Calculator : nanpa -->
+    <item component="ComponentInfo{com.hihonor.calculator/com.huawei.calculator.Calculator}" drawable="nanpa" />
     <!-- Files : poki -->
     <item component="ComponentInfo{com.google.android.apps.nbu.files/com.google.android.apps.nbu.files.home.HomeActivity}" drawable="poki" />
     <!-- Files : poki -->
     <item component="ComponentInfo{com.android.documentsui/com.android.documentsui.LauncherActivity}" drawable="poki" />
     <!-- Files : poki -->
+    <item component="ComponentInfo{com.google.android.documentsui/com.android.documentsui.LauncherActivity}" drawable="poki" />
+    <!-- Files : poki -->
     <item component="ComponentInfo{org.fossify.filemanager/org.fossify.filemanager.activities.SplashActivity.Grey_black}" drawable="poki" />
-    <!-- Google Drive : poki -->
-    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.common.MainActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.MainActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.external.ui.MainActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.external.ui.LaunchActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.ui.MainActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.sec.android.app.myfiles/com.sec.android.app.myfiles.ui.ForMyFilesAppIconInHomeScreenActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.mi.android.globalFileexplorer/com.android.fileexplorer.FileExplorerTabActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.mi.android.globalFileexplorer/com.android.fileexplorer.MainActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.android.fileexplorer/com.android.fileexplorer.FileExplorerTabActivity}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.huawei.hidisk/com.huawei.hidisk.filemanager.FileManager}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.huawei.hidisk/com.huawei.hidisk.Main}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.hihonor.filemanager/com.hihonor.honorcloud.filemanager.FileManager}" drawable="poki" />
+    <!-- Files : poki -->
+    <item component="ComponentInfo{com.hihonor.filemanager/com.hihonor.filemanager.common.view.activity.SplashActivity}" drawable="poki" />
+    <!-- SIM Toolkit : linja -->
+    <item component="ComponentInfo{com.android.stk/com.android.stk.StkMain}" drawable="linja" />
+    <!-- Google Drive : poki linluwi -->
+    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}" drawable="poki_en_linluwi" />
     <!-- Recorder : kute -->
     <item component="ComponentInfo{com.google.android.apps.recorder/com.google.android.apps.recorder.ui.main.MainActivity}" drawable="kute" />
+    <!-- Recorder : kute -->
+    <item component="ComponentInfo{com.sec.android.app.voicenote/com.sec.android.app.voicenote.main.VNMainActivity}" drawable="kute" />
+    <!-- Recorder : kute -->
+    <item component="ComponentInfo{com.sec.android.app.voicerecorder/com.sec.android.app.voicerecorder.VoiceRecorderMainActivity}" drawable="kute" />
+    <!-- Recorder : kute -->
+    <item component="ComponentInfo{com.android.soundrecorder/com.android.soundrecorder.SoundRecorder}" drawable="kute" />
+    <!-- Recorder : kute -->
+    <item component="ComponentInfo{com.huawei.soundrecorder/com.android.soundrecorder.RecordListActivity}" drawable="kute" />
+    <!-- Recorder : kute -->
+    <item component="ComponentInfo{com.hihonor.soundrecorder/com.android.soundrecorder.RecordListActivity}" drawable="kute" />
     <!-- Google : alasa -->
     <item component="ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}" drawable="alasa" />
     <!-- Translate : toki ante -->
     <item component="ComponentInfo{com.google.android.apps.translate/com.google.android.apps.translate.TranslateActivity}" drawable="toki_en_ante" />
+    <!-- Translate : toki ante -->
+    <item component="ComponentInfo{com.sec.android.app.translator/com.sec.android.app.translator.MainActivity}" drawable="toki_en_ante" />
+    <!-- Translate : toki ante -->
+    <item component="ComponentInfo{com.samsung.android.app.interpreter/com.samsung.android.app.interpreter.interpretation.view.InterpretationLauncherActivity}" drawable="toki_en_ante" />
+    <!-- Translate : toki ante -->
+    <item component="ComponentInfo{com.hihonor.magictranslate/com.hihonor.magictranslate.facetoface.ui.activity.FaceToFaceMainActivity}" drawable="toki_en_ante" />
+    <!-- Play Store : esun -->
+    <item component="ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}" drawable="esun" />
     <!-- Amazon : pona -->
     <item component="ComponentInfo{com.amazon.mShop.android.shopping/com.amazon.mShop.home.HomeActivity}" drawable="pona" />
     <!-- Google Home : tomo -->
@@ -114,8 +262,8 @@
     <item component="ComponentInfo{com.pepesantos.scontrino/com.pepesantos.scontrino.MainActivity}" drawable="lipu_en_mani" />
     <!-- Scontrino : lipu mani -->
     <item component="ComponentInfo{com.pepesantos.scontrino/com.pepesantos.scontrino.LauncherDark}" drawable="lipu_en_mani" />
-    <!-- Compass : nasin -->
-    <item component="ComponentInfo{app.chompass/app.chompass.LauncherGraphite}" drawable="nasin" />
+    <!-- Compass : ijo+nasin -->
+    <item component="ComponentInfo{app.chompass/app.chompass.LauncherGraphite}" drawable="ijo_en_nasin" />
     <!-- Organic Maps : ma -->
     <item component="ComponentInfo{app.organicmaps/app.organicmaps.DownloadResourcesActivity}" drawable="ma" />
     <!-- Bitpit Launcher : tomo -->
@@ -126,8 +274,8 @@
     <item component="ComponentInfo{ch.protonmail.android/ch.protonmail.android.RoutingActivity}" drawable="toki" />
     <!-- Tuta Mail : toki -->
     <item component="ComponentInfo{de.tutao.tutanota/de.tutao.tutanota.MainActivity}" drawable="toki" />
-    <!-- Proton Drive : poki -->
-    <item component="ComponentInfo{me.proton.android.drive/me.proton.android.drive.ui.MainActivity}" drawable="poki" />
+    <!-- Proton Drive : poki linluwi -->
+    <item component="ComponentInfo{me.proton.android.drive/me.proton.android.drive.ui.MainActivity}" drawable="poki_en_linluwi" />
     <!-- Proton Pass : len+nimi -->
     <item component="ComponentInfo{proton.android.pass/proton.android.pass.ui.MainActivity}" drawable="len_en_nimi" />
     <!-- Proton Authenticator : len+nanpa -->
@@ -140,6 +288,8 @@
     <item component="ComponentInfo{fr.vinted/com.vinted.feature.shell.MDActivity}" drawable="esun" />
     <!-- zooplus : esun -->
     <item component="ComponentInfo{de.zooplus/de.zooplus.lib.catdog1}" drawable="esun" />
+    <!-- F-Droid : esun -->
+    <item component="ComponentInfo{org.fdroid.fdroid/org.fdroid.fdroid.views.main.MainActivity}" drawable="esun" />
     <!-- F-Droid : esun -->
     <item component="ComponentInfo{org.fdroid.fdroid/org.fdroid.IconActivity}" drawable="esun" />
     <!-- Revolut : mani -->
@@ -210,10 +360,6 @@
     <item component="ComponentInfo{com.playstack.balatro.android/org.love2d.android.PlatformActivity}" drawable="lipu_en_musi" />
     <!-- MyFastweb : mani+linluwi -->
     <item component="ComponentInfo{it.fastweb.myfastweb/it.fastweb.myfastweb.activities.SplashActivity}" drawable="mani_en_linluwi" />
-    <!-- F-Droid : kama ilo -->
-    <item component="ComponentInfo{org.fdroid.fdroid/org.fdroid.fdroid.views.main.MainActivity}" drawable="kama_ilo" />
-    <!-- Play Store : kama ilo -->
-    <item component="ComponentInfo{com.android.vending/com.android.vending.AssetBrowserActivity}" drawable="kama_ilo" />
     <!-- TO move : tomo tawa -->
     <item component="ComponentInfo{it.to.gtt.tomove/it.fivet.gttmobile.splash.Splash2Activity}" drawable="tomo_en_tawa" />
     <!-- AntennaPod : jan+toki -->
@@ -283,6 +429,8 @@
     <item component="ComponentInfo{com.venmo/com.venmo.android.platform.AppExperienceLauncherActivity}" drawable="mani" />
     <item component="ComponentInfo{com.venmo/com.venmo.tabcentral.TabCentralActivity}" drawable="mani" />
     <item component="ComponentInfo{com.squareup.cash/com.squareup.cash.ui.MainActivity}" drawable="mani" />
+    <item component="ComponentInfo{com.huawei.wallet/com.huawei.wallet.view.MainActivity}" drawable="mani" />
+    <item component="ComponentInfo{com.hihonor.wallet/com.hihonor.wallet.WalletSplashActivity}" drawable="mani" />
     <!-- category: crypto : mani -->
     <item component="ComponentInfo{com.binance.dev/com.binance.dev.SplashActivity}" drawable="mani" />
     <item component="ComponentInfo{com.binance.dev/com.binance.dev.activities.main.MainActivity}" drawable="mani" />
@@ -330,6 +478,9 @@
     <item component="ComponentInfo{com.fsck.k9/com.fsck.k9.activity.MessageList}" drawable="toki" />
     <item component="ComponentInfo{com.fsck.k9/net.thunderbird.app.common.MainActivity}" drawable="toki" />
     <item component="ComponentInfo{com.samsung.android.email.provider/com.samsung.android.email.ui.activity.MessageListXL}" drawable="toki" />
+    <item component="ComponentInfo{com.huawei.email/com.android.email.activity.Welcome}" drawable="toki" />
+    <item component="ComponentInfo{com.hihonor.email/com.android.email.activity.Welcome}" drawable="toki" />
+    <item component="ComponentInfo{com.huawei.petalmail/com.huawei.mail.core.welcome.WelcomeActivity}" drawable="toki" />
     <!-- category: messaging : toki -->
     <item component="ComponentInfo{com.whatsapp/com.whatsapp.0}" drawable="toki" />
     <item component="ComponentInfo{com.whatsapp/com.whatsapp.1}" drawable="toki" />
@@ -894,6 +1045,26 @@
     <item component="ComponentInfo{tv.twitch.android.app/tv.twitch.android.apps.TVLandingActivity}" drawable="sitelen_en_tawa" />
     <item component="ComponentInfo{tv.twitch.android.app/tv.twitch.android.apps.TwitchActivity}" drawable="sitelen_en_tawa" />
     <item component="ComponentInfo{tv.twitch.android.app/tv.twitch.starshot64.app.StarshotActivity}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.samsung.android.video/com.samsung.android.video.list.activity.VideoList}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.samsung.android.video/com.samsung.android.video.player.activity.MonkeyTestActivity}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.samsung.android.video/com.samsung.android.video.player.activity.MoviePlayer}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.samsung.android.videolist/com.samsung.android.videolist.list.activity.VideoList}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.samsung.android.videolist/com.samsung.android.videolist.list.root.activity.VideoList}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.mb.android.MainActivity}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.ExpAlias1}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.ExpAlias2}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.ExpAlias3}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.LauncherActivity}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.LauncherAlias}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias.Russia00}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias1}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias2}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias3}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias4}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias5}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias7}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.miui.videoplayer/com.miui.video.global.app.TestAlias8}" drawable="sitelen_en_tawa" />
+    <item component="ComponentInfo{com.huawei.himovie/com.huawei.himovie.ui.login.SplashScreenActivity}" drawable="sitelen_en_tawa" />
     <!-- category: music : kalama musi -->
     <item component="ComponentInfo{com.spotify.music/com.duapps.ad.DuAd}" drawable="kalama_musi" />
     <item component="ComponentInfo{com.spotify.music/com.google.android.apps.youtube.music.activities.MusicActivity}" drawable="kalama_musi" />
@@ -967,6 +1138,23 @@
     <item component="ComponentInfo{com.shazam.android/com.shazam.android.activities.Splash}" drawable="kalama_musi" />
     <item component="ComponentInfo{com.shazam.android/com.shazam.android.activities.SplashActivity}" drawable="kalama_musi" />
     <item component="ComponentInfo{com.shazam.android/vn.adflex.sdk.AdFlexSDKActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.samsung.android.app.music.common.activity.MusicMainActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.samsung.musicplus.MusicMainActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.samsung.musicplus.MusicMainPagerActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.sec.android.app.music.Default}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.sec.android.app.music.MusicActionTabActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.sec.android.app.music.MusicBrowserTabActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.sec.android.app.music.NameAlt}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.sec.android.app.music.common.activity.MusicMainActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.sec.android.app.music/com.sec.android.app.music.list.activity.MpMainTabActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.miui.player/.ui.MusicBrowserActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.miui.player/com.miui.player.component.MusicBrowserActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.miui.player/com.miui.player.drawerActivityGroup.MainActivityGroup}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.miui.player/com.miui.player.home.LauncherActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.miui.player/com.miui.player.pad.ui.MusicMainActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.miui.player/com.miui.player.ui.MusicBrowserActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.huawei.music/com.android.mediacenter.PageActivity}" drawable="kalama_musi" />
+    <item component="ComponentInfo{com.hihonor.hnmusicplayer/com.hihonor.hnmusicplayer.view.activities.SplashActivity}" drawable="kalama_musi" />
     <!-- category: podcasts : kalama -->
     <item component="ComponentInfo{de.danoeh.antennapod/de.danoeh.antennapod.activity.MainActivity}" drawable="kalama" />
     <item component="ComponentInfo{au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.MainActivity}" drawable="kalama" />
@@ -989,6 +1177,33 @@
     <item component="ComponentInfo{au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.MainActivity_8}" drawable="kalama" />
     <item component="ComponentInfo{au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.MainActivity_9}" drawable="kalama" />
     <item component="ComponentInfo{au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.TabWidget}" drawable="kalama" />
+    <!-- category: radio : kalama -->
+    <item component="ComponentInfo{com.sec.android.app.fm/com.sec.android.app.fm.MainActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.miui.fm/com.miui.fmradio.FmActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.miui.fm/com.miui.fmradio.FmRadioActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.miui.fm/com.miui.fmradio.activity.LauncherActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.miui.fm/fm.qingting.qtradio.WelcomeActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.huawei.android.FMRadio/com.huawei.FMRadio.page.PageActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.huawei.android.FMRadio/com.huawei.android.FMRadio.FMRadioMainActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.huawei.android.FMRadio/com.huawei.android.FMRadio.FmMainActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.huawei.android.FMRadio/com.huawei.android.FMRadio.FmRadioActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.huawei.android.FMRadio/com.huawei.fmradio.page.PageActivity}" drawable="kalama" />
+    <item component="ComponentInfo{com.hihonor.android.fmradio/com.hihonor.android.fmradio.FMRadioMainActivity}" drawable="kalama" />
+    <!-- category: app stores : esun -->
+    <item component="ComponentInfo{com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.Main}" drawable="esun" />
+    <item component="ComponentInfo{com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.SKSamsungMainActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.SamsungAppsMainActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.xiaomi.mipicks/com.xiaomi.market.ui.MarketTabActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.xiaomi.mipicks/com.xiaomi.mipicks.AppMallAlias}" drawable="esun" />
+    <item component="ComponentInfo{com.xiaomi.mipicks/com.xiaomi.mipicks.DefaultAlias}" drawable="esun" />
+    <item component="ComponentInfo{com.xiaomi.mipicks/com.xiaomi.mipicks.MiPicksAlias}" drawable="esun" />
+    <item component="ComponentInfo{com.xiaomi.market/com.xiaomi.market.ui.DefaultLauncherIcon}" drawable="esun" />
+    <item component="ComponentInfo{com.xiaomi.market/com.xiaomi.market.ui.MarketTabActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.huawei.appmarket/com.huawei.appmarket.MainActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.hihonor.appmarket/com.hihonor.appmarket.launcher.entrance.shortcut.LauncherHotAppActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.hihonor.appmarket/com.hihonor.appmarket.launcher.entrance.shortcut.LauncherHotGameActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.hihonor.appmarket/com.hihonor.appmarket.launcher.entrance.shortcut.LauncherQuickGameActivity}" drawable="esun" />
+    <item component="ComponentInfo{com.hihonor.appmarket/com.hihonor.appmarket.module.splash.Splash}" drawable="esun" />
     <!-- category: shopping : esun -->
     <item component="ComponentInfo{com.amazon.mShop.android.shopping/com.google.android.archive.ReactivateActivity}" drawable="esun" />
     <item component="ComponentInfo{com.alibaba.aliexpresshd/com.alibaba.aliexpresshd.SplashActivity}" drawable="esun" />
@@ -1219,6 +1434,16 @@
     <item component="ComponentInfo{com.duckduckgo.mobile.android/com.duckduckgo.app.onboarding.ui.OnboardingActivity}" drawable="linluwi" />
     <item component="ComponentInfo{com.duckduckgo.mobile.android/com.duckduckgo.mobile.android.activity.DuckDuckGo}" drawable="linluwi" />
     <item component="ComponentInfo{org.mozilla.focus/org.mozilla.focus.activity.MainActivity}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser/com.android.browser.LauncherActivity}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser/com.google.android.archive.ReactivateActivity}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser/com.mi.globalbrowser.Main}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_15}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_16}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_18}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_3}" drawable="linluwi" />
+    <item component="ComponentInfo{com.mi.globalbrowser.mini/com.miui.android.apps.chrome.Main}" drawable="linluwi" />
+    <item component="ComponentInfo{com.huawei.browser/com.huawei.browser.Main2}" drawable="linluwi" />
+    <item component="ComponentInfo{com.sec.android.app.sbrowser.lite/com.sec.android.app.sbrowser.SBrowserMainActivity}" drawable="linluwi" />
     <!-- category: notes : lipu -->
     <item component="ComponentInfo{com.google.android.keep/com.google.android.keep.activities.AnimatingListDetailsEditActivity}" drawable="lipu" />
     <item component="ComponentInfo{com.google.android.keep/com.google.android.keep.activities.Br}" drawable="lipu" />
@@ -1260,6 +1485,17 @@
     <item component="ComponentInfo{org.fossify.notes/org.fossify.notes.activities.SplashActivity.Red}" drawable="lipu" />
     <item component="ComponentInfo{org.fossify.notes/org.fossify.notes.activities.SplashActivity.Teal}" drawable="lipu" />
     <item component="ComponentInfo{org.fossify.notes/org.fossify.notes.activities.SplashActivity.Yellow}" drawable="lipu" />
+    <item component="ComponentInfo{com.samsung.android.app.notes/.memolist.MemoListActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.samsung.android.app.notes/com.samsung.android.app.notes.memolist.MemoListActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.samsung.android.app.memo/com.samsung.android.app.memo.Main}" drawable="lipu" />
+    <item component="ComponentInfo{com.miui.notes/.ui.NotesListActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.miui.notes/com.miui.notes.notesui.feature.note.presentation.list.AINoteListActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.miui.notes/com.miui.notes.ui.NotesListActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.huawei.notepad/com.example.android.notepad.NotePadActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.huawei.hinote/com.huawei.hinote.HomeLauncherActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.hihonor.notepad/com.example.android.notepad.NotePadActivity}" drawable="lipu" />
+    <item component="ComponentInfo{com.hihonor.notepad/com.hihonor.notes.NotePad}" drawable="lipu" />
+    <item component="ComponentInfo{com.hihonor.notepad/com.hihonor.notes.NotePadActivity}" drawable="lipu" />
     <!-- category: tasks : pali -->
     <item component="ComponentInfo{com.todoist/com.todoist.activity.HomeActivity}" drawable="pali" />
     <item component="ComponentInfo{com.todoist/com.todoist.alias.HomeActivityAmethyst}" drawable="pali" />
@@ -1353,6 +1589,11 @@
     <item component="ComponentInfo{com.deepseek.chat/com.deepseek.chat.MainActivity}" drawable="sona" />
     <item component="ComponentInfo{com.deepseek.chat/com.deepseek.chat.MainActivityoctopus}" drawable="sona" />
     <item component="ComponentInfo{com.deepseek.chat/com.google.android.archive.ReactivateActivity}" drawable="sona" />
+    <item component="ComponentInfo{com.samsung.android.bixby.agent/com.samsung.android.bixby.assistanthome.AssistantHomeLauncherActivity}" drawable="sona" />
+    <item component="ComponentInfo{com.samsung.android.bixby.agent/com.samsung.android.bixby.assistanthome.AssistantHomeMainActivity}" drawable="sona" />
+    <item component="ComponentInfo{com.huawei.vassistant/com.huawei.vassistant.platform.ui.HuaweiLauncherActivity}" drawable="sona" />
+    <item component="ComponentInfo{com.huawei.vassistant/com.huawei.vassistant.ui.VAssistantActivity}" drawable="sona" />
+    <item component="ComponentInfo{com.huawei.vassistant/com.huawei.vassistant.ui.main.VAssistantActivity}" drawable="sona" />
     <!-- category: learning : kama sona -->
     <item component="ComponentInfo{com.duolingo/com.duolingo.app.BackgroundedLauncher}" drawable="kama_sona" />
     <item component="ComponentInfo{com.duolingo/com.duolingo.app.BackgroundedLauncherBrokenHeart}" drawable="kama_sona" />
@@ -1499,26 +1740,33 @@
     <item component="ComponentInfo{bbc.mobile.news.ww/bbc.mobile.news.v3.ui.splash.SplashActivity}" drawable="lipu_en_sin" />
     <item component="ComponentInfo{bbc.mobile.news.ww/com.mobile.MainActivity}" drawable="lipu_en_sin" />
     <item component="ComponentInfo{bbc.mobile.news.ww/uk.co.bbc.news.app.ui.GnlActivity}" drawable="lipu_en_sin" />
-    <!-- category: cloud storage : poki -->
-    <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.FileBrowser}" drawable="poki" />
-    <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.activity.DbxMainActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.activity.DropboxBrowser}" drawable="poki" />
-    <item component="ComponentInfo{com.dropbox.android/com.google.android.archive.ReactivateActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.microsoft.skydrive/com.microsoft.skydrive.MainActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.microsoft.skydrive/com.microsoft.skydrive.photos.PhotosLauncherActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.nextcloud.client/com.nmc.android.ui.LauncherActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.nextcloud.client/com.owncloud.android.ui.activity.FileDisplayActivity}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/com.duapps.ad.DuAd}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/com.google.android.archive.ReactivateActivity}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.LauncherActivity}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.appstate.MegaActivity}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.lollipop.ManagerActivity}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.lollipop.ManagerActivityLollipop}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.main.ManagerActivity}" drawable="poki" />
-    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.presentation.login.LoginActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.HomeScreenActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.MainProxyActivity}" drawable="poki" />
-    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.archive.ReactivateActivity}" drawable="poki" />
+    <!-- category: cloud storage : poki linluwi -->
+    <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.FileBrowser}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.activity.DbxMainActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.dropbox.android/com.dropbox.android.activity.DropboxBrowser}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.dropbox.android/com.google.android.archive.ReactivateActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.microsoft.skydrive/com.microsoft.skydrive.MainActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.microsoft.skydrive/com.microsoft.skydrive.photos.PhotosLauncherActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.nextcloud.client/com.nmc.android.ui.LauncherActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.nextcloud.client/com.owncloud.android.ui.activity.FileDisplayActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/com.duapps.ad.DuAd}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/com.google.android.archive.ReactivateActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.LauncherActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.appstate.MegaActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.lollipop.ManagerActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.lollipop.ManagerActivityLollipop}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.main.ManagerActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{mega.privacy.android.app/mega.privacy.android.app.presentation.login.LoginActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.HomeScreenActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.MainProxyActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.google.android.apps.docs/com.google.android.archive.ReactivateActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.samsung.android.scloud/com.samsung.android.scloud.app.ui.splash.SplashActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.samsung.android.scloud/com.samsung.android.scloud.app.ui.splash.launcher}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.samsung.android.scloud/com.samsung.android.scloud.app.ui.splash.launcher.finder}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.backup.BackupE2EEActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.restore.BackupDeviceListActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.restore.RestoreE2EEActivity}" drawable="poki_en_linluwi" />
+    <item component="ComponentInfo{com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.setupwizard.SetupWizardProxyActivity}" drawable="poki_en_linluwi" />
     <!-- category: photos : sitelen -->
     <item component="ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}" drawable="sitelen" />
     <item component="ComponentInfo{com.google.android.apps.photos/com.google.android.archive.ReactivateActivity}" drawable="sitelen" />
@@ -1580,6 +1828,15 @@
     <item component="ComponentInfo{com.weather.Weather/com.weather.corgikit.view.CorgiActivity}" drawable="suno" />
     <item component="ComponentInfo{org.breezyweather/org.breezyweather.main.MainActivity}" drawable="suno" />
     <item component="ComponentInfo{org.breezyweather/org.breezyweather.ui.main.MainActivity}" drawable="suno" />
+    <item component="ComponentInfo{com.sec.android.daemonapp/com.samsung.android.weather.app.AppLauncherActivity}" drawable="suno" />
+    <item component="ComponentInfo{com.sec.android.daemonapp/com.sec.android.daemonapp.app.MainActivity}" drawable="suno" />
+    <item component="ComponentInfo{com.miui.weather2/com.miui.weather2.ActivityWeatherCycle}" drawable="suno" />
+    <item component="ComponentInfo{com.miui.weather2/com.miui.weather2.ActivityWeatherMain}" drawable="suno" />
+    <item component="ComponentInfo{com.miui.weather2/com.miui.weather2.WeatherBaseScreen}" drawable="suno" />
+    <item component="ComponentInfo{com.huawei.android.totemweather/com.huawei.android.totemweather.WeatherHome}" drawable="suno" />
+    <item component="ComponentInfo{com.huawei.android.totemweatherapp/com.huawei.android.totemweatherapp.WeatherHome}" drawable="suno" />
+    <item component="ComponentInfo{com.hihonor.android.totemweather/com.hihonor.android.totemweather.WeatherHome}" drawable="suno" />
+    <item component="ComponentInfo{com.hihonor.android.totemweather/com.huawei.android.totemweather.WeatherHome}" drawable="suno" />
     <!-- category: health : sijelo -->
     <item component="ComponentInfo{com.strava/com.google.android.archive.ReactivateActivity}" drawable="sijelo" />
     <item component="ComponentInfo{com.strava/com.strava.SplashActivity}" drawable="sijelo" />
@@ -1606,6 +1863,15 @@
     <item component="ComponentInfo{com.myfitnesspal.android/com.myfitnesspal.android.login.Welcome}" drawable="sijelo" />
     <item component="ComponentInfo{com.myfitnesspal.android/com.myfitnesspal.android.login.WelcomeActivity}" drawable="sijelo" />
     <item component="ComponentInfo{com.myfitnesspal.android/com.myfitnesspal.android.splash.SplashActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.huawei.health/com.huawei.health.MainActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.huawei.health/com.huawei.health.ui.SplashActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.huawei.health/com.huawei.healthcloud.cardui.MainActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.hihonor.health/com.hihonor.health.splash.SplashActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.mi.health/com.mi.health.home.HomeActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.mi.health/com.xiaomi.fitness.login.SplashActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.xiaomi.wearable/com.google.android.archive.ReactivateActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.xiaomi.wearable/com.xiaomi.fitness.login.SplashActivity}" drawable="sijelo" />
+    <item component="ComponentInfo{com.xiaomi.wearable/com.xiaomi.wearable.start.privacy.PrivacyActivity}" drawable="sijelo" />
     <!-- category: carriers : linja -->
     <item component="ComponentInfo{it.iliad/it.iliad.presentation.MainActivity}" drawable="linja" />
     <item component="ComponentInfo{com.orange.orangeetmoi/com.orange.care.core.ui.SplashScreenActivity}" drawable="linja" />
@@ -1624,6 +1890,36 @@
     <item component="ComponentInfo{io.homeassistant.companion.android/com.google.android.archive.ReactivateActivity}" drawable="tomo" />
     <item component="ComponentInfo{io.homeassistant.companion.android/io.homeassistant.companion.android.launch.LaunchActivity}" drawable="tomo" />
     <item component="ComponentInfo{com.google.android.apps.chromecast.app/com.google.android.archive.ReactivateActivity}" drawable="tomo" />
+    <item component="ComponentInfo{com.samsung.android.oneconnect/com.samsung.android.oneconnect.ui.SCMainActivity}" drawable="tomo" />
+    <item component="ComponentInfo{com.xiaomi.smarthome/com.google.android.archive.ReactivateActivity}" drawable="tomo" />
+    <item component="ComponentInfo{com.xiaomi.smarthome/com.xiaomi.smarthome.SmartHomeMainActivity}" drawable="tomo" />
+    <item component="ComponentInfo{com.xiaomi.smarthome/com.xiaomi.smarthome.StartupActivity}" drawable="tomo" />
+    <item component="ComponentInfo{com.xiaomi.smarthome/com.xiaomi.smarthome.StockIcon}" drawable="tomo" />
+    <item component="ComponentInfo{com.xiaomi.smarthome/com.xiaomi.smarthome.VevsIcon}" drawable="tomo" />
+    <item component="ComponentInfo{com.huawei.smarthome/com.huawei.smarthome.login.LauncherActivity}" drawable="tomo" />
+    <!-- category: device care : awen -->
+    <item component="ComponentInfo{com.miui.securitycenter/com.miui.securitycenter.MainActivity}" drawable="awen" />
+    <item component="ComponentInfo{com.miui.securitycenter/com.miui.securityscan.MainActivity}" drawable="awen" />
+    <item component="ComponentInfo{com.huawei.systemmanager/com.huawei.systemmanager.mainscreen.MainScreenActivity}" drawable="awen" />
+    <item component="ComponentInfo{com.huawei.systemmanager/com.huawei.systemmanager.spacecleanner.SpaceCleanActivity}" drawable="awen" />
+    <item component="ComponentInfo{com.samsung.android.app.sprotect/com.samsung.android.app.sprotect.dashboard.DashBoard}" drawable="awen" />
+    <item component="ComponentInfo{com.samsung.android.app.sprotect/com.samsung.android.app.sprotect.dashboard.SProtectDashBoardActivity}" drawable="awen" />
+    <!-- category: themes : kule -->
+    <item component="ComponentInfo{com.android.thememanager/com.android.thememanager.ThemeResourceTabActivity}" drawable="kule" />
+    <item component="ComponentInfo{com.android.thememanager/com.android.thememanager.activities.ThemeManagerMainActivity}" drawable="kule" />
+    <item component="ComponentInfo{com.android.thememanager/com.android.thememanager.business.startup.view.StartupActivity}" drawable="kule" />
+    <item component="ComponentInfo{com.huawei.android.thememanager/com.huawei.android.thememanager.HwThemeManagerActivity}" drawable="kule" />
+    <item component="ComponentInfo{com.huawei.android.thememanager/com.huawei.android.thememanager.PageActivity}" drawable="kule" />
+    <item component="ComponentInfo{com.huawei.android.thememanager/com.huawei.android.thememanager.mvp.view.activity.onlinebase.PageActivity}" drawable="kule" />
+    <item component="ComponentInfo{com.hihonor.android.thememanager/com.hihonor.android.thememanager.PageActivity}" drawable="kule" />
+    <item component="ComponentInfo{com.samsung.android.themestore/com.samsung.android.themestore.activity.Launcher}" drawable="kule" />
+    <item component="ComponentInfo{com.samsung.android.themestore/com.samsung.android.themestore.activity.WTLauncher}" drawable="kule" />
+    <!-- category: compass : ijo+nasin -->
+    <item component="ComponentInfo{com.miui.compass/com.miui.compass.CompassActivity}" drawable="ijo_en_nasin" />
+    <item component="ComponentInfo{com.miui.compass/com.miui.compass.MainActivity}" drawable="ijo_en_nasin" />
+    <item component="ComponentInfo{com.huawei.compass/com.huawei.compass.MainActivity}" drawable="ijo_en_nasin" />
+    <item component="ComponentInfo{com.hihonor.compass/com.hihonor.compass.MainActivity}" drawable="ijo_en_nasin" />
+    <item component="ComponentInfo{com.hihonor.compass/com.huawei.compass.MainActivity}" drawable="ijo_en_nasin" />
     <!-- category: keyboards : ilo nimi -->
     <item component="ComponentInfo{com.google.android.inputmethod.latin/com.android.inputmethod.latin.setup.SetupActivity}" drawable="ilo_nimi" />
     <item component="ComponentInfo{com.google.android.inputmethod.latin/com.google.android.apps.inputmethod.libs.framework.core.LauncherActivity}" drawable="ilo_nimi" />
@@ -1659,6 +1955,7 @@
     <item component="ComponentInfo{org.fossify.keyboard/org.fossify.keyboard.activities.SplashActivity.Yellow}" drawable="ilo_nimi" />
     <item component="ComponentInfo{com.tavultesoft.kmapro/com.tavultesoft.kmapro.SplashScreenActivity}" drawable="ilo_nimi" />
     <!-- category: launchers : tomo -->
+    <item component="ComponentInfo{de.mm20.launcher2.release/de.mm20.launcher2.ui.launcher.LauncherActivity}" drawable="tomo" />
     <item component="ComponentInfo{bitpit.launcher/bitpit.launcher.Pro}" drawable="tomo" />
     <item component="ComponentInfo{bitpit.launcher/bitpit.launcher.RecentlyInstalled}" drawable="tomo" />
     <item component="ComponentInfo{bitpit.launcher/bitpit.launcher.Settings}" drawable="tomo" />
@@ -1681,6 +1978,15 @@
     <item component="ComponentInfo{app.lawnchair/app.lawnchair.LawnchairLauncherQuickstep}" drawable="tomo" />
     <item component="ComponentInfo{app.prolauncher/app.prolauncher.MainActivity}" drawable="tomo" />
     <item component="ComponentInfo{app.prolauncher/app.prolauncher.compose.ui.ComposeMainActivity}" drawable="tomo" />
+    <item component="ComponentInfo{ginlemon.flowerfree/com.min.n.MainActivity}" drawable="tomo" />
+    <item component="ComponentInfo{ginlemon.flowerfree/ginlemon.flower.HomeScreen}" drawable="tomo" />
+    <item component="ComponentInfo{ginlemon.flowerfree/ginlemon.flower.locker.LockerActivity}" drawable="tomo" />
+    <item component="ComponentInfo{ginlemon.flowerpro/ginlemon.flower.HomeScreen}" drawable="tomo" />
+    <item component="ComponentInfo{de.mm20.launcher2.release/de.mm20.launcher2.ui.legacy.activity.LauncherActivity}" drawable="tomo" />
+    <item component="ComponentInfo{org.adw.launcher/org.adw.launcher.LauncherActivity}" drawable="tomo" />
+    <item component="ComponentInfo{org.adwfreak.launcher/org.adw.launcherlib.Launcher}" drawable="tomo" />
+    <item component="ComponentInfo{com.mi.android.globallauncher/com.miui.home.launcher.SplashActivity}" drawable="tomo" />
+    <item component="ComponentInfo{com.mi.android.go.globallauncher/com.miui.home.launcher.SplashActivity}" drawable="tomo" />
     <!-- category: terminal : ilo -->
     <item component="ComponentInfo{com.termux/.app.TermuxActivity}" drawable="ilo" />
     <item component="ComponentInfo{com.termux/com.termux.KickStart}" drawable="ilo" />

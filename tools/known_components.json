@@ -136,6 +136,11 @@
    "com.android.chrome/com.android.chrome.Main",
    "com.android.chrome/com.google.android.apps.chrome.Main"
   ],
+  "com.android.thememanager": [
+   "com.android.thememanager/com.android.thememanager.ThemeResourceTabActivity",
+   "com.android.thememanager/com.android.thememanager.activities.ThemeManagerMainActivity",
+   "com.android.thememanager/com.android.thememanager.business.startup.view.StartupActivity"
+  ],
   "com.anthropic.claude": [
    "com.anthropic.claude/com.anthropic.claude.mainactivity.MainActivity"
   ],
@@ -614,6 +619,108 @@
    "com.here.app.maps/com.here.app.OneAppLauncherAlias",
    "com.here.app.maps/com.here.app.wego.MainActivity"
   ],
+  "com.hihonor.android.fmradio": [
+   "com.hihonor.android.fmradio/com.hihonor.android.fmradio.FMRadioMainActivity"
+  ],
+  "com.hihonor.android.thememanager": [
+   "com.hihonor.android.thememanager/com.hihonor.android.thememanager.PageActivity"
+  ],
+  "com.hihonor.android.totemweather": [
+   "com.hihonor.android.totemweather/com.hihonor.android.totemweather.WeatherHome",
+   "com.hihonor.android.totemweather/com.huawei.android.totemweather.WeatherHome"
+  ],
+  "com.hihonor.appmarket": [
+   "com.hihonor.appmarket/com.hihonor.appmarket.launcher.entrance.shortcut.LauncherHotAppActivity",
+   "com.hihonor.appmarket/com.hihonor.appmarket.launcher.entrance.shortcut.LauncherHotGameActivity",
+   "com.hihonor.appmarket/com.hihonor.appmarket.launcher.entrance.shortcut.LauncherQuickGameActivity",
+   "com.hihonor.appmarket/com.hihonor.appmarket.module.splash.Splash"
+  ],
+  "com.hihonor.compass": [
+   "com.hihonor.compass/com.hihonor.compass.MainActivity",
+   "com.hihonor.compass/com.huawei.compass.MainActivity"
+  ],
+  "com.hihonor.email": [
+   "com.hihonor.email/com.android.email.activity.Welcome"
+  ],
+  "com.hihonor.health": [
+   "com.hihonor.health/com.hihonor.health.splash.SplashActivity"
+  ],
+  "com.hihonor.hnmusicplayer": [
+   "com.hihonor.hnmusicplayer/com.hihonor.hnmusicplayer.view.activities.SplashActivity"
+  ],
+  "com.hihonor.notepad": [
+   "com.hihonor.notepad/com.example.android.notepad.NotePadActivity",
+   "com.hihonor.notepad/com.hihonor.notes.NotePad",
+   "com.hihonor.notepad/com.hihonor.notes.NotePadActivity"
+  ],
+  "com.hihonor.wallet": [
+   "com.hihonor.wallet/com.hihonor.wallet.WalletSplashActivity"
+  ],
+  "com.huawei.android.FMRadio": [
+   "com.huawei.android.FMRadio/com.huawei.FMRadio.page.PageActivity",
+   "com.huawei.android.FMRadio/com.huawei.android.FMRadio.FMRadioMainActivity",
+   "com.huawei.android.FMRadio/com.huawei.android.FMRadio.FmMainActivity",
+   "com.huawei.android.FMRadio/com.huawei.android.FMRadio.FmRadioActivity",
+   "com.huawei.android.FMRadio/com.huawei.fmradio.page.PageActivity"
+  ],
+  "com.huawei.android.thememanager": [
+   "com.huawei.android.thememanager/com.huawei.android.thememanager.HwThemeManagerActivity",
+   "com.huawei.android.thememanager/com.huawei.android.thememanager.PageActivity",
+   "com.huawei.android.thememanager/com.huawei.android.thememanager.mvp.view.activity.onlinebase.PageActivity"
+  ],
+  "com.huawei.android.totemweather": [
+   "com.huawei.android.totemweather/com.huawei.android.totemweather.WeatherHome"
+  ],
+  "com.huawei.android.totemweatherapp": [
+   "com.huawei.android.totemweatherapp/com.huawei.android.totemweatherapp.WeatherHome"
+  ],
+  "com.huawei.appmarket": [
+   "com.huawei.appmarket/com.huawei.appmarket.MainActivity"
+  ],
+  "com.huawei.browser": [
+   "com.huawei.browser/com.huawei.browser.Main2"
+  ],
+  "com.huawei.compass": [
+   "com.huawei.compass/com.huawei.compass.MainActivity"
+  ],
+  "com.huawei.email": [
+   "com.huawei.email/com.android.email.activity.Welcome"
+  ],
+  "com.huawei.health": [
+   "com.huawei.health/com.huawei.health.MainActivity",
+   "com.huawei.health/com.huawei.health.ui.SplashActivity",
+   "com.huawei.health/com.huawei.healthcloud.cardui.MainActivity"
+  ],
+  "com.huawei.himovie": [
+   "com.huawei.himovie/com.huawei.himovie.ui.login.SplashScreenActivity"
+  ],
+  "com.huawei.hinote": [
+   "com.huawei.hinote/com.huawei.hinote.HomeLauncherActivity"
+  ],
+  "com.huawei.music": [
+   "com.huawei.music/com.android.mediacenter.PageActivity"
+  ],
+  "com.huawei.notepad": [
+   "com.huawei.notepad/com.example.android.notepad.NotePadActivity"
+  ],
+  "com.huawei.petalmail": [
+   "com.huawei.petalmail/com.huawei.mail.core.welcome.WelcomeActivity"
+  ],
+  "com.huawei.smarthome": [
+   "com.huawei.smarthome/com.huawei.smarthome.login.LauncherActivity"
+  ],
+  "com.huawei.systemmanager": [
+   "com.huawei.systemmanager/com.huawei.systemmanager.mainscreen.MainScreenActivity",
+   "com.huawei.systemmanager/com.huawei.systemmanager.spacecleanner.SpaceCleanActivity"
+  ],
+  "com.huawei.vassistant": [
+   "com.huawei.vassistant/com.huawei.vassistant.platform.ui.HuaweiLauncherActivity",
+   "com.huawei.vassistant/com.huawei.vassistant.ui.VAssistantActivity",
+   "com.huawei.vassistant/com.huawei.vassistant.ui.main.VAssistantActivity"
+  ],
+  "com.huawei.wallet": [
+   "com.huawei.wallet/com.huawei.wallet.view.MainActivity"
+  ],
   "com.ichi2.anki": [
    "com.ichi2.anki/com.ichi2.anki.DeckPicker",
    "com.ichi2.anki/com.ichi2.anki.IntentHandler",
@@ -723,6 +830,28 @@
   "com.memrise.android.memrisecompanion": [
    "com.memrise.android.memrisecompanion/com.memrise.android.memrisecompanion.ui.activity.LauncherActivity"
   ],
+  "com.mi.android.globallauncher": [
+   "com.mi.android.globallauncher/com.miui.home.launcher.SplashActivity"
+  ],
+  "com.mi.android.go.globallauncher": [
+   "com.mi.android.go.globallauncher/com.miui.home.launcher.SplashActivity"
+  ],
+  "com.mi.globalbrowser": [
+   "com.mi.globalbrowser/com.android.browser.LauncherActivity",
+   "com.mi.globalbrowser/com.google.android.archive.ReactivateActivity",
+   "com.mi.globalbrowser/com.mi.globalbrowser.Main",
+   "com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_15",
+   "com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_16",
+   "com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_18",
+   "com.mi.globalbrowser/com.mi.globalbrowser.Main_icon_3"
+  ],
+  "com.mi.globalbrowser.mini": [
+   "com.mi.globalbrowser.mini/com.miui.android.apps.chrome.Main"
+  ],
+  "com.mi.health": [
+   "com.mi.health/com.mi.health.home.HomeActivity",
+   "com.mi.health/com.xiaomi.fitness.login.SplashActivity"
+  ],
   "com.microsoft.copilot": [
    "com.microsoft.copilot/com.google.android.archive.ReactivateActivity",
    "com.microsoft.copilot/com.microsoft.copilotn.MainActivity",
@@ -766,6 +895,54 @@
   "com.microsoft.todos": [
    "com.microsoft.todos/com.microsoft.todos.ui.LaunchActivity",
    "com.microsoft.todos/com.microsoft.todoss"
+  ],
+  "com.miui.compass": [
+   "com.miui.compass/com.miui.compass.CompassActivity",
+   "com.miui.compass/com.miui.compass.MainActivity"
+  ],
+  "com.miui.fm": [
+   "com.miui.fm/com.miui.fmradio.FmActivity",
+   "com.miui.fm/com.miui.fmradio.FmRadioActivity",
+   "com.miui.fm/com.miui.fmradio.activity.LauncherActivity",
+   "com.miui.fm/fm.qingting.qtradio.WelcomeActivity"
+  ],
+  "com.miui.notes": [
+   "com.miui.notes/.ui.NotesListActivity",
+   "com.miui.notes/com.miui.notes.notesui.feature.note.presentation.list.AINoteListActivity",
+   "com.miui.notes/com.miui.notes.ui.NotesListActivity"
+  ],
+  "com.miui.player": [
+   "com.miui.player/.ui.MusicBrowserActivity",
+   "com.miui.player/com.miui.player.component.MusicBrowserActivity",
+   "com.miui.player/com.miui.player.drawerActivityGroup.MainActivityGroup",
+   "com.miui.player/com.miui.player.home.LauncherActivity",
+   "com.miui.player/com.miui.player.pad.ui.MusicMainActivity",
+   "com.miui.player/com.miui.player.ui.MusicBrowserActivity"
+  ],
+  "com.miui.securitycenter": [
+   "com.miui.securitycenter/com.miui.securitycenter.MainActivity",
+   "com.miui.securitycenter/com.miui.securityscan.MainActivity"
+  ],
+  "com.miui.videoplayer": [
+   "com.miui.videoplayer/com.mb.android.MainActivity",
+   "com.miui.videoplayer/com.miui.video.global.app.ExpAlias1",
+   "com.miui.videoplayer/com.miui.video.global.app.ExpAlias2",
+   "com.miui.videoplayer/com.miui.video.global.app.ExpAlias3",
+   "com.miui.videoplayer/com.miui.video.global.app.LauncherActivity",
+   "com.miui.videoplayer/com.miui.video.global.app.LauncherAlias",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias.Russia00",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias1",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias2",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias3",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias4",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias5",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias7",
+   "com.miui.videoplayer/com.miui.video.global.app.TestAlias8"
+  ],
+  "com.miui.weather2": [
+   "com.miui.weather2/com.miui.weather2.ActivityWeatherCycle",
+   "com.miui.weather2/com.miui.weather2.ActivityWeatherMain",
+   "com.miui.weather2/com.miui.weather2.WeatherBaseScreen"
   ],
   "com.myfitnesspal.android": [
    "com.myfitnesspal.android/com.google.android.archive.ReactivateActivity",
@@ -904,23 +1081,89 @@
    "com.ryanair.cheapflights/com.ryanair.cheapflights",
    "com.ryanair.cheapflights/com.ryanair.cheapflights.ui.SplashScreenActivity"
   ],
+  "com.samsung.android.app.memo": [
+   "com.samsung.android.app.memo/com.samsung.android.app.memo.Main"
+  ],
+  "com.samsung.android.app.notes": [
+   "com.samsung.android.app.notes/.memolist.MemoListActivity",
+   "com.samsung.android.app.notes/com.samsung.android.app.notes.memolist.MemoListActivity"
+  ],
+  "com.samsung.android.app.sprotect": [
+   "com.samsung.android.app.sprotect/com.samsung.android.app.sprotect.dashboard.DashBoard",
+   "com.samsung.android.app.sprotect/com.samsung.android.app.sprotect.dashboard.SProtectDashBoardActivity"
+  ],
+  "com.samsung.android.bixby.agent": [
+   "com.samsung.android.bixby.agent/com.samsung.android.bixby.assistanthome.AssistantHomeLauncherActivity",
+   "com.samsung.android.bixby.agent/com.samsung.android.bixby.assistanthome.AssistantHomeMainActivity"
+  ],
   "com.samsung.android.email.provider": [
    "com.samsung.android.email.provider/com.samsung.android.email.ui.activity.MessageListXL"
+  ],
+  "com.samsung.android.oneconnect": [
+   "com.samsung.android.oneconnect/com.samsung.android.oneconnect.ui.SCMainActivity"
+  ],
+  "com.samsung.android.scloud": [
+   "com.samsung.android.scloud/com.samsung.android.scloud.app.ui.splash.SplashActivity",
+   "com.samsung.android.scloud/com.samsung.android.scloud.app.ui.splash.launcher",
+   "com.samsung.android.scloud/com.samsung.android.scloud.app.ui.splash.launcher.finder",
+   "com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.backup.BackupE2EEActivity",
+   "com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.restore.BackupDeviceListActivity",
+   "com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.restore.RestoreE2EEActivity",
+   "com.samsung.android.scloud/com.samsung.android.scloud.bnr.ui.view.screen.setupwizard.SetupWizardProxyActivity"
   ],
   "com.samsung.android.spay": [
    "com.samsung.android.spay/com.samsung.android.spay.InitActivity",
    "com.samsung.android.spay/com.samsung.android.spay.ui.SpayMainActivity"
+  ],
+  "com.samsung.android.themestore": [
+   "com.samsung.android.themestore/com.samsung.android.themestore.activity.Launcher",
+   "com.samsung.android.themestore/com.samsung.android.themestore.activity.WTLauncher"
+  ],
+  "com.samsung.android.video": [
+   "com.samsung.android.video/com.samsung.android.video.list.activity.VideoList",
+   "com.samsung.android.video/com.samsung.android.video.player.activity.MonkeyTestActivity",
+   "com.samsung.android.video/com.samsung.android.video.player.activity.MoviePlayer"
+  ],
+  "com.samsung.android.videolist": [
+   "com.samsung.android.videolist/com.samsung.android.videolist.list.activity.VideoList",
+   "com.samsung.android.videolist/com.samsung.android.videolist.list.root.activity.VideoList"
+  ],
+  "com.sec.android.app.fm": [
+   "com.sec.android.app.fm/com.sec.android.app.fm.MainActivity"
+  ],
+  "com.sec.android.app.music": [
+   "com.sec.android.app.music/com.samsung.android.app.music.common.activity.MusicMainActivity",
+   "com.sec.android.app.music/com.samsung.musicplus.MusicMainActivity",
+   "com.sec.android.app.music/com.samsung.musicplus.MusicMainPagerActivity",
+   "com.sec.android.app.music/com.sec.android.app.music.Default",
+   "com.sec.android.app.music/com.sec.android.app.music.MusicActionTabActivity",
+   "com.sec.android.app.music/com.sec.android.app.music.MusicBrowserTabActivity",
+   "com.sec.android.app.music/com.sec.android.app.music.NameAlt",
+   "com.sec.android.app.music/com.sec.android.app.music.common.activity.MusicMainActivity",
+   "com.sec.android.app.music/com.sec.android.app.music.list.activity.MpMainTabActivity"
+  ],
+  "com.sec.android.app.samsungapps": [
+   "com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.Main",
+   "com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.SKSamsungMainActivity",
+   "com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.SamsungAppsMainActivity"
   ],
   "com.sec.android.app.sbrowser": [
    "com.sec.android.app.sbrowser/.SBrowserMainActivity",
    "com.sec.android.app.sbrowser/com.sec.android.app.sbrowser.SBrowserMainActivity",
    "com.sec.android.app.sbrowser/com.sec.android.app.sbrowser.SBrowserMainActivityManager"
   ],
+  "com.sec.android.app.sbrowser.lite": [
+   "com.sec.android.app.sbrowser.lite/com.sec.android.app.sbrowser.SBrowserMainActivity"
+  ],
   "com.sec.android.app.shealth": [
    "com.sec.android.app.shealth/com.samsung.android.app.shealth.home.HomeDashboardActivity",
    "com.sec.android.app.shealth/com.samsung.android.app.shealth.home.HomeMainActivity",
    "com.sec.android.app.shealth/com.sec.android.app.shealth.RootActivity",
    "com.sec.android.app.shealth/com.sec.android.app.shealth.SplashScreenActivity"
+  ],
+  "com.sec.android.daemonapp": [
+   "com.sec.android.daemonapp/com.samsung.android.weather.app.AppLauncherActivity",
+   "com.sec.android.daemonapp/com.sec.android.daemonapp.app.MainActivity"
   ],
   "com.server.auditor.ssh.client": [
    "com.server.auditor.ssh.client/com.google.android.archive.ReactivateActivity",
@@ -1478,6 +1721,28 @@
    "com.x8bit.bitwarden/md5b95ad25b85f158431f24aa9fc17a1c1e.SplashActivity",
    "com.x8bit.bitwarden/md5fb78b69c5ddbc157f4db38fd738139a6.SplashActivity"
   ],
+  "com.xiaomi.market": [
+   "com.xiaomi.market/com.xiaomi.market.ui.DefaultLauncherIcon",
+   "com.xiaomi.market/com.xiaomi.market.ui.MarketTabActivity"
+  ],
+  "com.xiaomi.mipicks": [
+   "com.xiaomi.mipicks/com.xiaomi.market.ui.MarketTabActivity",
+   "com.xiaomi.mipicks/com.xiaomi.mipicks.AppMallAlias",
+   "com.xiaomi.mipicks/com.xiaomi.mipicks.DefaultAlias",
+   "com.xiaomi.mipicks/com.xiaomi.mipicks.MiPicksAlias"
+  ],
+  "com.xiaomi.smarthome": [
+   "com.xiaomi.smarthome/com.google.android.archive.ReactivateActivity",
+   "com.xiaomi.smarthome/com.xiaomi.smarthome.SmartHomeMainActivity",
+   "com.xiaomi.smarthome/com.xiaomi.smarthome.StartupActivity",
+   "com.xiaomi.smarthome/com.xiaomi.smarthome.StockIcon",
+   "com.xiaomi.smarthome/com.xiaomi.smarthome.VevsIcon"
+  ],
+  "com.xiaomi.wearable": [
+   "com.xiaomi.wearable/com.google.android.archive.ReactivateActivity",
+   "com.xiaomi.wearable/com.xiaomi.fitness.login.SplashActivity",
+   "com.xiaomi.wearable/com.xiaomi.wearable.start.privacy.PrivacyActivity"
+  ],
   "com.yahoo.mobile.client.android.mail": [
    "com.yahoo.mobile.client.android.mail/com.google.android.archive.ReactivateActivity",
    "com.yahoo.mobile.client.android.mail/com.yahoo.mobile.client.android.mail.activity.MainActivity",
@@ -1528,6 +1793,10 @@
    "de.komoot.android/de.komoot.android.ui.RootActivityDefault",
    "de.komoot.android/de.komoot.android.ui.RootActivityInverted",
    "de.komoot.android/de.komoot.android.ui.inspiration.InspirationActivity"
+  ],
+  "de.mm20.launcher2.release": [
+   "de.mm20.launcher2.release/de.mm20.launcher2.ui.launcher.LauncherActivity",
+   "de.mm20.launcher2.release/de.mm20.launcher2.ui.legacy.activity.LauncherActivity"
   ],
   "de.number26.android": [
    "de.number26.android/com.n26.home.presentation.HomeActivity",
@@ -1581,6 +1850,14 @@
   "fr.vinted": [
    "fr.vinted/com.vinted.activities.MDActivity",
    "fr.vinted/com.vinted.feature.shell.MDActivity"
+  ],
+  "ginlemon.flowerfree": [
+   "ginlemon.flowerfree/com.min.n.MainActivity",
+   "ginlemon.flowerfree/ginlemon.flower.HomeScreen",
+   "ginlemon.flowerfree/ginlemon.flower.locker.LockerActivity"
+  ],
+  "ginlemon.flowerpro": [
+   "ginlemon.flowerpro/ginlemon.flower.HomeScreen"
   ],
   "helium314.keyboard": [
    "helium314.keyboard/helium314.keyboard.latin.setup.SetupActivity",
@@ -1692,6 +1969,12 @@
   "notion.id": [
    "notion.id/notion.id.MainActivity",
    "notion.id/notion.local.id.MainActivity"
+  ],
+  "org.adw.launcher": [
+   "org.adw.launcher/org.adw.launcher.LauncherActivity"
+  ],
+  "org.adwfreak.launcher": [
+   "org.adwfreak.launcher/org.adw.launcherlib.Launcher"
   ],
   "org.breezyweather": [
    "org.breezyweather/org.breezyweather.main.MainActivity",
