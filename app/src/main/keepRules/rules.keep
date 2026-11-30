@@ -4,6 +4,11 @@
 # For more details, see
 #   https://d.android.com/r/tools/r8/keep-rules
 
+# R8 (AGP 9.5.3) movió CollectionsKt__MutableCollectionsJVMKt al paquete raíz pero dejó su
+# superclase package-private CollectionsKt__IterablesKt en kotlin.collections: el release
+# se cerraba al arrancar con IllegalAccessError. Mantener los paquetes de Kotlin lo evita.
+-keeppackagenames kotlin.**
+
 # If your project uses WebView with JS, uncomment the following
 # and specify the fully qualified class name to the JavaScript interface
 # class:
