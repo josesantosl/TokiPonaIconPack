@@ -31,6 +31,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    // F-Droid: sin el bloque cifrado de dependencias que AGP mete en la firma del APK
+    // (solo lo puede leer Google Play y el escáner de F-Droid lo rechaza).
+    dependenciesInfo {
+        includeInApk = false
+        includeInBundle = false
+    }
     buildFeatures {
         compose = true
         // BuildConfig.DEBUG separa las herramientas de desarrollo (asignar + sync por ADB)
