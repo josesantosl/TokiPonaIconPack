@@ -1,0 +1,2 @@
+• Author credit with a link to GitHub at the bottom of the app
+• Fixed a crash at startup in release builds

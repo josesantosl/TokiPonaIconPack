@@ -33,6 +33,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
@@ -59,6 +60,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
@@ -300,6 +304,7 @@ fun EditorScreen(onOpenGallery: () -> Unit, vm: EditorViewModel = viewModel()) {
                             .padding(top = 8.dp)
                             .clickable { showCredits = true },
                     )
+                    AuthorLine(Modifier.padding(top = 8.dp))
                 }
             }
         }
@@ -468,3 +473,41 @@ private fun SwatchRow(
 }
 
 internal fun Swatch.color(): Color? = argb?.let { Color(it) }
+
+private const val AUTHOR_NAME = "José Santos L."
+private const val AUTHOR_URL = "https://github.com/josesantosl"
+
+/** "Made by (logo de GitHub) José Santos L.": el logo y el nombre son el enlace a su GitHub. */
+@Composable
+private fun AuthorLine(modifier: Modifier = Modifier) {
+    val uriHandler = LocalUriHandler.current
+    val style = MaterialTheme.typography.bodySmall
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Text(
+            stringResource(R.string.made_by),
+            style = style,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Row(
+            Modifier
+                .clip(RoundedCornerShape(4.dp))
+                .clickable(role = Role.Button) { uriHandler.openUri(AUTHOR_URL) }
+                .padding(horizontal = 4.dp, vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(
+                painterResource(R.drawable.ic_github),
+                contentDescription = "GitHub",
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(14.dp),
+            )
+            Text(
+                AUTHOR_NAME,
+                style = style,
+                color = MaterialTheme.colorScheme.primary,
+                textDecoration = TextDecoration.Underline,
+                modifier = Modifier.padding(start = 4.dp),
+            )
+        }
+    }
+}

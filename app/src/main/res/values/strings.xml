@@ -5,6 +5,7 @@
     <string name="how_to_apply">To use the full icon pack: your launcher settings (Nova, Lawnchair, Niagara, Smart Launcher…) → Appearance → Icon pack → Toki Pona Icon Pack.</string>
     <string name="credits_link">Glyphs: Fairfax HD font by Kreative Software (Open Font License). See credits and licenses.</string>
 
+    <string name="made_by" translatable="false">Made by</string>
     <string name="credits_title">Credits and licenses</string>
     <string name="credits_body_fairfax">All sitelen pona glyphs in this app and in the icon pack come from the Fairfax HD font by Kreative Software (Rebecca Bettencourt, jan Lepeka), under the SIL Open Font License. Compounds the font doesn’t include are composed following its own.</string>
     <string name="credits_license_note">The font license is shown in its original language (English).</string>
