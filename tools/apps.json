@@ -190,8 +190,8 @@
       "org.wikipedia/org.wikipedia.main.MainActivity"
     ]},
 
-    { "label": "Toki Pona Icon Pack", "words": "toki pona", "components": ["com.pepesantos.tokiponaiconpack/com.pepesantos.tokiponaiconpack.MainActivity"]},
-    { "label": "Scontrino", "words": "lipu mani", "components": ["com.pepesantos.scontrino/com.pepesantos.scontrino.MainActivity", "com.pepesantos.scontrino/com.pepesantos.scontrino.LauncherDark"]},
+    { "label": "Toki Pona Icon Pack", "words": "toki pona", "components": ["dev.josesantosl.tokiponaiconpack/dev.josesantosl.tokiponaiconpack.MainActivity"]},
+    { "label": "Scontrino", "words": "lipu mani", "components": ["dev.josesantosl.scontrino/dev.josesantosl.scontrino.MainActivity", "dev.josesantosl.scontrino/dev.josesantosl.scontrino.LauncherDark", "dev.josesantosl.scontrino/dev.josesantosl.scontrino.LauncherLight"]},
     { "label": "Compass", "words": "ijo+nasin", "components": ["app.chompass/app.chompass.LauncherGraphite"]},
     { "label": "Organic Maps", "words": "ma", "components": ["app.organicmaps/app.organicmaps.DownloadResourcesActivity"]},
     { "label": "Bitpit Launcher", "words": "tomo", "components": ["bitpit.launcher/bitpit.launcher.ui.HomeActivity"]},

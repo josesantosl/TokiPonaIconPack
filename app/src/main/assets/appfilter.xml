@@ -257,11 +257,13 @@
     <!-- Wikipedia : sona -->
     <item component="ComponentInfo{org.wikipedia/org.wikipedia.main.MainActivity}" drawable="sona" />
     <!-- Toki Pona Icon Pack : toki pona -->
-    <item component="ComponentInfo{com.pepesantos.tokiponaiconpack/com.pepesantos.tokiponaiconpack.MainActivity}" drawable="toki_en_pona" />
+    <item component="ComponentInfo{dev.josesantosl.tokiponaiconpack/dev.josesantosl.tokiponaiconpack.MainActivity}" drawable="toki_en_pona" />
     <!-- Scontrino : lipu mani -->
-    <item component="ComponentInfo{com.pepesantos.scontrino/com.pepesantos.scontrino.MainActivity}" drawable="lipu_en_mani" />
+    <item component="ComponentInfo{dev.josesantosl.scontrino/dev.josesantosl.scontrino.MainActivity}" drawable="lipu_en_mani" />
     <!-- Scontrino : lipu mani -->
-    <item component="ComponentInfo{com.pepesantos.scontrino/com.pepesantos.scontrino.LauncherDark}" drawable="lipu_en_mani" />
+    <item component="ComponentInfo{dev.josesantosl.scontrino/dev.josesantosl.scontrino.LauncherDark}" drawable="lipu_en_mani" />
+    <!-- Scontrino : lipu mani -->
+    <item component="ComponentInfo{dev.josesantosl.scontrino/dev.josesantosl.scontrino.LauncherLight}" drawable="lipu_en_mani" />
     <!-- Compass : ijo+nasin -->
     <item component="ComponentInfo{app.chompass/app.chompass.LauncherGraphite}" drawable="ijo_en_nasin" />
     <!-- Organic Maps : ma -->

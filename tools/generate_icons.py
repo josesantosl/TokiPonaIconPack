@@ -436,7 +436,7 @@ def layout_json(font: Font) -> str:
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
 
-APP_PACKAGE = "com.pepesantos.tokiponaiconpack"
+APP_PACKAGE = "dev.josesantosl.tokiponaiconpack"
 DEVICE_EXPORT = "tokipona_export.json"   # lo escribe la app (data/AssignmentsStore.kt)
 
 

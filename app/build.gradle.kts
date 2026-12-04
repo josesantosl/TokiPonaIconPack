@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.pepesantos.tokiponaiconpack"
+    namespace = "dev.josesantosl.tokiponaiconpack"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.pepesantos.tokiponaiconpack"
+        applicationId = "dev.josesantosl.tokiponaiconpack"
         minSdk = 26
         targetSdk = 37
         versionCode = 2
