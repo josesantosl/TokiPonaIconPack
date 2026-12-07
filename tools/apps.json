@@ -1,5 +1,5 @@
 {
-  "_comment": "Specific glyphs for specific apps. They always win over the generic glyph of their category (tools/categories.json). words: 'toki' | 'sewi1' or 'sewi:1' (variant) | 'ilo tenpo' (automatic: the second word goes inside if the first has a hollow, otherwise stacked with the first word at the bottom) | 'jan^pona' (force stacking) | 'pilin+pona' (force nesting). Optional alt: ['ilo sitelen'] = alternative glyphs, listed next to the main one in the launcher's icon picker (not in appfilter: launchers disagree on which duplicate wins). Run tools/generate_icons.py after editing.",
+  "_comment": "Specific glyphs for specific apps. They always win over the generic glyph of their category (tools/categories.json). words: 'toki' | 'sewi1' or 'sewi:1' (variant) | 'ilo tenpo' (automatic: the second word goes inside if the first has a hollow, otherwise stacked with the first word at the bottom) | 'jan-pona' (force stacking; 'jan^pona' also works) | 'pilin+pona' (force nesting). Optional alt: ['ilo sitelen'] = alternative glyphs, listed next to the main one in the launcher's icon picker (not in appfilter: launchers disagree on which duplicate wins). Run tools/generate_icons.py after editing.",
   "icons": [
     { "label": "Phone", "words": "ilo toki", "components": [
       "com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity",
@@ -150,7 +150,7 @@
     { "label": "Spotify", "words": "kalama", "components": [
       "com.spotify.music/com.spotify.music.MainActivity"
     ]},
-    { "label": "Netflix", "words": "musi", "components": [
+    { "label": "Netflix", "words": "sitelen tawa", "components": [
       "com.netflix.mediaclient/com.netflix.mediaclient.ui.launch.UIWebViewActivity"
     ]},
     { "label": "TikTok", "words": "tawa musi", "components": [
@@ -168,7 +168,7 @@
       "com.twitter.android/com.twitter.android.StartActivity",
       "com.twitter.android/com.x.android.main.MainActivity"
     ]},
-    { "label": "Instagram", "words": "sitelen", "components": [
+    { "label": "Instagram", "words": "sitelen+kule", "components": [
       "com.instagram.android/com.instagram.android.activity.MainTabActivity"
     ]},
     { "label": "Snapchat", "words": "kon", "components": [
@@ -192,7 +192,7 @@
 
     { "label": "Toki Pona Icon Pack", "words": "toki pona", "components": ["dev.josesantosl.tokiponaiconpack/dev.josesantosl.tokiponaiconpack.MainActivity"]},
     { "label": "Scontrino", "words": "lipu mani", "components": ["dev.josesantosl.scontrino/dev.josesantosl.scontrino.MainActivity", "dev.josesantosl.scontrino/dev.josesantosl.scontrino.LauncherDark", "dev.josesantosl.scontrino/dev.josesantosl.scontrino.LauncherLight"]},
-    { "label": "Compass", "words": "ijo+nasin", "components": ["app.chompass/app.chompass.LauncherGraphite"]},
+    { "label": "Chompass", "words": "moku", "components": ["app.chompass/app.chompass.LauncherGraphite"]},
     { "label": "Organic Maps", "words": "ma", "components": ["app.organicmaps/app.organicmaps.DownloadResourcesActivity"]},
     { "label": "Bitpit Launcher", "words": "tomo", "components": ["bitpit.launcher/bitpit.launcher.ui.HomeActivity"]},
     { "label": "Minimal Detox Launcher", "words": "lili", "components": ["com.minimaa.minimal.detox.launcher/com.minimaa.minimal.detox.launcher.MainActivity"]},

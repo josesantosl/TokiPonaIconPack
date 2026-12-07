@@ -40,6 +40,12 @@
       "com.disney.disneyplus", "com.hbo.hbonow", "com.wbd.stream", "com.crunchyroll.crunchyroid",
       "com.plexapp.android", "org.jellyfin.mobile", "org.videolan.vlc", "org.schabi.newpipe",
       "tv.twitch.android.app", "com.kick.mobile",
+      "com.hulu.plus", "com.cbs.app", "com.cbs.ca", "com.peacocktv.peacockandroid", "tv.pluto.android",
+      "com.tubitv", "com.dazn", "tv.wuaki", "com.skyshowtime.skyshowtime.google",
+      "com.apple.atve.androidtv.appletv", "com.viki.android", "com.mubi",
+      "es.plus.yomvi", "rtve.tablet.android", "it.sky.anywhere", "com.nowtv.it", "com.bskyb.nowtv.beta",
+      "fr.francetv.pluzz", "com.canal.android.canal", "com.zdf.android.mediathek",
+      "bbc.iplayer.android", "com.globo.globotv",
       "com.samsung.android.video", "com.samsung.android.videolist", "com.miui.videoplayer", "com.huawei.himovie"
     ]},
     { "label": "music", "words": "kalama musi", "packages": [
@@ -68,7 +74,12 @@
     ]},
     { "label": "food", "words": "moku", "packages": [
       "com.glovo", "com.deliveroo.orderapp", "com.justeat.app.uk", "com.ubercab.eats", "com.app.tgtg",
-      "io.yuka.android"
+      "io.yuka.android",
+      "com.dd.doordash", "com.grubhub.android", "com.takeaway.android",
+      "com.wolt.android", "com.global.foodpanda.android", "com.talabat",
+      "in.swiggy.android", "com.application.zomato", "br.com.brainweb.ifood", "com.grability.rappi",
+      "com.pedidosya", "com.menulog.m", "com.bolt.deliveryclient",
+      "com.sankuai.meituan.takeoutnew", "me.ele", "com.justeat.app.ie"
     ]},
     { "label": "transport", "words": "tawa", "packages": [
       "com.ubercab", "ee.mtakso.client", "com.cabify.rider", "taxi.android.client", "com.goeuro.rosie",
@@ -144,7 +155,9 @@
     ]},
     { "label": "health", "words": "sijelo", "packages": [
       "com.strava", "com.google.android.apps.fitness", "com.sec.android.app.shealth",
-      "com.fitbit.FitbitMobile", "com.myfitnesspal.android",
+      "com.fitbit.FitbitMobile", "com.myfitnesspal.android", "com.yazio.android", "com.fitnow.loseit",
+      "com.sillens.shapeupclub", "com.fatsecret.android", "com.weightwatchers.mobile", "com.zerofasting.zero",
+      "com.fourtechnologies.mynetdiary.ad",
       "com.huawei.health", "com.hihonor.health", "com.mi.health", "com.xiaomi.wearable"
     ]},
     { "label": "carriers", "words": "linja", "packages": [
@@ -180,8 +193,49 @@
     { "label": "terminal", "words": "ilo", "packages": [
       "com.termux", "com.server.auditor.ssh.client", "org.connectbot"
     ]},
+    { "label": "documents", "words": "lipu nimi", "packages": [
+      "com.microsoft.office.word", "com.google.android.apps.docs.editors.docs", "com.zoho.writer"
+    ]},
+    { "label": "spreadsheets", "words": "lipu nanpa", "packages": [
+      "com.microsoft.office.excel", "com.google.android.apps.docs.editors.sheets", "com.zoho.sheet.android"
+    ]},
+    { "label": "presentations", "words": "lipu sitelen", "packages": [
+      "com.microsoft.office.powerpoint", "com.google.android.apps.docs.editors.slides"
+    ]},
+    { "label": "office suites", "words": "lipu", "packages": [
+      "com.microsoft.office.officehubrow", "cn.wps.moffice_eng", "com.mobisystems.office",
+      "com.infraware.office.link", "com.onlyoffice.documents", "com.collabora.libreoffice",
+      "org.documentfoundation.libreoffice", "com.adobe.reader"
+    ]},
+    { "label": "Stardew Valley", "words": "musi+soweli", "packages": [
+      "com.chucklefish.stardewvalley"
+    ]},
+    { "label": "Slay the Spire", "words": "lipu+musi", "packages": [
+      "com.humble.SlayTheSpire"
+    ]},
     { "label": "games", "words": "musi", "packages": [
-      "com.chess", "org.lichess.mobileV2", "com.playstack.balatro.android", "ee.dustland.android.dustlandsudoku"
+      "com.chess", "org.lichess.mobileV2", "com.playstack.balatro.android", "ee.dustland.android.dustlandsudoku",
+      "com.king.candycrushsaga", "com.king.candycrushsodasaga", "com.supercell.clashofclans",
+      "com.supercell.clashroyale", "com.supercell.brawlstars", "com.supercell.hayday", "com.supercell.squad",
+      "com.kiloo.subwaysurf", "com.roblox.client", "com.mojang.minecraftpe", "com.nianticlabs.pokemongo",
+      "com.innersloth.spacemafia", "com.miHoYo.GenshinImpact", "com.HoYoverse.hkrpgoversea", "com.HoYoverse.Nap",
+      "com.tencent.ig", "com.pubg.imobile", "com.dts.freefireth", "com.dts.freefiremax",
+      "com.activision.callofduty.shooter", "com.activision.callofduty.warzone", "com.mobile.legends",
+      "com.gameloft.android.ANMP.GloftA9HM", "com.scopely.monopolygo", "com.dreamgames.royalmatch",
+      "com.playrix.homescapes", "com.playrix.gardenscapes", "com.playrix.township", "com.moonactive.coinmaster",
+      "com.outfit7.mytalkingtomfriends", "com.outfit7.mytalkingtom2", "com.outfit7.talkingtom",
+      "com.ea.gp.fifamobile", "com.ea.game.pvzfree_row", "com.ea.game.pvz2_row", "com.ea.games.r3_row",
+      "com.ea.games.simsfreeplay_row", "com.ea.game.simcitymobile_row", "com.halfbrick.fruitninjafree",
+      "com.imangi.templerun2", "com.rovio.baba", "com.miniclip.eightballpool", "com.fingersoft.hillclimb",
+      "com.sega.sonicdash", "com.nintendo.zaca", "com.nintendo.zara", "jp.pokemon.pokemontcgp",
+      "jp.pokemon.pokemonunite", "com.robtopx.geometryjumplite", "com.robtopx.geometrydashsubzero",
+      "com.kitkagames.fallbuddies", "com.ludo.king", "com.easybrain.sudoku.android", "com.block.juggle",
+      "com.tripledot.solitaire", "com.tripledot.woodoku", "com.ninjakiwi.bloonstd6",
+      "com.lilithgame.roc.gp", "com.bandainamcoent.dblegends_ww", "com.fun.lastwar.gp",
+      "com.riotgames.league.wildrift", "com.riotgames.legendsofruneterra", "com.blizzard.wtcg.hearthstone",
+      "com.devsisters.ck", "com.YoStarEN.Arknights", "com.noodlecake.altosadventure", "com.noodlecake.altosodyssey",
+      "com.ustwo.monumentvalley", "com.playdigious.deadcells.mobile",
+      "com.zynga.livepoker", "com.ea.gp.apexlegendsmobilefps"
     ]}
   ]
 }

@@ -43,6 +43,15 @@
    "au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.MainActivity_9",
    "au.com.shiftyjelly.pocketcasts/au.com.shiftyjelly.pocketcasts.ui.TabWidget"
   ],
+  "bbc.iplayer.android": [
+   "bbc.iplayer.android/bbc.iplayer.android.MainActivity",
+   "bbc.iplayer.android/uk.co.bbc.iplayer.config.ui.ConfigLoadingActivity",
+   "bbc.iplayer.android/uk.co.bbc.iplayer.home.HomeActivity",
+   "bbc.iplayer.android/uk.co.bbc.iplayer.startup.RoutingActivity",
+   "bbc.iplayer.android/uk.co.bbc.iplayer.startup.StartupActivity",
+   "bbc.iplayer.android/uk.co.bbc.iplayer.startup.legacy.routing.LegacyRoutingActivity",
+   "bbc.iplayer.android/uk.co.bbc.iplayer.startup.routing.RoutingActivity"
+  ],
   "bbc.mobile.news.ww": [
    "bbc.mobile.news.ww/bbc.mobile.news.v3.app.TopLevelActivity",
    "bbc.mobile.news.ww/bbc.mobile.news.v3.ui.splash.SplashActivity",
@@ -55,8 +64,31 @@
    "bitpit.launcher/bitpit.launcher.Settings",
    "bitpit.launcher/bitpit.launcher.ui.HomeActivity"
   ],
+  "br.com.brainweb.ifood": [
+   "br.com.brainweb.ifood/br.com.brainweb.ifood.AppIcon",
+   "br.com.brainweb.ifood/br.com.brainweb.ifood.AppIconClub",
+   "br.com.brainweb.ifood/br.com.brainweb.ifood.mvp.splash.view.SplashScreenActivity",
+   "br.com.brainweb.ifood/br.com.ifood.activity.HomeActivity"
+  ],
   "ch.threema.app": [
    "ch.threema.app/ch.threema.app.activities.MainActivity"
+  ],
+  "cn.wps.moffice_eng": [
+   "cn.wps.moffice_eng/cn.wps.moffice.Smart",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.PreStartActivity",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.ab.proxy.a",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.ab.proxy.b",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.ab.proxy.e",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.ab.proxy.en.pdf_b",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.ab.proxy.en.scan_a",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.ab.proxy.en.scan_b",
+   "cn.wps.moffice_eng/cn.wps.moffice.documentmanager.ab.proxy.main",
+   "cn.wps.moffice_eng/cn.wps.moffice.main.local.HomeRootActivity",
+   "cn.wps.moffice_eng/cn.wps.moffice_eng.documentmanager.DocumentManager",
+   "cn.wps.moffice_eng/cn.wps.moffice_eng.documentmanager.PreStartActivity",
+   "cn.wps.moffice_eng/cn.wps.shell.MainActivity",
+   "cn.wps.moffice_eng/com.google.android.archive.ReactivateActivity",
+   "cn.wps.moffice_eng/com.min.n.MainActivity"
   ],
   "co.uk.getmondo": [
    "co.uk.getmondo/co.uk.getmondo.splash.SplashActivity",
@@ -68,6 +100,19 @@
    "co.uk.getmondo/co.uk.getmondo.splash.SplashActivity_Upgrade_Hot_Coral",
    "co.uk.getmondo/co.uk.getmondo.splash.SplashActivity_YoungNeonBlue",
    "co.uk.getmondo/co.uk.getmondo.splash.SplashActivity_YoungNeonYellow"
+  ],
+  "com.HoYoverse.Nap": [
+   "com.HoYoverse.Nap/com.google.android.archive.ReactivateActivity",
+   "com.HoYoverse.Nap/com.miHoYo.Nap",
+   "com.HoYoverse.Nap/com.mihoyo.combosdk.ComboSDKActivity",
+   "com.HoYoverse.Nap/com.mihoyoos.sdk.platform.SchemeActivity"
+  ],
+  "com.HoYoverse.hkrpgoversea": [
+   "com.HoYoverse.hkrpgoversea/com.google.android.archive.ReactivateActivity",
+   "com.HoYoverse.hkrpgoversea/com.mihoyo.combosdk.ComboSDKActivity"
+  ],
+  "com.YoStarEN.Arknights": [
+   "com.YoStarEN.Arknights/com.u8.sdk.U8UnityContext"
   ],
   "com.accuweather.android": [
    "com.accuweather.android/com.accuweather.android.AccuWeather",
@@ -81,12 +126,25 @@
    "com.accuweather.android/com.accuweather.app.SplashScreen",
    "com.accuweather.android/com.accuweather.onboarding.SplashScreen"
   ],
+  "com.activision.callofduty.shooter": [
+   "com.activision.callofduty.shooter/com.epicgames.ui.MainActivity",
+   "com.activision.callofduty.shooter/com.google.android.archive.ReactivateActivity",
+   "com.activision.callofduty.shooter/com.tencent.tmgp.cod.CODMPrivatePermissionActivity",
+   "com.activision.callofduty.shooter/com.tencent.tmgp.cod.PermissionGrantActivity"
+  ],
+  "com.activision.callofduty.warzone": [
+   "com.activision.callofduty.warzone/com.activision.game.MainActivity"
+  ],
   "com.adobe.lrmobile": [
    "com.adobe.lrmobile/com.adobe.lrmobile.LrMobileActivity",
    "com.adobe.lrmobile/com.adobe.lrmobile.StorageCheckActivity",
    "com.adobe.lrmobile/com.google.android.archive.ReactivateActivity",
    "com.adobe.lrmobile/com.jojoy.delegate.JojoyInstallerActivity",
    "com.adobe.lrmobile/io.unity.sdk.android.UnityLauncher"
+  ],
+  "com.adobe.reader": [
+   "com.adobe.reader/com.adobe.reader.AdobeReader",
+   "com.adobe.reader/com.google.android.archive.ReactivateActivity"
   ],
   "com.airbnb.android": [
    "com.airbnb.android/com.airbnb.android.activities.HomeActivityAlias",
@@ -159,6 +217,18 @@
    "com.apple.android.music/com.piyush.music.activities.main.MainActivity",
    "com.apple.android.music/com.soundcloud.android.launcher.LauncherActivity"
   ],
+  "com.apple.atve.androidtv.appletv": [
+   "com.apple.atve.androidtv.appletv/com.apple.android.tv.MainActivity"
+  ],
+  "com.application.zomato": [
+   "com.application.zomato/com.application.zomato.DEFAULT",
+   "com.application.zomato/com.application.zomato.GOLD",
+   "com.application.zomato/com.application.zomato.Splash",
+   "com.application.zomato/com.application.zomato.activities.Splash",
+   "com.application.zomato/com.application.zomato.default",
+   "com.application.zomato/com.application.zomato.gold",
+   "com.application.zomato/com.application.zomato.tabbed.home.HomeActivity"
+  ],
   "com.aspiro.tidal": [
    "com.aspiro.tidal/com.aspiro.wamp.LoginFragmentActivity"
   ],
@@ -175,6 +245,9 @@
    "com.babbel.mobile.android.en/com.babbel.mobile.android.core.presentation.MainActivity",
    "com.babbel.mobile.android.en/com.babbel.mobile.android.core.presentation.mainactivity.screens.MainActivity",
    "com.babbel.mobile.android.en/com.babbel.mobile.android.en.BabbelAppStartPage"
+  ],
+  "com.bandainamcoent.dblegends_ww": [
+   "com.bandainamcoent.dblegends_ww/jp.co.dimps.trad.common.TRADMainActivity"
   ],
   "com.bbva.bbvacontigo": [
    "com.bbva.bbvacontigo/com.bbva.buzz.modules.startup.StartActivity",
@@ -194,6 +267,22 @@
    "com.binance.dev/com.eaas.launcher.activities.main.MainActivity",
    "com.binance.dev/com.google.android.archive.ReactivateActivity"
   ],
+  "com.blizzard.wtcg.hearthstone": [
+   "com.blizzard.wtcg.hearthstone/com.blizzard.wtcg.hearthstone.HearthstoneActivity",
+   "com.blizzard.wtcg.hearthstone/com.blizzard.wtcg.hearthstone.HearthstoneNativeActivity"
+  ],
+  "com.block.juggle": [
+   "com.block.juggle/com.byfen.archiver.MainActivity",
+   "com.block.juggle/com.google.android.archive.ReactivateActivity",
+   "com.block.juggle/com.releasedata.ReleaseDataActivity.SplashActivityKing",
+   "com.block.juggle/org.cocos2dx.javascript.AppActivity",
+   "com.block.juggle/org.cocos2dx.javascript.AppActivity.Default",
+   "com.block.juggle/org.cocos2dx.javascript.SplashActivity"
+  ],
+  "com.bolt.deliveryclient": [
+   "com.bolt.deliveryclient/com.bolt.deliveryclient.MainActivity",
+   "com.bolt.deliveryclient/com.boltdeliveryclientapp.LaunchActivity"
+  ],
   "com.booking": [
    "com.booking/com.booking.CityListActivity-Launcher",
    "com.booking/com.booking.activity.SplashActivity",
@@ -207,6 +296,10 @@
   "com.brave.browser": [
    "com.brave.browser/com.google.android.apps.chrome.Main"
   ],
+  "com.bskyb.nowtv.beta": [
+   "com.bskyb.nowtv.beta/com.nowtv.startup.StartupActivity",
+   "com.bskyb.nowtv.beta/com.peacocktv.legacy.monolith.main.MainActivity"
+  ],
   "com.bunq.android": [
    "com.bunq.android/com.bunq.android.ui.activity.SplashScreenActivity"
   ],
@@ -218,6 +311,20 @@
   "com.cabify.rider": [
    "com.cabify.rider/com.cabify.rider.presentation.splash.SplashActivity"
   ],
+  "com.canal.android.canal": [
+   "com.canal.android.canal/com.canal.ui.mobile.MainActivity"
+  ],
+  "com.cbs.app": [
+   "com.cbs.app/com.cbs.app.screens.startup.SplashActivity",
+   "com.cbs.app/com.paramount.android.pplus.features.splash.mobile.integration.SplashActivity",
+   "com.cbs.app/com.paramount.android.pplus.splash.mobile.integration.SplashActivity"
+  ],
+  "com.cbs.ca": [
+   "com.cbs.ca/com.cbs.app.screens.startup.SplashActivity",
+   "com.cbs.ca/com.paramount.android.pplus.features.splash.mobile.integration.SplashActivity",
+   "com.cbs.ca/com.paramount.android.pplus.splash.mobile.integration.SplashActivity",
+   "com.cbs.ca/com.paramount.android.pplus.splash.tv.ui.activity.SplashMediatorActivity"
+  ],
   "com.chase.sig.android": [
    "com.chase.sig.android/com.chase.sig.android.activity.HomeActivity",
    "com.chase.sig.android/com.chase.sig.android.activity.LoginActivity",
@@ -227,6 +334,17 @@
    "com.chess/com.chess.splash.SplashActivity",
    "com.chess/com.chess.ui.activities.MainActivity",
    "com.chess/com.chess.ui.activities.MainFragmentFaceActivity"
+  ],
+  "com.chucklefish.stardewvalley": [
+   "com.chucklefish.stardewvalley/com.byfen.archiver.MainActivity",
+   "com.chucklefish.stardewvalley/com.chucklefish.stardewvalley.MainActivity",
+   "com.chucklefish.stardewvalley/com.google.android.archive.ReactivateActivity",
+   "com.chucklefish.stardewvalley/com.komodias.mod.SS",
+   "com.chucklefish.stardewvalley/com.min.n.MainActivity",
+   "com.chucklefish.stardewvalley/com.releasedata.ReleaseDataActivity.SplashActivityKing",
+   "com.chucklefish.stardewvalley/crc64e8b22d3833b21ea5.MainActivity",
+   "com.chucklefish.stardewvalley/io.unity.sdk.android.UnityLauncher",
+   "com.chucklefish.stardewvalley/md5dee79b5aa46d0ac87adbcd4b193daa49.MainActivity"
   ],
   "com.claro.miclaro": [
    "com.claro.miclaro/com.claro.app.view.SplashKTVC",
@@ -238,6 +356,13 @@
    "com.coinbase.android/com.coinbase.android.signin.IntroActivity",
    "com.coinbase.android/com.coinbase.retailnativeruntime.LaunchActivity"
   ],
+  "com.collabora.libreoffice": [
+   "com.collabora.libreoffice/com.collabora.libreoffice.LibreOfficeMainActivity",
+   "com.collabora.libreoffice/com.collabora.libreoffice.ui.LibreOfficeUIActivity",
+   "com.collabora.libreoffice/org.libreoffice.LibreOfficeMainActivity",
+   "com.collabora.libreoffice/org.libreoffice.androidapp.ui.LibreOfficeUIActivity",
+   "com.collabora.libreoffice/org.libreoffice.ui.LibreOfficeUIActivity"
+  ],
   "com.crunchyroll.crunchyroid": [
    "com.crunchyroll.crunchyroid/com.crunchyroll.crunchyroid.activities.SplashActivity",
    "com.crunchyroll.crunchyroid/com.crunchyroll.crunchyroid.activity.SplashActivity",
@@ -245,6 +370,15 @@
    "com.crunchyroll.crunchyroid/com.crunchyroll.neo.android.activity.DelegatingActivity",
    "com.crunchyroll.crunchyroid/com.ellation.crunchyroll.presentation.startup.StartupActivity",
    "com.crunchyroll.crunchyroid/com.google.android.archive.ReactivateActivity"
+  ],
+  "com.dazn": [
+   "com.dazn/com.dazn.splash.view.SplashScreenActivity"
+  ],
+  "com.dd.doordash": [
+   "com.dd.doordash/com.dd.doordash.activities.MainActivity",
+   "com.dd.doordash/com.dd.doordash.presentation.main.view.MainActivity",
+   "com.dd.doordash/com.dd.doordash.ui.MainActivity",
+   "com.dd.doordash/com.doordash.consumer.ui.login.LauncherActivity"
   ],
   "com.deepseek.chat": [
    "com.deepseek.chat/com.deepseek.chat.MainActivity",
@@ -261,6 +395,10 @@
   "com.devhd.feedly": [
    "com.devhd.feedly/com.devhd.feedly.Main",
    "com.devhd.feedly/com.devhd.feedly.MainActivity"
+  ],
+  "com.devsisters.ck": [
+   "com.devsisters.ck/com.devsisters.plugin.OvenUnityPlayerActivity",
+   "com.devsisters.ck/com.google.android.archive.ReactivateActivity"
   ],
   "com.discord": [
    "com.discord/com.bse.discord.lock.LockActivity",
@@ -309,11 +447,25 @@
    "com.disney.disneyplus/com.bamtechmedia.dominguez.main.MainActivity",
    "com.disney.disneyplus/com.google.android.archive.ReactivateActivity"
   ],
+  "com.dreamgames.royalmatch": [
+   "com.dreamgames.royalmatch/com.dreamgames.library.DreamUnityPlayerActivity",
+   "com.dreamgames.royalmatch/com.dreamgames.library.SplashActivity",
+   "com.dreamgames.royalmatch/com.google.android.archive.ReactivateActivity"
+  ],
   "com.dropbox.android": [
    "com.dropbox.android/com.dropbox.android.FileBrowser",
    "com.dropbox.android/com.dropbox.android.activity.DbxMainActivity",
    "com.dropbox.android/com.dropbox.android.activity.DropboxBrowser",
    "com.dropbox.android/com.google.android.archive.ReactivateActivity"
+  ],
+  "com.dts.freefiremax": [
+   "com.dts.freefiremax/com.dts.MainActivity",
+   "com.dts.freefiremax/com.dts.freefireth.FFMainActivity"
+  ],
+  "com.dts.freefireth": [
+   "com.dts.freefireth/com.dts.freefireth.FFMainActivity",
+   "com.dts.freefireth/com.dts.freefireth.FacebookActivity",
+   "com.dts.freefireth/com.google.android.archive.ReactivateActivity"
   ],
   "com.duckduckgo.mobile.android": [
    "com.duckduckgo.mobile.android/com.duckduckgo.app.launch.LaunchActivity",
@@ -424,6 +576,50 @@
    "com.duolingo/com.google.android.archive.ReactivateActivity",
    "com.duolingo/com.min.n.MainActivity"
   ],
+  "com.ea.game.pvz2_row": [
+   "com.ea.game.pvz2_row/com.bmgame.install.mount",
+   "com.ea.game.pvz2_row/com.me.game.pmupdatesdk.MainActivity",
+   "com.ea.game.pvz2_row/com.plugin.cloudapp.SplashActivity",
+   "com.ea.game.pvz2_row/com.popcap.PvZ2.PvZ2GameActivity",
+   "com.ea.game.pvz2_row/com.restoretogame.RestoreActivity"
+  ],
+  "com.ea.game.pvzfree_row": [
+   "com.ea.game.pvzfree_row/com.android.support.MainActivity",
+   "com.ea.game.pvzfree_row/com.ea.game.pvzfree_row.COPPAActivity",
+   "com.ea.game.pvzfree_row/com.ea.game.pvzfree_row.PvZActivity",
+   "com.ea.game.pvzfree_row/com.fiveplay.mod.RMS.Recovery",
+   "com.ea.game.pvzfree_row/com.google.android.archive.ReactivateActivity",
+   "com.ea.game.pvzfree_row/uk.lgl.MainActivity"
+  ],
+  "com.ea.game.simcitymobile_row": [
+   "com.ea.game.simcitymobile_row/cn.releasedata.ReleaseDataActivity",
+   "com.ea.game.simcitymobile_row/com.ea.common.LaunchActivity",
+   "com.ea.game.simcitymobile_row/com.google.android.archive.ReactivateActivity",
+   "com.ea.game.simcitymobile_row/com.releasedata.ReleaseDataActivity.SplashActivityKing"
+  ],
+  "com.ea.games.r3_row": [
+   "com.ea.games.r3_row/com.byfen.archiver.MainActivity",
+   "com.ea.games.r3_row/com.firemint.realracing.UnpackAssetsActivity",
+   "com.ea.games.r3_row/com.fiveplay.mod.RMS.Recovery",
+   "com.ea.games.r3_row/com.min.n.MainActivity",
+   "com.ea.games.r3_row/com.normal_archive.app.sdk.WelcomeActivity",
+   "com.ea.games.r3_row/com.releasedata.ReleaseDataActivity.SplashActivityKing"
+  ],
+  "com.ea.games.simsfreeplay_row": [
+   "com.ea.games.simsfreeplay_row/com.ea.games.simsfreeplay.GameActivity"
+  ],
+  "com.ea.gp.apexlegendsmobilefps": [
+   "com.ea.gp.apexlegendsmobilefps/com.epicgames.ue4.GameActivity"
+  ],
+  "com.ea.gp.fifamobile": [
+   "com.ea.gp.fifamobile/com.ea.gp.fifamobile.FifaMainActivity"
+  ],
+  "com.easybrain.sudoku.android": [
+   "com.easybrain.sudoku.android/com.easybrain.sudoku.android.SplashActivity",
+   "com.easybrain.sudoku.android/com.easybrain.sudoku.gui.splash.SplashActivity",
+   "com.easybrain.sudoku.android/com.easybrain.template.SplashActivity",
+   "com.easybrain.sudoku.android/com.google.android.archive.ReactivateActivity"
+  ],
   "com.ebay.mobile": [
    "com.ebay.mobile/com.ebay.mobile.activities.MainActivity",
    "com.ebay.mobile/com.ebay.mobile.activities.eBay",
@@ -467,12 +663,28 @@
    "com.facebook.orca/com.facebook.orca.MainActivity",
    "com.facebook.orca/com.facebook.orca.auth.StartScreenActivity"
   ],
+  "com.fatsecret.android": [
+   "com.fatsecret.android/com.fatsecret.android.ui.activity.StartupActivity"
+  ],
+  "com.fingersoft.hillclimb": [
+   "com.fingersoft.hillclimb/com.fingersoft.game.MainActivity",
+   "com.fingersoft.hillclimb/com.fiveplay.mod.RMS.Recovery",
+   "com.fingersoft.hillclimb/com.jojoy.delegate.JojoyInstallerActivity",
+   "com.fingersoft.hillclimb/com.min.n.MainActivity",
+   "com.fingersoft.hillclimb/com.spl.com.fingersoft.hillclimb.start",
+   "com.fingersoft.hillclimb/com.unity.android.sdk.UnityLauncher",
+   "com.fingersoft.hillclimb/com.unity.sdk.player.U3dLauncher",
+   "com.fingersoft.hillclimb/io.unity3d.sdk.droid.UnitySdkLauncher"
+  ],
   "com.fitbit.FitbitMobile": [
    "com.fitbit.FitbitMobile/com.fitbit.FirstActivity",
    "com.fitbit.FitbitMobile/com.fitbit.FitbitBrandedAlias",
    "com.fitbit.FitbitMobile/com.fitbit.HealthBrandedAlias",
    "com.fitbit.FitbitMobile/com.fitbit.onboarding.landing.LandingActivity",
    "com.fitbit.FitbitMobile/com.qihoo.util.StartActivity"
+  ],
+  "com.fitnow.loseit": [
+   "com.fitnow.loseit/com.fitnow.loseit.MainActivity"
   ],
   "com.flyersoft.moonreaderp": [
    "com.flyersoft.moonreaderp/com.flyersoft.moonreaderp.ActivityMain",
@@ -481,12 +693,32 @@
    "com.flyersoft.moonreaderp/com.unity.android.sdk.PlayerLauncher",
    "com.flyersoft.moonreaderp/com.unity.android.sdk.UnityLauncher"
   ],
+  "com.fourtechnologies.mynetdiary.ad": [
+   "com.fourtechnologies.mynetdiary.ad/com.mynetdiary.auth.AuthActivity"
+  ],
   "com.fsck.k9": [
    "com.fsck.k9/com.fsck.k9.activity.Accounts",
    "com.fsck.k9/com.fsck.k9.activity.MainActivity",
    "com.fsck.k9/com.fsck.k9.activity.MessageCompose",
    "com.fsck.k9/com.fsck.k9.activity.MessageList",
    "com.fsck.k9/net.thunderbird.app.common.MainActivity"
+  ],
+  "com.fun.lastwar.gp": [
+   "com.fun.lastwar.gp/com.im30.aps.debug.UnityPlayerActivityCustom"
+  ],
+  "com.gameloft.android.ANMP.GloftA9HM": [
+   "com.gameloft.android.ANMP.GloftA9HM/com.gameloft.android.ANMP.GloftA9HM.MainActivity",
+   "com.gameloft.android.ANMP.GloftA9HM/com.google.android.archive.ReactivateActivity"
+  ],
+  "com.global.foodpanda.android": [
+   "com.global.foodpanda.android/com.global.foodpanda.android.activities.SplashScreenActivity",
+   "com.global.foodpanda.android/de.foodora.android.ui.launcher.BottomNavLauncherActivity",
+   "com.global.foodpanda.android/de.foodora.android.ui.launcher.LauncherActivity",
+   "com.global.foodpanda.android/de.foodora.android.ui.launcher.LegacyLauncherActivity"
+  ],
+  "com.globo.globotv": [
+   "com.globo.globotv/com.globo.globotv.splash.SplashActivity",
+   "com.globo.globotv/com.globo.globotv.splashmobile.SplashActivity"
   ],
   "com.glovo": [
    "com.glovo/com.glovoapp.onboarding.splash.SplashActivity",
@@ -518,6 +750,25 @@
    "com.google.android.apps.docs/com.google.android.apps.docs.app.MainProxyActivity",
    "com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity",
    "com.google.android.apps.docs/com.google.android.archive.ReactivateActivity"
+  ],
+  "com.google.android.apps.docs.editors.docs": [
+   "com.google.android.apps.docs.editors.docs/com.google.android.apps.docs.app.DocumentOpenerActivityProxy",
+   "com.google.android.apps.docs.editors.docs/com.google.android.apps.docs.app.NewMainProxyActivity",
+   "com.google.android.apps.docs.editors.docs/com.google.android.apps.docs.editors.kix.KixDocumentCreatorActivity",
+   "com.google.android.apps.docs.editors.docs/com.google.android.apps.docs.editors.kix.KixEditorActivity",
+   "com.google.android.apps.docs.editors.docs/com.google.android.archive.ReactivateActivity"
+  ],
+  "com.google.android.apps.docs.editors.sheets": [
+   "com.google.android.apps.docs.editors.sheets/com.google.android.apps.docs.app.DocumentOpenerActivityProxy",
+   "com.google.android.apps.docs.editors.sheets/com.google.android.apps.docs.app.NewMainProxyActivity",
+   "com.google.android.apps.docs.editors.sheets/com.google.android.apps.docs.editors.kix.KixDocumentCreatorActivity",
+   "com.google.android.apps.docs.editors.sheets/com.google.android.apps.docs.editors.kix.KixEditorActivity",
+   "com.google.android.apps.docs.editors.sheets/com.google.android.archive.ReactivateActivity"
+  ],
+  "com.google.android.apps.docs.editors.slides": [
+   "com.google.android.apps.docs.editors.slides/com.google.android.apps.docs.app.NewMainProxyActivity",
+   "com.google.android.apps.docs.editors.slides/com.google.android.apps.docs.editors.punch.PunchActivity",
+   "com.google.android.apps.docs.editors.slides/com.google.android.archive.ReactivateActivity"
   ],
   "com.google.android.apps.fitness": [
    "com.google.android.apps.fitness/com.google.android.apps.fitness.welcome.WelcomeActivity",
@@ -603,6 +854,22 @@
    "com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity",
    "com.google.android.youtube/com.google.android.youtube.app.tablet.HomeActivity",
    "com.google.android.youtube/net.ogmods.youtube.OGDownloadManager1"
+  ],
+  "com.grability.rappi": [
+   "com.grability.rappi/com.grability.app.splash.SplashActivity",
+   "com.grability.rappi/com.rappi.discovery.onboarding.impl.activities.RappiMainEntryActivity"
+  ],
+  "com.grubhub.android": [
+   "com.grubhub.android/com.grubhub.AppBaseLibrary.android.GHSSplashActivity",
+   "com.grubhub.android/com.grubhub.AppBaseLibrary.android.splash.SplashActivity",
+   "com.grubhub.android/com.grubhub.android.j5.activities.StartActivity",
+   "com.grubhub.android/com.grubhub.dinerapp.android.splash.SplashActivity"
+  ],
+  "com.halfbrick.fruitninjafree": [
+   "com.halfbrick.fruitninjafree/com.google.firebase.MessagingUnityPlayerActivity",
+   "com.halfbrick.fruitninjafree/com.halfbrick.fruitninja.FruitNinjaActivity",
+   "com.halfbrick.fruitninjafree/com.halfbrick.mortar.MortarGameActivity",
+   "com.halfbrick.fruitninjafree/com.halfbrick.mortar.MortarGameLauncherActivity"
   ],
   "com.hbo.hbonow": [
    "com.hbo.hbonow/com.hbo.go.LaunchActivity",
@@ -721,6 +988,15 @@
   "com.huawei.wallet": [
    "com.huawei.wallet/com.huawei.wallet.view.MainActivity"
   ],
+  "com.hulu.plus": [
+   "com.hulu.plus/com.hulu.features.splash.SplashActivity",
+   "com.hulu.plus/com.hulu.plusx.activity.Root"
+  ],
+  "com.humble.SlayTheSpire": [
+   "com.humble.SlayTheSpire/android.app.NativeActivity",
+   "com.humble.SlayTheSpire/com.android.support.MainActivity",
+   "com.humble.SlayTheSpire/com.humble.SlayTheSpire.MyLoaderActivity"
+  ],
   "com.ichi2.anki": [
    "com.ichi2.anki/com.ichi2.anki.DeckPicker",
    "com.ichi2.anki/com.ichi2.anki.IntentHandler",
@@ -732,6 +1008,15 @@
    "com.ideashower.readitlater.pro/com.pocket.app.ClassicLogoActivity",
    "com.ideashower.readitlater.pro/com.pocket.app.PocketPrideActivity"
   ],
+  "com.imangi.templerun2": [
+   "com.imangi.templerun2/com.applisto.appcloner.classes.SplashScreenActivity",
+   "com.imangi.templerun2/com.fiveplay.mod.RMS.Recovery",
+   "com.imangi.templerun2/com.imangi.unityactivity.ImangiUnityActivity",
+   "com.imangi.templerun2/com.imangi.unityactivity.ImangiUnityProxyActivity"
+  ],
+  "com.infraware.office.link": [
+   "com.infraware.office.link/com.infraware.service.ActLauncher"
+  ],
   "com.ing.mobile": [
    "com.ing.mobile/com.ing.mobile.app.activities.SplashActivity"
   ],
@@ -740,6 +1025,13 @@
    "com.ingka.ikea.app/com.ingka.ikea.app.SplashActivity",
    "com.ingka.ikea.app/com.ingka.ikea.app.splash.FirstEntryActivity",
    "com.ingka.ikea.app/com.ingka.ikea.app.splash.SplashActivity"
+  ],
+  "com.innersloth.spacemafia": [
+   "com.innersloth.spacemafia/com.d.a",
+   "com.innersloth.spacemafia/com.google.android.archive.ReactivateActivity",
+   "com.innersloth.spacemafia/com.innersloth.spacemafia.EosUnityPlayerActivity",
+   "com.innersloth.spacemafia/com.single.mod.loader.ui.MainActivity",
+   "com.innersloth.spacemafia/com.unity3d.player.UnityPlayerActivity"
   ],
   "com.innologica.inoreader": [
    "com.innologica.inoreader/com.innologica.inoreader.activities.BootstrapActivity"
@@ -765,6 +1057,13 @@
    "com.instagram.barcelona/com.instagram.barcelona.InternalLauncher",
    "com.instagram.barcelona/com.instagram.barcelona.mainactivity.BarcelonaActivity"
   ],
+  "com.justeat.app.ie": [
+   "com.justeat.app.ie/com.jet.singleactivity.ui.MainActivity",
+   "com.justeat.app.ie/com.justeat.app.ui.MainActivity",
+   "com.justeat.app.ie/com.justeat.app.ui.SplashActivity",
+   "com.justeat.app.ie/com.justeat.splash.ui.SplashActivity",
+   "com.justeat.app.ie/com.takeaway.android.activity.Splash"
+  ],
   "com.justeat.app.uk": [
    "com.justeat.app.uk/com.jet.singleactivity.ui.MainActivity",
    "com.justeat.app.uk/com.justeat.app.ui.MainActivity",
@@ -775,6 +1074,34 @@
   ],
   "com.kick.mobile": [
    "com.kick.mobile/com.kick.mobile.MainActivity"
+  ],
+  "com.kiloo.subwaysurf": [
+   "com.kiloo.subwaysurf/cn.releasedata.ReleaseDataActivity.SplashActivityKing",
+   "com.kiloo.subwaysurf/com.google.android.archive.ReactivateActivity",
+   "com.kiloo.subwaysurf/com.kiloo.subwaysurf.RRAndroidPluginActivity",
+   "com.kiloo.subwaysurf/com.kiloo.unityutilities.UnityPluginActivity",
+   "com.kiloo.subwaysurf/com.me.game.pm_tools.MainActivity",
+   "com.kiloo.subwaysurf/com.min.n.MainActivity",
+   "com.kiloo.subwaysurf/com.ms.sdk.plugin.explain.ExplainActivity",
+   "com.kiloo.subwaysurf/com.releasedata.ReleaseDataActivity.SplashActivityKing",
+   "com.kiloo.subwaysurf/com.sybogames.chili.multidex.ChiliMultidexSupportActivity",
+   "com.kiloo.subwaysurf/com.unity.android.sdk.UnityLauncher",
+   "com.kiloo.subwaysurf/io.unity.sdk.android.UnityLauncher"
+  ],
+  "com.king.candycrushsaga": [
+   "com.king.candycrushsaga/com.byfen.archiver.MainActivity",
+   "com.king.candycrushsaga/com.king.candycrushsaga.CandyCrushSagaActivity"
+  ],
+  "com.king.candycrushsodasaga": [
+   "com.king.candycrushsodasaga/com.king.candycrushsodasaga.StritzActivity"
+  ],
+  "com.kitkagames.fallbuddies": [
+   "com.kitkagames.fallbuddies/co.scopely.unity.ScopelyUnityActivity",
+   "com.kitkagames.fallbuddies/com.fiveplay.mod.RMS.Recovery",
+   "com.kitkagames.fallbuddies/com.google.android.archive.ReactivateActivity",
+   "com.kitkagames.fallbuddies/com.pollock_roe.AppOpenAdActivity",
+   "com.kitkagames.fallbuddies/com.scopely.unity.ScopelyUnityActivity",
+   "com.kitkagames.fallbuddies/com.unity3d.player.UnityPlayerActivity"
   ],
   "com.kraken.pay.app": [
    "com.kraken.pay.app/com.kraken.pay.app.MainActivity"
@@ -800,6 +1127,10 @@
   "com.lidl.eci.lidlplus": [
    "com.lidl.eci.lidlplus/es.lidlplus.i18n.StandardLauncher",
    "com.lidl.eci.lidlplus/es.lidlplus.i18n.splash.presentation.view.SplashActivity"
+  ],
+  "com.lilithgame.roc.gp": [
+   "com.lilithgame.roc.gp/com.google.android.archive.ReactivateActivity",
+   "com.lilithgame.roc.gp/com.harry.engine.MainActivity"
   ],
   "com.linkedin.android": [
    "com.linkedin.android/.authenticator.LaunchActivity",
@@ -827,8 +1158,19 @@
    "com.linkedin.android/com.linkedin.android.authenticator.WinterFestivalActivityAlias",
    "com.linkedin.android/com.linkedin.android.authenticator.YIRActivityAlias"
   ],
+  "com.ludo.king": [
+   "com.ludo.king/com.gametion.ludoking.LudoKingPlayerActivity",
+   "com.ludo.king/com.google.firebase.MessagingUnityPlayerActivity",
+   "com.ludo.king/com.unity3d.player.FoldablePlayerActivity",
+   "com.ludo.king/com.unity3d.player.UnityPlayerActivity"
+  ],
   "com.memrise.android.memrisecompanion": [
    "com.memrise.android.memrisecompanion/com.memrise.android.memrisecompanion.ui.activity.LauncherActivity"
+  ],
+  "com.menulog.m": [
+   "com.menulog.m/com.jet.singleactivity.ui.MainActivity",
+   "com.menulog.m/com.justeat.app.ui.SplashActivity",
+   "com.menulog.m/com.justeat.splash.ui.SplashActivity"
   ],
   "com.mi.android.globallauncher": [
    "com.mi.android.globallauncher/com.miui.home.launcher.SplashActivity"
@@ -852,6 +1194,12 @@
    "com.mi.health/com.mi.health.home.HomeActivity",
    "com.mi.health/com.xiaomi.fitness.login.SplashActivity"
   ],
+  "com.miHoYo.GenshinImpact": [
+   "com.miHoYo.GenshinImpact/com.google.android.archive.ReactivateActivity",
+   "com.miHoYo.GenshinImpact/com.miHoYo.GenshinImpact.MainActivity",
+   "com.miHoYo.GenshinImpact/com.miHoYo.GetMobileInfo.MainActivity",
+   "com.miHoYo.GenshinImpact/com.winlator.MainActivity"
+  ],
   "com.microsoft.copilot": [
    "com.microsoft.copilot/com.google.android.archive.ReactivateActivity",
    "com.microsoft.copilot/com.microsoft.copilotn.MainActivity",
@@ -872,6 +1220,15 @@
    "com.microsoft.emmx/com.microsoft.ruby.Main8",
    "com.microsoft.emmx/com.microsoft.ruby.Main9"
   ],
+  "com.microsoft.office.excel": [
+   "com.microsoft.office.excel/com.microsoft.office.apphost.LaunchActivity",
+   "com.microsoft.office.excel/com.microsoft.office.excel.excelMainActivity"
+  ],
+  "com.microsoft.office.officehubrow": [
+   "com.microsoft.office.officehubrow/com.google.android.archive.ReactivateActivity",
+   "com.microsoft.office.officehubrow/com.microsoft.office.officemobile.OfficeMobileActivity",
+   "com.microsoft.office.officehubrow/com.microsoft.office.officesuite.OfficeSuiteActivity"
+  ],
   "com.microsoft.office.onenote": [
    "com.microsoft.office.onenote/com.microsoft.office.onenote.ui.ONMLauncherActivity",
    "com.microsoft.office.onenote/com.microsoft.office.onenote.ui.ONMSplashActivity"
@@ -884,6 +1241,14 @@
    "com.microsoft.office.outlook/com.microsoft.office.outlook.activities.HubActivity",
    "com.microsoft.office.outlook/com.microsoft.office.outlook.ui.miit.MiitLauncherActivity"
   ],
+  "com.microsoft.office.powerpoint": [
+   "com.microsoft.office.powerpoint/com.microsoft.office.apphost.LaunchActivity",
+   "com.microsoft.office.powerpoint/com.microsoft.office.powerpoint.PPTActivity"
+  ],
+  "com.microsoft.office.word": [
+   "com.microsoft.office.word/com.microsoft.office.apphost.LaunchActivity",
+   "com.microsoft.office.word/com.microsoft.office.word.WordActivity"
+  ],
   "com.microsoft.skydrive": [
    "com.microsoft.skydrive/com.microsoft.skydrive.MainActivity",
    "com.microsoft.skydrive/com.microsoft.skydrive.photos.PhotosLauncherActivity"
@@ -895,6 +1260,14 @@
   "com.microsoft.todos": [
    "com.microsoft.todos/com.microsoft.todos.ui.LaunchActivity",
    "com.microsoft.todos/com.microsoft.todoss"
+  ],
+  "com.miniclip.eightballpool": [
+   "com.miniclip.eightballpool/com.google.android.archive.ReactivateActivity",
+   "com.miniclip.eightballpool/com.miniclip.eightballpool.EightBallPoolActivity",
+   "com.miniclip.eightballpool/n8ae02937.g7462ad39.b3cc55929.h661283e0",
+   "com.miniclip.eightballpool/t56087fdc.ad4e5b84d.k0c85e5d1.v8b183d61",
+   "com.miniclip.eightballpool/wa22751fd.e9bc845dd.j3b2598d4.zb77b41c6",
+   "com.miniclip.eightballpool/zf235d911.x76eca624.k16362b0b.k7549afdc"
   ],
   "com.miui.compass": [
    "com.miui.compass/com.miui.compass.CompassActivity",
@@ -944,6 +1317,47 @@
    "com.miui.weather2/com.miui.weather2.ActivityWeatherMain",
    "com.miui.weather2/com.miui.weather2.WeatherBaseScreen"
   ],
+  "com.mobile.legends": [
+   "com.mobile.legends/com.google.android.archive.ReactivateActivity",
+   "com.mobile.legends/com.moba.unityplugin.MobaGameMainActivity",
+   "com.mobile.legends/com.moba.unityplugin.MobaGameMainActivityWithExtractor",
+   "com.mobile.legends/com.moba.unityplugin.MobaGameMainActivityWithExtractor1"
+  ],
+  "com.mobisystems.office": [
+   "com.mobisystems.office/com.mobisystems.office.splashScreen.SplashScreenActivity"
+  ],
+  "com.mojang.minecraftpe": [
+   "com.mojang.minecraftpe/com.aiwu.Splash",
+   "com.mojang.minecraftpe/com.aiwu.agree.AiwuAgreementActivity",
+   "com.mojang.minecraftpe/com.byfen.archiver.MainActivity",
+   "com.mojang.minecraftpe/com.d.a",
+   "com.mojang.minecraftpe/com.feng.ym.ad.YMLoginActivity",
+   "com.mojang.minecraftpe/com.fiveplay.mod.RMS.Recovery",
+   "com.mojang.minecraftpe/com.game.god.FaActivity",
+   "com.mojang.minecraftpe/com.github.rcnkdi.adtemplate.chuanshanjia.CSJSplashAdShowActivity",
+   "com.mojang.minecraftpe/com.github.rcnkdi.adtemplate.youlianghui.YLHSplashAdShowActivity",
+   "com.mojang.minecraftpe/com.google.android.archive.ReactivateActivity",
+   "com.mojang.minecraftpe/com.jojoy.delegate.JojoyInstallerActivity",
+   "com.mojang.minecraftpe/com.kuaiyouxi.gamepad.sdk.shell.KyxShellActivity",
+   "com.mojang.minecraftpe/com.me.game.pm_tools.MainActivity",
+   "com.mojang.minecraftpe/com.me.game.pmupdatesdk.MainActivity",
+   "com.mojang.minecraftpe/com.mod.activity.SplashActivity",
+   "com.mojang.minecraftpe/com.mojang.minecraftpe.MainActivity",
+   "com.mojang.minecraftpe/com.mojang.minecraftpe.Minecraft_Market",
+   "com.mojang.minecraftpe/com.normal_archive.app.sdk.WelcomeActivity",
+   "com.mojang.minecraftpe/com.qihoo.util.StartActivity",
+   "com.mojang.minecraftpe/com.qiqiersan.sdk.QqesShellActivity",
+   "com.mojang.minecraftpe/com.showmcad.BoxPushActivity",
+   "com.mojang.minecraftpe/com.unity.android.sdk.UnityLauncher",
+   "com.mojang.minecraftpe/io.unity.sdk.android.UnityLauncher",
+   "com.mojang.minecraftpe/io.unity3d.sdk.droid.UnitySdkLauncher"
+  ],
+  "com.moonactive.coinmaster": [
+   "com.moonactive.coinmaster/com.moon.coinmaster.android.GameActivity"
+  ],
+  "com.mubi": [
+   "com.mubi/com.mubi.ui.MainActivity"
+  ],
   "com.myfitnesspal.android": [
    "com.myfitnesspal.android/com.google.android.archive.ReactivateActivity",
    "com.myfitnesspal.android/com.min.n.MainActivity",
@@ -963,14 +1377,55 @@
    "com.nextcloud.client/com.nmc.android.ui.LauncherActivity",
    "com.nextcloud.client/com.owncloud.android.ui.activity.FileDisplayActivity"
   ],
+  "com.nianticlabs.pokemongo": [
+   "com.nianticlabs.pokemongo/com.google.android.archive.ReactivateActivity",
+   "com.nianticlabs.pokemongo/com.nianticlabs.platform.launcher.NianticUnityPlayerActivity",
+   "com.nianticlabs.pokemongo/com.nianticproject.holoholo.libholoholo.unity.UnityMainActivity",
+   "com.nianticlabs.pokemongo/com.unity3d.player.UnityPlayerActivity",
+   "com.nianticlabs.pokemongo/com.unity3d.player.UnityPlayerNativeActivity",
+   "com.nianticlabs.pokemongo/m.u.h.a.MainActivity"
+  ],
   "com.niksoftware.snapseed": [
    "com.niksoftware.snapseed/com.google.android.apps.snapseed.MainActivity",
    "com.niksoftware.snapseed/com.google.android.apps.snapseed.WelcomeScreenActivity",
    "com.niksoftware.snapseed/com.niksoftware.snapseed.MainActivity",
    "com.niksoftware.snapseed/com.releasedata.ReleaseDataActivity.SplashActivityKing"
   ],
+  "com.ninjakiwi.bloonstd6": [
+   "com.ninjakiwi.bloonstd6/com.fiveplay.mod.RMS.Recovery",
+   "com.ninjakiwi.bloonstd6/com.google.android.archive.ReactivateActivity",
+   "com.ninjakiwi.bloonstd6/com.unity.android.sdk.PlayerLauncher",
+   "com.ninjakiwi.bloonstd6/com.unity.android.sdk.UnityLauncher",
+   "com.ninjakiwi.bloonstd6/com.unity3d.player.UnityPlayerActivity",
+   "com.ninjakiwi.bloonstd6/io.unity.sdk.droid.UnitySdkLauncher"
+  ],
+  "com.nintendo.zaca": [
+   "com.nintendo.zaca/com.snslinkage.dena.snslinkageunityplugin.SnsLinkageSafeUnityPlayerNativeActivity"
+  ],
+  "com.nintendo.zara": [
+   "com.nintendo.zara/com.dena.unity3d.player.MyUnityPlayerActivity",
+   "com.nintendo.zara/com.snslinkage.dena.snslinkageunityplugin.SnsLinkageSafeUnityPlayerNativeActivity",
+   "com.nintendo.zara/com.unity3d.player.UnityPlayerActivity"
+  ],
+  "com.noodlecake.altosadventure": [
+   "com.noodlecake.altosadventure/com.fiveplay.mod.RMS.Recovery",
+   "com.noodlecake.altosadventure/com.prime31.UnityPlayerNativeActivity",
+   "com.noodlecake.altosadventure/com.unity3d.player.UnityPlayerActivity"
+  ],
+  "com.noodlecake.altosodyssey": [
+   "com.noodlecake.altosodyssey/com.unity3d.player.UnityPlayerActivity"
+  ],
+  "com.nowtv.it": [
+   "com.nowtv.it/com.nowtv.startup.StartupActivity",
+   "com.nowtv.it/com.peacocktv.legacy.monolith.main.MainActivity"
+  ],
   "com.onepassword.android": [
    "com.onepassword.android/com.onepassword.android.app.StartActivity"
+  ],
+  "com.onlyoffice.documents": [
+   "com.onlyoffice.documents/app.editors.manager.ui.activities.login.SplashActivity",
+   "com.onlyoffice.documents/app.editors.manager.ui.activities.main.MainActivity",
+   "com.onlyoffice.documents/app.editors.manager.ui.activities.main.OnBoardingActivity"
   ],
   "com.openai.chatgpt": [
    "com.openai.chatgpt/com.google.android.archive.ReactivateActivity",
@@ -995,6 +1450,26 @@
   "com.orange.orangeetmoi": [
    "com.orange.orangeetmoi/com.orange.care.core.ui.SplashScreenActivity"
   ],
+  "com.outfit7.mytalkingtom2": [
+   "com.outfit7.mytalkingtom2/com.google.android.archive.ReactivateActivity",
+   "com.outfit7.mytalkingtom2/com.outfit7.felis.SplashActivity",
+   "com.outfit7.mytalkingtom2/com.outfit7.felis.SplashActivityChangeableIcon",
+   "com.outfit7.mytalkingtom2/com.outfit7.felis.SplashActivityFour",
+   "com.outfit7.mytalkingtom2/com.outfit7.felis.SplashActivitySeven",
+   "com.outfit7.mytalkingtom2/com.outfit7.felis.SplashActivitySix",
+   "com.outfit7.mytalkingtom2/com.outfit7.sabretooth.MainActivity"
+  ],
+  "com.outfit7.mytalkingtomfriends": [
+   "com.outfit7.mytalkingtomfriends/com.outfit7.felis.SplashActivity",
+   "com.outfit7.mytalkingtomfriends/com.outfit7.felis.SplashActivityChangeableIcon",
+   "com.outfit7.mytalkingtomfriends/com.outfit7.felis.SplashActivityFive"
+  ],
+  "com.outfit7.talkingtom": [
+   "com.outfit7.talkingtom/com.outfit7.felis.SplashActivity",
+   "com.outfit7.talkingtom/com.outfit7.talkingtom.Main",
+   "com.outfit7.talkingtom/com.outfit7.talkingtom.SplashActivity",
+   "com.outfit7.talkingtom/com.releasedata.ReleaseDataActivity.SplashActivityKing"
+  ],
   "com.paypal.android.p2pmobile": [
    "com.paypal.android.p2pmobile/com.google.android.archive.ReactivateActivity",
    "com.paypal.android.p2pmobile/com.paypal.android.p2pmobile.activity.GridLauncherActivity",
@@ -1003,6 +1478,20 @@
    "com.paypal.android.p2pmobile/com.paypal.android.p2pmobile.p2p",
    "com.paypal.android.p2pmobile/com.paypal.android.p2pmobile.startup.activities.StartupActivity",
    "com.paypal.android.p2pmobile/com.paypal.oslo.app.MainActivity"
+  ],
+  "com.peacocktv.peacockandroid": [
+   "com.peacocktv.peacockandroid/com.nowtv.startup.StartupActivity",
+   "com.peacocktv.peacockandroid/com.nowtv.view.activity.manhattan.MainActivity",
+   "com.peacocktv.peacockandroid/com.peacock.peacocktv.GoogleMainActivity",
+   "com.peacocktv.peacockandroid/com.peacocktv.legacy.monolith.main.MainActivity"
+  ],
+  "com.pedidosya": [
+   "com.pedidosya/com.google.android.archive.ReactivateActivity",
+   "com.pedidosya/com.pedidosya.access.initialization.SplashActivity",
+   "com.pedidosya/com.pedidosya.access.splash.SplashActivity",
+   "com.pedidosya/com.pedidosya.activities.PedidosYaActivity",
+   "com.pedidosya/com.pedidosya.activities.SplashActivity",
+   "com.pedidosya/com.pedidosya.main.access.initialization.SplashActivity"
   ],
   "com.philips.lighting.hue2": [
    "com.philips.lighting.hue2/com.philips.lighting.hue2.ContentActivity"
@@ -1022,6 +1511,23 @@
    "com.pinterest/com.pinterest.activity.ExperimentPinterestActivity",
    "com.pinterest/com.pinterest.activity.PinterestActivity",
    "com.pinterest/com.pinterest.classic.activity.PinterestActivity"
+  ],
+  "com.playdigious.deadcells.mobile": [
+   "com.playdigious.deadcells.mobile/com.an1.unpackdata.MainActivity",
+   "com.playdigious.deadcells.mobile/com.fiveplay.mod.RMS.Recovery",
+   "com.playdigious.deadcells.mobile/com.playdigious.deadcells.mobile.DeadCellsLoader",
+   "com.playdigious.deadcells.mobile/com.playdigious.deadcells.mobile.DeadCellsLoading"
+  ],
+  "com.playrix.gardenscapes": [
+   "com.playrix.gardenscapes/com.playrix.gardenscapes.LoadActivityStore",
+   "com.playrix.gardenscapes/com.playrix.gardenscapes.StoreActivity"
+  ],
+  "com.playrix.homescapes": [
+   "com.playrix.homescapes/com.playrix.homescapes.GoogleActivity",
+   "com.playrix.homescapes/com.playrix.homescapes.GoogleGameActivity"
+  ],
+  "com.playrix.township": [
+   "com.playrix.township/com.playrix.township.Launcher"
   ],
   "com.playstack.balatro.android": [
    "com.playstack.balatro.android/com.byfen.archiver.MainActivity",
@@ -1045,6 +1551,10 @@
    "com.plexapp.android/com.plexapp.plex.activities.SplashActivity",
    "com.plexapp.android/com.plexapp.plex.activities.mobile.PickUserActivity",
    "com.plexapp.android/tv.plex.app.MainActivity"
+  ],
+  "com.pubg.imobile": [
+   "com.pubg.imobile/CrackMonkey.free.menu.MainActivity",
+   "com.pubg.imobile/com.epicgames.ue4.SplashActivity"
   ],
   "com.readdle.spark": [
    "com.readdle.spark/com.readdle.spark.app.MainActivity",
@@ -1075,6 +1585,42 @@
    "com.reddit.frontpage/launcher.vitruvian",
    "com.reddit.frontpage/launcher.wallstreet",
    "com.reddit.frontpage/launcher.worldcup2026"
+  ],
+  "com.riotgames.league.wildrift": [
+   "com.riotgames.league.wildrift/com.google.android.archive.ReactivateActivity",
+   "com.riotgames.league.wildrift/com.tencent.lolm.lgame"
+  ],
+  "com.riotgames.legendsofruneterra": [
+   "com.riotgames.legendsofruneterra/com.riotgames.legendsofruneterra.LoRActivity",
+   "com.riotgames.legendsofruneterra/com.riotgames.mobilesdk.RiotSDKActivity"
+  ],
+  "com.roblox.client": [
+   "com.roblox.client/com.google.android.archive.ReactivateActivity",
+   "com.roblox.client/com.lib.so.MainActivity",
+   "com.roblox.client/com.me.game.pmupdatesdk.MainActivity",
+   "com.roblox.client/com.min.n.MainActivity",
+   "com.roblox.client/com.roblox.client.ActivitySplash",
+   "com.roblox.client/com.roblox.client.startup.ActivitySplash",
+   "com.roblox.client/com.roblox.client.startup.LauncherAliasClassic",
+   "com.roblox.client/com.roblox.client.startup.LauncherAliasHalloween2026",
+   "com.roblox.client/com.roblox.client.startup.LauncherAliasMain",
+   "com.roblox.client/com.roblox.client.startup.MainGameActivity",
+   "com.roblox.client/com.roblox.gloop.Activity"
+  ],
+  "com.robtopx.geometrydashsubzero": [
+   "com.robtopx.geometrydashsubzero/com.google.android.archive.ReactivateActivity",
+   "com.robtopx.geometrydashsubzero/com.robtopx.geometrydashsubzero.GeometryDashSubZero",
+   "com.robtopx.geometrydashsubzero/com.robtopx.geometryjumplite.GeometryDashLite"
+  ],
+  "com.robtopx.geometryjumplite": [
+   "com.robtopx.geometryjumplite/com.google.android.archive.ReactivateActivity",
+   "com.robtopx.geometryjumplite/com.robtopx.geometryjumplite.GeometryDashLite"
+  ],
+  "com.rovio.baba": [
+   "com.rovio.baba/com.google.android.archive.ReactivateActivity",
+   "com.rovio.baba/com.rovio.abba.vkquality.VkQualityActivity",
+   "com.rovio.baba/com.unity3d.player.UnityPlayerActivity",
+   "com.rovio.baba/rovio.baba.facebook.AbbaUnityActivity"
   ],
   "com.ryanair.cheapflights": [
    "com.ryanair.cheapflights/com.google.android.archive.ReactivateActivity",
@@ -1128,6 +1674,14 @@
    "com.samsung.android.videolist/com.samsung.android.videolist.list.activity.VideoList",
    "com.samsung.android.videolist/com.samsung.android.videolist.list.root.activity.VideoList"
   ],
+  "com.sankuai.meituan.takeoutnew": [
+   "com.sankuai.meituan.takeoutnew/com.sankuai.meituan.takeoutnew.ui.page.boot.WelcomeActivity"
+  ],
+  "com.scopely.monopolygo": [
+   "com.scopely.monopolygo/com.google.android.archive.ReactivateActivity",
+   "com.scopely.monopolygo/com.scopely.unity.MoGoUnityPlayerActivity",
+   "com.scopely.monopolygo/com.scopely.unity.ScopelyUnityActivity"
+  ],
   "com.sec.android.app.fm": [
    "com.sec.android.app.fm/com.sec.android.app.fm.MainActivity"
   ],
@@ -1165,6 +1719,11 @@
    "com.sec.android.daemonapp/com.samsung.android.weather.app.AppLauncherActivity",
    "com.sec.android.daemonapp/com.sec.android.daemonapp.app.MainActivity"
   ],
+  "com.sega.sonicdash": [
+   "com.sega.sonicdash/com.hardlightstudio.dev.sonicdash.downloader.StartupActivity",
+   "com.sega.sonicdash/com.hardlightstudio.dev.sonicdash.plugin.DashActivity",
+   "com.sega.sonicdash/com.sega.gamelib.ActivityGame"
+  ],
   "com.server.auditor.ssh.client": [
    "com.server.auditor.ssh.client/com.google.android.archive.ReactivateActivity",
    "com.server.auditor.ssh.client/com.server.auditor.ssh.client.navigation.MainActivity",
@@ -1180,10 +1739,20 @@
    "com.shazam.android/com.shazam.android.activities.SplashActivity",
    "com.shazam.android/vn.adflex.sdk.AdFlexSDKActivity"
   ],
+  "com.sillens.shapeupclub": [
+   "com.sillens.shapeupclub/com.lifesum.android.main.MainActivity",
+   "com.sillens.shapeupclub/com.sillens.shapeupclub.MainActivity"
+  ],
   "com.skype.raider": [
    "com.skype.raider/com.skype.raider.Main",
    "com.skype.raider/com.skype.raider.ui.SplashScreenActivity",
    "com.skype.raider/com.skype4life.MainActivity"
+  ],
+  "com.skyshowtime.skyshowtime.google": [
+   "com.skyshowtime.skyshowtime.google/com.nowtv.startup.StartupActivity",
+   "com.skyshowtime.skyshowtime.google/com.nowtv.view.activity.manhattan.MainActivity",
+   "com.skyshowtime.skyshowtime.google/com.peacock.peacocktv.GoogleMainActivity",
+   "com.skyshowtime.skyshowtime.google/com.peacocktv.legacy.monolith.main.MainActivity"
   ],
   "com.snapchat.android": [
    "com.snapchat.android/.LandingPageActivity",
@@ -1326,8 +1895,51 @@
    "com.strava/com.strava.SplashActivityRunningIcon",
    "com.strava/com.strava.SplashActivityTealIcon"
   ],
+  "com.supercell.brawlstars": [
+   "com.supercell.brawlstars/com.google.android.archive.ReactivateActivity",
+   "com.supercell.brawlstars/com.supercell.brawlstars.GameApp"
+  ],
+  "com.supercell.clashofclans": [
+   "com.supercell.clashofclans/com.google.android.archive.ReactivateActivity",
+   "com.supercell.clashofclans/com.supercell.clashofclans.GameApp",
+   "com.supercell.clashofclans/com.supercell.titan.GameApp",
+   "com.supercell.clashofclans/org.ironfoxoss.ironfox.App"
+  ],
+  "com.supercell.clashroyale": [
+   "com.supercell.clashroyale/com.google.android.archive.ReactivateActivity",
+   "com.supercell.clashroyale/com.supercell.clashroyale.GameApp",
+   "com.supercell.clashroyale/com.supercell.titan.GameApp"
+  ],
+  "com.supercell.hayday": [
+   "com.supercell.hayday/com.google.android.archive.ReactivateActivity",
+   "com.supercell.hayday/com.supercell.hayday.GameApp"
+  ],
+  "com.supercell.squad": [
+   "com.supercell.squad/com.google.android.archive.ReactivateActivity",
+   "com.supercell.squad/com.supercell.squad.GameApp"
+  ],
+  "com.takeaway.android": [
+   "com.takeaway.android/com.jet.singleactivity.ui.MainActivity",
+   "com.takeaway.android/com.justeat.splash.ui.SplashActivity",
+   "com.takeaway.android/com.takeaway.android.Startup",
+   "com.takeaway.android/com.takeaway.android.Welcome",
+   "com.takeaway.android/com.takeaway.android.activity.Splash"
+  ],
+  "com.talabat": [
+   "com.talabat/com.talabat.FlutterLandingScreen",
+   "com.talabat/com.talabat.LandingScreen",
+   "com.talabat/com.talabat.MainActivityDefault",
+   "com.talabat/com.talabat.MainActivityQatar",
+   "com.talabat/com.talabat.MainActivityRamadan",
+   "com.talabat/com.talabat.MainActivityUae"
+  ],
   "com.tavultesoft.kmapro": [
    "com.tavultesoft.kmapro/com.tavultesoft.kmapro.SplashScreenActivity"
+  ],
+  "com.tencent.ig": [
+   "com.tencent.ig/com.droiddeck.launcher.MainActivity",
+   "com.tencent.ig/com.epicgames.ue4.SplashActivity",
+   "com.tencent.ig/com.xj.app.DeepLinkRouterActivity"
   ],
   "com.tencent.mm": [
    "com.tencent.mm/com.google.android.archive.ReactivateActivity",
@@ -1437,6 +2049,16 @@
    "com.tranzmate/com.moovit.app.home.HomeActivity",
    "com.tranzmate/com.moovit.home.HomeActivity"
   ],
+  "com.tripledot.solitaire": [
+   "com.tripledot.solitaire/com.imagepicker.CustomUnityPlayerActivity"
+  ],
+  "com.tripledot.woodoku": [
+   "com.tripledot.woodoku/com.unity3d.player.UnityPlayerActivity"
+  ],
+  "com.tubitv": [
+   "com.tubitv/com.google.android.archive.ReactivateActivity",
+   "com.tubitv/com.tubitv.activities.MainActivity"
+  ],
   "com.tumblr": [
    "com.tumblr/com.google.android.archive.ReactivateActivity",
    "com.tumblr/com.tumblr.ui.activity.JumpoffActivity",
@@ -1491,6 +2113,11 @@
    "com.unicredit/com.unicredit.MainActivity",
    "com.unicredit/com.unicredit.UniCreditMobileBanking"
   ],
+  "com.ustwo.monumentvalley": [
+   "com.ustwo.monumentvalley/com.fiveplay.mod.RMS.Recovery",
+   "com.ustwo.monumentvalley/com.unity3d.player.UnityPlayerActivity",
+   "com.ustwo.monumentvalley/com.ustwo.deviceutil.MainActivity"
+  ],
   "com.venmo": [
    "com.venmo/com.venmo.AppExperienceLauncherActivity",
    "com.venmo/com.venmo.TabCentralActivity",
@@ -1515,6 +2142,11 @@
    "com.viber.voip/com.viber.voip.WelcomeActivity.Spring",
    "com.viber.voip/com.viber.voip.WelcomeActivity.Unicorn",
    "com.viber.voip/com.viber.voip.registration.RegistrationActivity"
+  ],
+  "com.viki.android": [
+   "com.viki.android/com.viki.android.SplashActivity",
+   "com.viki.android/com.viki.android.tv.activity.SplashActivity",
+   "com.viki.android/com.viki.android.ui.splash.SplashActivity"
   ],
   "com.vivaldi.browser": [
    "com.vivaldi.browser/com.google.android.apps.chrome.Main",
@@ -1563,6 +2195,9 @@
   "com.weather.Weather": [
    "com.weather.Weather/com.weather.Weather.app.SplashScreenActivity",
    "com.weather.Weather/com.weather.corgikit.view.CorgiActivity"
+  ],
+  "com.weightwatchers.mobile": [
+   "com.weightwatchers.mobile/ui.activity.SplashScreen"
   ],
   "com.wf.wellsfargomobile": [
    "com.wf.wellsfargomobile/com.wf.wellsfargomobile.LauncherActivity",
@@ -1716,6 +2351,10 @@
   "com.whatsapp.w4b": [
    "com.whatsapp.w4b/com.whatsapp.Main"
   ],
+  "com.wolt.android": [
+   "com.wolt.android/com.wolt.android.activities.LauncherActivity",
+   "com.wolt.android/com.wolt.android.activities.MainActivity"
+  ],
   "com.x8bit.bitwarden": [
    "com.x8bit.bitwarden/com.x8bit.bitwarden.MainActivity",
    "com.x8bit.bitwarden/md5b95ad25b85f158431f24aa9fc17a1c1e.SplashActivity",
@@ -1749,6 +2388,21 @@
    "com.yahoo.mobile.client.android.mail/com.yahoo.mobile.client.android.mail.activity.MessageList",
    "com.yahoo.mobile.client.android.mail/com.yahoo.mobile.client.android.mail.activity.YahooMail"
   ],
+  "com.yazio.android": [
+   "com.yazio.android/com.yazio.android.feature.splash.SplashActivity",
+   "com.yazio.android/com.yazio.android.login.LoginActivity",
+   "com.yazio.android/yazio.feature.MainActivity",
+   "com.yazio.android/yazio.login.LoginActivity"
+  ],
+  "com.zdf.android.mediathek": [
+   "com.zdf.android.mediathek/com.zdf.android.mediathek.MainActivity",
+   "com.zdf.android.mediathek/com.zdf.android.mediathek.PlatformSwitch",
+   "com.zdf.android.mediathek/com.zdf.android.mediathek.handheld.MainActivity",
+   "com.zdf.android.mediathek/com.zdf.android.mediathek.ui.splash.SplashActivity"
+  ],
+  "com.zerofasting.zero": [
+   "com.zerofasting.zero/com.zerofasting.zero.MainActivity"
+  ],
   "com.zhiliaoapp.musically": [
    "com.zhiliaoapp.musically/cat.narezany.margyt.Icon19",
    "com.zhiliaoapp.musically/cat.narezany.margyt.Icon20",
@@ -1763,6 +2417,19 @@
    "com.zhiliaoapp.musically/com.windukk.mod.icon.parody",
    "com.zhiliaoapp.musically/com.zhiliaoapp.musically.MainActivity",
    "com.zhiliaoapp.musically/com.zhiliaoapp.musically.activity.SplashActivity"
+  ],
+  "com.zoho.sheet.android": [
+   "com.zoho.sheet.android/com.zoho.sheet.android.doclisting.DocListingActivity"
+  ],
+  "com.zoho.writer": [
+   "com.zoho.writer/com.zoho.writer.activity.LauncherActivity"
+  ],
+  "com.zynga.livepoker": [
+   "com.zynga.livepoker/com.prime31.UnityPlayerProxyActivity",
+   "com.zynga.livepoker/com.zynga.ZyngaUnityActivity.ZyngaUnityActivity",
+   "com.zynga.livepoker/com.zynga.livepoker.LivePokerApplication",
+   "com.zynga.livepoker/com.zynga.livepoker.presentation.LoadingActivity",
+   "com.zynga.livepoker/com.zynga.pokerlibrary.LivePokerApplication"
   ],
   "com.zzkko": [
    "com.zzkko/com.google.android.archive.ReactivateActivity",
@@ -1839,6 +2506,9 @@
    "es.bancosantander.apps/es.bancosantander.apps.mobile.android.activities.PublicActivity",
    "es.bancosantander.apps/es.bancosantander.apps.mobile.android.activities.SplashActivity"
   ],
+  "es.plus.yomvi": [
+   "es.plus.yomvi/com.movistar.android.views.HomeActivity"
+  ],
   "eu.faircode.email": [
    "eu.faircode.email/eu.faircode.email.ActivityMain"
   ],
@@ -1846,6 +2516,11 @@
    "flipboard.app/flipboard.activities.LaunchActivity",
    "flipboard.app/flipboard.activities.LaunchActivityAlias",
    "flipboard.app/flipboard.activities.TOCActivity"
+  ],
+  "fr.francetv.pluzz": [
+   "fr.francetv.pluzz/com.google.android.archive.ReactivateActivity",
+   "fr.francetv.pluzz/fr.francetv.yatta.presentation.view.activity.MainActivity",
+   "fr.francetv.pluzz/fr.francetv.yatta.presentation.view.activity.StartActivity"
   ],
   "fr.vinted": [
    "fr.vinted/com.vinted.activities.MDActivity",
@@ -1868,6 +2543,16 @@
    "im.vector.app/im.vector.app.features.MainActivity",
    "im.vector.app/im.vector.application.features.Alias",
    "im.vector.app/im.vector.riotx.features.Alias"
+  ],
+  "in.swiggy.android": [
+   "in.swiggy.android/in.swiggy.android.FestiveIcon",
+   "in.swiggy.android/in.swiggy.android.HomeIcon",
+   "in.swiggy.android/in.swiggy.android.HomeIconClone",
+   "in.swiggy.android/in.swiggy.android.activities.HomeActivity",
+   "in.swiggy.android/in.swiggy.android.activities.HomeActivityChristmas",
+   "in.swiggy.android/in.swiggy.android.activities.HomeActivityNewYear",
+   "in.swiggy.android/in.swiggy.android.activities.IMLauncherActivity",
+   "in.swiggy.android/in.swiggy.android.activities.SplashActivity"
   ],
   "io.homeassistant.companion.android": [
    "io.homeassistant.companion.android/androidx.car.app.activity.CarAppActivity",
@@ -1893,6 +2578,9 @@
   "it.iliad": [
    "it.iliad/it.iliad.presentation.MainActivity"
   ],
+  "it.sky.anywhere": [
+   "it.sky.anywhere/com.bskyb.skygo.features.startup.StartupActivity"
+  ],
   "it.subito": [
    "it.subito/it.subito.main.impl.MainActivity",
    "it.subito/it.subito.v2.search.ListingActivity"
@@ -1916,8 +2604,20 @@
    "jp.naver.line.android/jp.naver.line.android.promotion_cherry_blossom",
    "jp.naver.line.android/jp.naver.line.android.special_glass_4"
   ],
+  "jp.pokemon.pokemontcgp": [
+   "jp.pokemon.pokemontcgp/com.google.android.archive.ReactivateActivity",
+   "jp.pokemon.pokemontcgp/com.unity3d.player.UnityPlayerActivity"
+  ],
+  "jp.pokemon.pokemonunite": [
+   "jp.pokemon.pokemonunite/com.google.android.archive.ReactivateActivity",
+   "jp.pokemon.pokemonunite/com.nishiki.pgame.n.PGameActivity",
+   "jp.pokemon.pokemonunite/com.nishiki.pgame.n.PGameLauncherActivity"
+  ],
   "md.obsidian": [
    "md.obsidian/md.obsidian.MainActivity"
+  ],
+  "me.ele": [
+   "me.ele/me.ele.Launcher"
   ],
   "me.proton.android.drive": [
    "me.proton.android.drive/me.proton.android.drive.ui.MainActivity"
@@ -1984,6 +2684,9 @@
    "org.connectbot/org.connectbot.ConsoleActivity",
    "org.connectbot/org.connectbot.HostListActivity",
    "org.connectbot/org.connectbot.ui.MainActivity"
+  ],
+  "org.documentfoundation.libreoffice": [
+   "org.documentfoundation.libreoffice/org.libreoffice.ui.LibreOfficeUIActivity"
   ],
   "org.fossify.gallery": [
    "org.fossify.gallery/org.fossify.gallery.activities.MainActivity",
@@ -2185,9 +2888,16 @@
   "proton.android.pass": [
    "proton.android.pass/proton.android.pass.ui.MainActivity"
   ],
+  "rtve.tablet.android": [
+   "rtve.tablet.android/rtve.tablet.android.Activity.SplashActivity_"
+  ],
   "taxi.android.client": [
    "taxi.android.client/com.mytaxi.passenger.startup.impl.ui.RouterActivity",
    "taxi.android.client/taxi.android.client.feature.startup.ui.StartupActivity"
+  ],
+  "tv.pluto.android": [
+   "tv.pluto.android/com.paramount.android.pplus.features.splash.mobile.integration.SplashActivity",
+   "tv.pluto.android/tv.pluto.android.EntryPoint"
   ],
   "tv.twitch.android.app": [
    "tv.twitch.android.app/com.google.android.archive.ReactivateActivity",
@@ -2197,6 +2907,9 @@
    "tv.twitch.android.app/tv.twitch.android.apps.TVLandingActivity",
    "tv.twitch.android.app/tv.twitch.android.apps.TwitchActivity",
    "tv.twitch.android.app/tv.twitch.starshot64.app.StarshotActivity"
+  ],
+  "tv.wuaki": [
+   "tv.wuaki/tv.wuaki.mobile.activity.LaunchActivity"
   ],
   "uk.co.openweather": [
    "uk.co.openweather/uk.co.openweather.MainActivity",
