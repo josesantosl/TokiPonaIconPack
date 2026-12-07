@@ -11,6 +11,21 @@ email *toki*, browsers *linluwi*, music *kalama musi*, AI assistants *sona*, and
 
 Available in English, Español, Français, Italiano and Esperanto.
 
+## Screenshots
+
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Niagara home screen with the pack">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="Nova home screen with the pack">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Icon gallery">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="24%" alt="Glyph editor showing sitelen+o">
+</p>
+<p>
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Nova app drawer">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="Niagara app drawer">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%" alt="Searching the gallery">
+  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="24%" alt="Picking an ilo compound in the launcher">
+</p>
+
 ## Features
 
 - **Icon pack** for the usual launchers (Niagara, Nova, Lawnchair, Smart Launcher, ADW…).
