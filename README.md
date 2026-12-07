@@ -11,6 +11,16 @@ email *toki*, browsers *linluwi*, music *kalama musi*, AI assistants *sona*, and
 
 Available in English, Español, Français, Italiano and Esperanto.
 
+## Download
+
+Get the APK from the [latest release](https://github.com/josesantosl/TokiPonaIconPack/releases/latest).
+To get updates automatically, add this repository's URL to
+[Obtainium](https://github.com/ImranR98/Obtainium).
+
+Google Play and F-Droid versions are on their way. Each store signs the app with its own
+key, so you can't update from one source to another: to switch, uninstall the app,
+install it from the new source and re-apply the icon pack in your launcher.
+
 ## Screenshots
 
 <p>
