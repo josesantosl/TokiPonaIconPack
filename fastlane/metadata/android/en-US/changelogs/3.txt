@@ -1,0 +1,2 @@
+• Compound glyphs are now composed the way Fairfax Pona does it, and named with its notation (+ inside, - on top)
+• More apps covered, with new glyphs for Discord (toki kulupu) and Telegram (toki+kon)
