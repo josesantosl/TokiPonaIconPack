@@ -20,3 +20,4 @@ __pycache__/
 
 # Asignaciones y palabras leídas del teléfono (tools/sync_from_phone.sh): son personales
 tools/apps_device.json
+/keystore.properties
