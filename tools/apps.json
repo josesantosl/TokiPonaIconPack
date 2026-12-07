@@ -156,7 +156,7 @@
     { "label": "TikTok", "words": "tawa musi", "components": [
       "com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity"
     ]},
-    { "label": "Telegram", "words": "tawa", "components": [
+    { "label": "Telegram", "words": "toki+kon", "components": [
       "org.telegram.messenger/org.telegram.messenger.DefaultIcon",
       "org.telegram.messenger/org.telegram.ui.LaunchActivity",
       "com.amanoteam.flonne/org.telegram.messenger.NoxIcon"
@@ -174,7 +174,7 @@
     { "label": "Snapchat", "words": "kon", "components": [
       "com.snapchat.android/com.snapchat.android.LandingPageActivity"
     ]},
-    { "label": "Discord", "words": "kulupu", "components": [
+    { "label": "Discord", "words": "toki kulupu", "components": [
       "com.discord/com.discord.main.MainActivity",
       "com.discord/com.discord.main.MainDefault"
     ]},

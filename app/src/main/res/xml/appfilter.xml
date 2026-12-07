@@ -226,12 +226,12 @@
     <item component="ComponentInfo{com.netflix.mediaclient/com.netflix.mediaclient.ui.launch.UIWebViewActivity}" drawable="sitelen_tawa" />
     <!-- TikTok : tawa musi -->
     <item component="ComponentInfo{com.zhiliaoapp.musically/com.ss.android.ugc.aweme.splash.SplashActivity}" drawable="tawa_musi" />
-    <!-- Telegram : tawa -->
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.DefaultIcon}" drawable="tawa" />
-    <!-- Telegram : tawa -->
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.ui.LaunchActivity}" drawable="tawa" />
-    <!-- Telegram : tawa -->
-    <item component="ComponentInfo{com.amanoteam.flonne/org.telegram.messenger.NoxIcon}" drawable="tawa" />
+    <!-- Telegram : toki+kon -->
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.DefaultIcon}" drawable="toki_kon" />
+    <!-- Telegram : toki+kon -->
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.ui.LaunchActivity}" drawable="toki_kon" />
+    <!-- Telegram : toki+kon -->
+    <item component="ComponentInfo{com.amanoteam.flonne/org.telegram.messenger.NoxIcon}" drawable="toki_kon" />
     <!-- Signal : toki len -->
     <item component="ComponentInfo{org.thoughtcrime.securesms/org.thoughtcrime.securesms.RoutingActivity}" drawable="toki_len" />
     <!-- X / Twitter : waso -->
@@ -242,10 +242,10 @@
     <item component="ComponentInfo{com.instagram.android/com.instagram.android.activity.MainTabActivity}" drawable="sitelen_kule" />
     <!-- Snapchat : kon -->
     <item component="ComponentInfo{com.snapchat.android/com.snapchat.android.LandingPageActivity}" drawable="kon" />
-    <!-- Discord : kulupu -->
-    <item component="ComponentInfo{com.discord/com.discord.main.MainActivity}" drawable="kulupu" />
-    <!-- Discord : kulupu -->
-    <item component="ComponentInfo{com.discord/com.discord.main.MainDefault}" drawable="kulupu" />
+    <!-- Discord : toki kulupu -->
+    <item component="ComponentInfo{com.discord/com.discord.main.MainActivity}" drawable="toki_kulupu" />
+    <!-- Discord : toki kulupu -->
+    <item component="ComponentInfo{com.discord/com.discord.main.MainDefault}" drawable="toki_kulupu" />
     <!-- Reddit : kulupu -->
     <item component="ComponentInfo{com.reddit.frontpage/com.reddit.frontpage.main.MainActivity}" drawable="kulupu" />
     <!-- Reddit : kulupu -->
@@ -414,40 +414,40 @@
     <item component="ComponentInfo{com.zhiliaoapp.musically/com.windukk.mod.icon.parody}" drawable="tawa_musi" />
     <item component="ComponentInfo{com.zhiliaoapp.musically/com.zhiliaoapp.musically.MainActivity}" drawable="tawa_musi" />
     <item component="ComponentInfo{com.zhiliaoapp.musically/com.zhiliaoapp.musically.activity.SplashActivity}" drawable="tawa_musi" />
-    <!-- Telegram (resto del paquete) : tawa -->
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AmethystIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramDiscord}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramNothing}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramSpotify}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramYaPlus}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuTyan}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.DefaultIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.ExteraIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.GoogleIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.MonetIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.MonetIconExtera}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.NeoIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.OrbitIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.SapphireIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.SusIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.google.android.archive.ReactivateActivity}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/com.min.n.MainActivity}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.AquaIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.CloudIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.DarkBlueIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.DarkIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.MaterialIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.MerioIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.MusheenIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.NeonIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.NoxIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.OldSchoolIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.PremiumIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.RainbowIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.SpaceIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.TurboIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.VintageIcon}" drawable="tawa" />
-    <item component="ComponentInfo{org.telegram.messenger/org.telegram.ui.LaunchActivityRocketIcon}" drawable="tawa" />
+    <!-- Telegram (resto del paquete) : toki+kon -->
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AmethystIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramDiscord}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramNothing}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramSpotify}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuGramYaPlus}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.AyuTyan}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.DefaultIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.ExteraIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.GoogleIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.MonetIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.MonetIconExtera}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.NeoIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.OrbitIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.SapphireIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.exteragram.messenger.SusIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.google.android.archive.ReactivateActivity}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/com.min.n.MainActivity}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.AquaIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.CloudIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.DarkBlueIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.DarkIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.MaterialIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.MerioIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.MusheenIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.NeonIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.NoxIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.OldSchoolIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.PremiumIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.RainbowIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.SpaceIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.TurboIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.messenger.VintageIcon}" drawable="toki_kon" />
+    <item component="ComponentInfo{org.telegram.messenger/org.telegram.ui.LaunchActivityRocketIcon}" drawable="toki_kon" />
     <!-- Signal (resto del paquete) : toki len -->
     <item component="ComponentInfo{org.thoughtcrime.securesms/com.google.android.archive.ReactivateActivity}" drawable="toki_len" />
     <item component="ComponentInfo{org.thoughtcrime.securesms/org.thoughtcrime.securesms.ConversationListActivity}" drawable="toki_len" />
@@ -590,46 +590,46 @@
     <item component="ComponentInfo{com.snapchat.android/com.snapchat.android.YellowPinkAlias}" drawable="kon" />
     <item component="ComponentInfo{com.snapchat.android/com.snapchat.android.deeplink.DeepLinkActivity}" drawable="kon" />
     <item component="ComponentInfo{com.snapchat.android/com.snapchat.android.thanksgivingleafAlias}" drawable="kon" />
-    <!-- Discord (resto del paquete) : kulupu -->
-    <item component="ComponentInfo{com.discord/com.bse.discord.lock.LockActivity}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.MainActivity}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.app.AppActivity}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.app.AppActivity$Main}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.app.AppActivityMain}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainAngry}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainBeanie}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainBlurpleTwilight}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainBlush}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainBrandDark}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainBrandInverted}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainCamo}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainCherryBlossom}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainCircuit}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainClydeStein}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainColorWave}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainController}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainDrip}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainGalaxy}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainGaming}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainHoloWaves}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainInRainbows}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainManga}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainMatteDark}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainMatteLight}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainMidnightPrism}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainMushroom}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainPastel}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainPirate}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainSlimy}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainSunset}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainY2K}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.main.MainZombie}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenAux}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenAux$Main}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenLoading}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenMain}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.discord.screens.loading.ScreenLoading}" drawable="kulupu" />
-    <item component="ComponentInfo{com.discord/com.google.android.archive.ReactivateActivity}" drawable="kulupu" />
+    <!-- Discord (resto del paquete) : toki kulupu -->
+    <item component="ComponentInfo{com.discord/com.bse.discord.lock.LockActivity}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.MainActivity}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.app.AppActivity}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.app.AppActivity$Main}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.app.AppActivityMain}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainAngry}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainBeanie}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainBlurpleTwilight}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainBlush}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainBrandDark}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainBrandInverted}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainCamo}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainCherryBlossom}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainCircuit}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainClydeStein}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainColorWave}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainController}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainDrip}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainGalaxy}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainGaming}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainHoloWaves}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainInRainbows}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainManga}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainMatteDark}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainMatteLight}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainMidnightPrism}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainMushroom}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainPastel}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainPirate}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainSlimy}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainSunset}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainY2K}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.main.MainZombie}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenAux}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenAux$Main}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenLoading}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.screens.ScreenMain}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.discord.screens.loading.ScreenLoading}" drawable="toki_kulupu" />
+    <item component="ComponentInfo{com.discord/com.google.android.archive.ReactivateActivity}" drawable="toki_kulupu" />
     <!-- Reddit (resto del paquete) : kulupu -->
     <item component="ComponentInfo{com.reddit.frontpage/com.google.android.archive.ReactivateActivity}" drawable="kulupu" />
     <item component="ComponentInfo{com.reddit.frontpage/com.reddit.frontpage.StartActivity}" drawable="kulupu" />

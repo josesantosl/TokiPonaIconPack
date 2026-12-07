@@ -22,11 +22,12 @@
     <item drawable="kalama" />
     <item drawable="sitelen_tawa" />
     <item drawable="tawa_musi" />
-    <item drawable="tawa" />
+    <item drawable="toki_kon" />
     <item drawable="toki_len" />
     <item drawable="waso" />
     <item drawable="sitelen_kule" />
     <item drawable="kon" />
+    <item drawable="toki_kulupu" />
     <item drawable="kulupu" />
     <item drawable="pali" />
     <item drawable="sona" />
@@ -41,6 +42,7 @@
     <item drawable="mani" />
     <item drawable="sitelen_musi" />
     <item drawable="noka" />
+    <item drawable="tawa" />
     <item drawable="awen" />
     <item drawable="kasi" />
     <item drawable="lipu" />
@@ -240,8 +242,10 @@
     <item drawable="toki_ante" />
     <item drawable="sitelen_tawa" />
     <item drawable="tawa_musi" />
+    <item drawable="toki_kon" />
     <item drawable="toki_len" />
     <item drawable="sitelen_kule" />
+    <item drawable="toki_kulupu" />
     <item drawable="toki_pona" />
     <item drawable="lipu_mani" />
     <item drawable="len_nimi" />
@@ -294,7 +298,6 @@
     <item drawable="poki_lipu" />
     <item drawable="poki_tawa" />
     <item drawable="sitelen_lili" />
-    <item drawable="toki_kulupu" />
     <item drawable="toki_musi" />
     <item drawable="sona_toki" />
     <item drawable="kalama_toki" />
