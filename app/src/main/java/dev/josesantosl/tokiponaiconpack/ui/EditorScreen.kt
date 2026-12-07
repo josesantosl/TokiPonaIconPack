@@ -161,7 +161,7 @@ fun EditorScreen(onOpenGallery: () -> Unit, vm: EditorViewModel = viewModel()) {
                                 if (vm.expr.isNotBlank() && !vm.isValid) {
                                     stringResource(R.string.expr_invalid)
                                 } else {
-                                    "toki · ilo tenpo · poki+sewi · ilo^toki"
+                                    "toki · ilo tenpo · poki+sewi · ilo-toki"
                                 }
                             )
                         },

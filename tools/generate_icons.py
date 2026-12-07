@@ -9,12 +9,16 @@ su parte de sitelen pona en app/src/main/res/font/fairfax_pona_hd.ttf.
   - copias de ambos XML en app/src/main/assets/
   - app/src/main/res/drawable/ic_launcher_foreground.xml (icono de la app; también monochrome)
 
-Sintaxis de "words" en tools/apps.json:
+Sintaxis de "words" en tools/apps.json (la de los nombres de glifo de Fairfax):
   toki            una palabra
   ilo tenpo       compuesto automático: anidado si la primera palabra tiene hueco (NEST_HEADS),
                   apilado en los demás casos
-  ilo^tenpo       fuerza apilado: la primera palabra abajo (ilo), la segunda arriba (tenpo)
+  ilo-tenpo       fuerza apilado: la primera palabra abajo (ilo), la segunda arriba (tenpo)
+                  ('^' también vale: era la notación anterior)
   poki+sewi       fuerza anidado: la segunda palabra dentro de la primera (sewi dentro de poki)
+
+En el pack cada par tiene un solo icono, en la forma automática (la forzada solo vale en el
+editor de la app): el drawable se llama como las palabras (lipu_tenpo, ilo_toki).
 
 Compuestos: si Fairfax trae ese compuesto dibujado (unos 400), se usa tal cual. Si no, se
 compone con lo que se aprende de los suyos: dentro de cada contenedor, la caja donde Fairfax
@@ -92,6 +96,12 @@ WORD_RANGES = ((0xF1900, 0xF198F), (0xF19A0, 0xF19FF))
 MIN_HOLLOW = 0.3
 MIN_NEST_BOX = 0.35     # y la caja que queda para la segunda palabra, al menos esta parte del lado
 MIN_HOLLOW_FILL = 0.75  # hueco redondo o cuadrado: ocupa al menos esto de su caja
+# Una palabra se acorta abajo de los apilados (ilo corto) si Fairfax lo hace en al menos estos
+# compuestos suyos.
+MIN_STACK_HEAD = 3
+# Palabras a las que se aplica (se listan al generar las que Fairfax acorta: ike, ilo, kasi,
+# linja, lipu, luka, ma, pona, supa, tenpo); None = todas las que lo hacen.
+SHORT_STACK_HEADS = None
 
 MARKER = "glifo de Fairfax HD"    # comentario que identifica los drawables generados
 OLD_MARKERS = ("glifo de nasin-nanpa",)   # generados con la fuente anterior (se borran igual)
@@ -115,6 +125,29 @@ def _bbox(contours):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def _offset(c, d):
+    """(dx, dy) si el contorno `d` es `c` desplazado; None si no."""
+    if len(c) != len(d) or not c:
+        return None
+    # Por conjunto de puntos: el contorno desplazado puede empezar en otro punto.
+    (cx, cy), (ex, ey) = min(c), min(d)
+    dx, dy = ex - cx, ey - cy
+    if sorted((x + dx, y + dy) for x, y in c) == sorted(d):
+        return dx, dy
+    return None
+
+
+def _rect(box):
+    x0, y0, x1, y1 = box
+    p = pathops.Path()
+    p.moveTo(x0, y0)
+    p.lineTo(x1, y0)
+    p.lineTo(x1, y1)
+    p.lineTo(x0, y1)
+    p.close()
+    return p
+
+
 def _area(contour):
     """Área con signo (shoelace): el signo distingue tinta de huecos."""
     return sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(contour, contour[1:] + contour[:1])) / 2
@@ -128,7 +161,7 @@ class Font:
         self.hb = hb.Font(hb.Face(path.read_bytes()))
         self.words = self._read_words()             # palabra -> glifo
         self.tokens = sorted(self.words, key=lambda w: self._cp(w))
-        self.nest_box, self.stack_boxes = self._learn()
+        self.nest_box, self.nest_move, self.stack_boxes, self.stack_head = self._learn()
         self.containers = set(self.nest_box)
         self.unnested = set()                       # compuestos con '+' que se apilaron
         self.suspicious = set()                     # iconos cuyo adelgazado no salió bien
@@ -205,16 +238,34 @@ class Font:
 
     # -- lo que se aprende de los compuestos de la fuente --------------------------------
     def _learn(self):
-        nest, bottoms, tops = {}, [], []
+        self.short_candidates = []                  # las que Fairfax acorta (SHORT_STACK_HEADS)
+        nest, bottoms, tops, stacked = {}, [], [], {}
         for a in self.tokens:
-            a_cont = set(self.contours(self.words[a]))
+            a_list = self.contours(self.words[a])
+            a_cont = set(a_list)
             for b in self.tokens:
                 g = self.shape(self.char(a) + SCALE + self.char(b))
                 if len(g) == 1:
                     allc = self.contours(g[0])
                     rest = [c for c in allc if c not in a_cont]
-                    if rest and len(rest) < len(allc):     # el contenedor quedó intacto
-                        nest.setdefault(a, []).append(_bbox(rest))
+                    if rest and len(rest) < len(allc):     # el contenedor quedó (casi) intacto
+                        # Partes del contenedor que Fairfax desplaza para hacer sitio (los puntos
+                        # de sitelen suben por encima de la palabra de dentro).
+                        missing = [c for c in a_list if c not in allc]
+                        # Un único desplazamiento que lleve cada parte que falta a una copia suya
+                        # (los puntos son iguales entre sí: cada uno coincide con todos).
+                        shifts = [{o for d in rest if (o := _offset(c, d))} for c in missing]
+                        common = set.intersection(*shifts) if shifts else set()
+                        move = None
+                        if len(common) == 1:
+                            [(dx, dy)] = common
+                            move = (frozenset(missing), (dx, dy))
+                            copies = {tuple(sorted((x + dx, y + dy) for x, y in c)) for c in missing}
+                            rest = [d for d in rest if tuple(sorted(d)) not in copies]
+                        elif missing:
+                            move = "?"                     # cambia de otra forma (monsuta)
+                        if rest:
+                            nest.setdefault(a, []).append((move, _bbox(rest)))
                 g = self.shape(self.char(a) + STACK + self.char(b))
                 if len(g) == 1:
                     allc = self.contours(g[0])
@@ -224,7 +275,19 @@ class Font:
                     if low and high and _bbox(low)[3] < _bbox(high)[1]:
                         bottoms.append(_bbox(low))
                         tops.append(_bbox(high))
-        nest_box = {a: _median_box(bs) for a, bs in nest.items()}
+                        stacked.setdefault(a, []).append((frozenset(low), _bbox(high), b))
+        # Si la mayoría de los compuestos de un contenedor mueven unas partes siempre igual, al
+        # componer se mueven también, y la caja sale solo de esos compuestos.
+        nest_box, nest_move = {}, {}
+        for a, found in nest.items():
+            votes = [m for m, _ in found]
+            move = max(set(votes), key=lambda m: (votes.count(m), m is None))
+            if move in (None, "?"):
+                nest_box[a] = _median_box([bx for _, bx in found])
+            else:
+                nest_box[a] = _median_box([bx for m, bx in found if m == move])
+                parts, (dx, dy) = move
+                nest_move[a] = (_bbox(list(parts)), dx, dy)
         # Mitad de abajo: la de Fairfax (sus piezas de abajo llenan el hueco). La de arriba, igual
         # de alta y pegada arriba (las piezas de arriba suelen ser bajitas y la mediana engaña).
         # Anchura: toda la del em, así cada pieza toma la suya al escalarse sin deformarse.
@@ -254,7 +317,27 @@ class Font:
             if (fill >= MIN_HOLLOW_FILL and
                     min(box[2] - box[0], box[3] - box[1]) >= MIN_NEST_BOX * max(gx1 - gx0, gy1 - gy0)):
                 nest_box[a] = box
-        return nest_box, stack_boxes
+        # Palabras que Fairfax acorta cuando van abajo en un apilado (el ilo corto de ilo toki,
+        # ilo lukin…): la forma de abajo se repite igual en sus compuestos y no es la del glifo
+        # suelto. Al componer se usa esa forma, en su sitio, y la segunda palabra va en la zona
+        # que ocupan las de arriba en esos compuestos.
+        stack_head = {}
+        for a, found in stacked.items():
+            forms = [f for f, _, _ in found]
+            form = max(set(forms), key=forms.count)
+            same = [(hb_, b) for f, hb_, b in found if f == form]
+            if len(same) < MIN_STACK_HEAD or form == frozenset(self.contours(self.words[a])):
+                continue
+            self.short_candidates.append(a)
+            if SHORT_STACK_HEADS is not None and a not in SHORT_STACK_HEADS:
+                continue
+            highs = [h for h, _ in same]
+            # Hasta arriba del todo como mínimo: con pocos compuestos y palabras de arriba bajitas
+            # (linja: lili, pona, sike, suwi) la caja saldría baja y las altas quedarían diminutas.
+            top = (min(h[0] for h in highs), _median_box(highs)[1],
+                   max(h[2] for h in highs), max(EM_Y1, *(h[3] for h in highs)))
+            stack_head[a] = (same[0][1], _bbox(list(form)), top)
+        return nest_box, nest_move, stack_boxes, stack_head
 
     def _hollow(self, word):
         """(caja, relleno) del mayor hueco vacío del glifo (contorno de signo contrario sin tinta
@@ -289,6 +372,19 @@ class Font:
         p.simplify()
         return p
 
+    def container(self, word):
+        """Glifo del contenedor listo para anidar: con las partes que Fairfax desplaza en sus
+        compuestos (nest_move) ya desplazadas."""
+        p = self.glyph_path(self.words[word])
+        if word not in self.nest_move:
+            return p
+        (x0, y0, x1, y1), dx, dy = self.nest_move[word]
+        r = _rect((x0 - 1, y0 - 1, x1 + 1, y1 + 1))
+        inside = pathops.op(p, r, pathops.PathOp.INTERSECTION)
+        shifted = pathops.Path()
+        inside.draw(TransformPen(shifted.getPen(), (1, 0, 0, 1, dx, dy)))
+        return pathops.op(pathops.op(p, r, pathops.PathOp.DIFFERENCE), shifted, pathops.PathOp.UNION)
+
     def piece(self, word, box):
         """Glifo suelto escalado sin deformar dentro de `box`, con el trazo devuelto a FONT_STROKE."""
         glyph = self.words[word]
@@ -322,8 +418,13 @@ class Font:
             self.unnested.add(expr)                 # sin hueco donde anidar: se apila
             op = "^"
         if op == "+":
-            return pathops.op(self.glyph_path(self.words[a]), self.piece(b, self.nest_box[a]),
+            return pathops.op(self.container(a), self.piece(b, self.nest_box[a]),
                               pathops.PathOp.UNION)
+        if a in self.stack_head:
+            donor, (x0, y0, x1, y1), top = self.stack_head[a]
+            short = pathops.op(self.glyph_path(self.shape(self.char(a) + STACK + self.char(donor))[0]),
+                               _rect((x0 - 1, y0 - 1, x1 + 1, y1 + 1)), pathops.PathOp.INTERSECTION)
+            return pathops.op(short, self.piece(b, top), pathops.PathOp.UNION)
         bottom, top = self.stack_boxes
         return pathops.op(self.piece(a, bottom), self.piece(b, top), pathops.PathOp.UNION)
 
@@ -373,12 +474,12 @@ class Font:
 
 
 def parse(expr: str):
-    """Devuelve (op, tokens) con op '^' (apilado) o '+' (anidado)."""
+    """Devuelve (op, tokens) con op '^' (apilado: '-' o '^') o '+' (anidado)."""
     expr = expr.strip()
     if "+" in expr:
         return "+", [t.strip() for t in expr.split("+")]
-    if "^" in expr:
-        return "^", [t.strip() for t in expr.split("^")]
+    if "-" in expr or "^" in expr:
+        return "^", [t.strip() for t in re.split(r"[-^]", expr)]
     tokens = expr.split()
     return ("+" if len(tokens) > 1 and tokens[0] in NEST_HEADS else "^"), tokens
 
@@ -413,9 +514,23 @@ def vector_xml(font: Font, expr: str, viewport, safe, size_dp, fill, outline, ou
     return "\n".join(lines) + "\n"
 
 
-def drawable_name(expr: str) -> str:
+def pack_expr(expr: str, forced: set) -> str:
+    """En el pack cada par de palabras tiene un solo icono, en su forma automática (dentro si la
+    primera tiene hueco, si no arriba): así el nombre del drawable son solo las palabras. Si se
+    pide la otra forma, se anota en `forced` y se usa la automática."""
     op, tokens = parse(expr)
-    return ("_en_" if op == "+" else "_").join(tokens)
+    if len(tokens) != 2:
+        return expr
+    auto = "+" if tokens[0] in NEST_HEADS else "^"
+    if op != auto:
+        forced.add(expr)
+    return f"{tokens[0]}{auto}{tokens[1]}"
+
+
+def drawable_name(expr: str) -> str:
+    """Las palabras separadas por '_' ("lipu_tenpo"): es lo que muestran los launchers en su
+    selector de iconos. La forma (dentro / arriba) sale de las palabras (ver pack_expr)."""
+    return "_".join(parse(expr)[1])
 
 
 def layout_json(font: Font) -> str:
@@ -430,8 +545,14 @@ def layout_json(font: Font) -> str:
         "thin": THIN,
         "words": {w: f"{font._cp(w):X}" for w in font.tokens},
         "nest": {w: box(font.nest_box[w]) for w in sorted(font.nest_box)},
+        # Al anidar, la tinta del contenedor dentro de la caja [x0, y0, x1, y1] se desplaza (dx, dy).
+        "nestMove": {w: box(r) + [round(dx), round(dy)]
+                     for w, (r, dx, dy) in sorted(font.nest_move.items())},
         "neverNest": sorted(NEVER_NEST),     # tienen hueco pero solo anidan con '+'
         "stack": [box(font.stack_boxes[0]), box(font.stack_boxes[1])],
+        # Forma corta abajo de los apilados: [compuesto de Fairfax del que se recorta (palabra de
+        # arriba), caja de la forma corta, caja para la segunda palabra].
+        "stackHead": {w: [d, box(r), box(t)] for w, (d, r, t) in sorted(font.stack_head.items())},
     }
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
@@ -550,9 +671,10 @@ def main():
         if old.name.startswith("tp_") or any(m in text for m in (MARKER, *OLD_MARKERS)):
             old.unlink()
 
-    written = {}
+    written, forced = {}, set()
 
     def write_icon(expr):
+        expr = pack_expr(expr, forced)
         name = drawable_name(expr)
         if name not in written:
             (drawable_dir / f"{name}.xml").write_text(
@@ -575,6 +697,7 @@ def main():
 
     # 2) Iconos asignados a apps (incluye compuestos). Primero apps.json, luego lo de la app.
     filter_items, app_drawables, seen = [], [], set()
+    own_glyph = {}      # paquete -> (drawable, app) de las apps con glifo propio (la última gana)
     for app in apps + [dict(a, _device=True) for a in device_icons]:
         if app.get("_device"):
             name = try_write_icon(app["words"], f"app, {app['label']}")
@@ -595,10 +718,28 @@ def main():
             if comp in seen:
                 raise SystemExit(f"Componente duplicado: {comp}")
             seen.add(comp)
+            own_glyph[comp.split("/", 1)[0]] = (name, app)
             filter_items.append(
                 f"    <!-- {app['label']} : {app['words']} -->\n"
                 f"    <item component={quoteattr('ComponentInfo{' + comp + '}')} drawable=\"{name}\" />"
             )
+
+    # 2a) Las apps con glifo propio lo llevan en TODOS sus componentes conocidos (sus otras
+    #     actividades y alias de icono), no solo en los listados: si no, la categoría se queda con
+    #     el resto y el icono cambia con la versión de la app (Instagram abre hoy con
+    #     mainactivity.LauncherActivity, no con el MainTabActivity de apps.json).
+    n_own = 0
+    for pkg, (name, app) in own_glyph.items():
+        comps = [c for c in known.get(pkg, []) if c not in seen]
+        if not comps:
+            continue
+        filter_items.append(f"    <!-- {app['label']} (resto del paquete) : {app['words']} -->")
+        for comp in comps:
+            seen.add(comp)
+            filter_items.append(
+                f"    <item component={quoteattr('ComponentInfo{' + comp + '}')} drawable=\"{name}\" />"
+            )
+            n_own += 1
 
     # 2b) Categorías: glifo genérico para apps conocidas que no tienen uno específico.
     #     Van después de apps.json y del teléfono, así los específicos siempre ganan.
@@ -694,12 +835,19 @@ def main():
 
     learned = sorted(font.containers)
     print(f"{len(font.tokens)} palabras; {len(learned)} contenedores (anidan): " + " ".join(learned))
+    print("Fairfax acorta abajo de los apilados: " + " ".join(font.short_candidates))
+    print("Formas cortas aplicadas: " + ", ".join(
+        f"{w} (de {w}^{d}; arriba {[round(v) for v in t]})" for w, (d, _, t) in sorted(font.stack_head.items())))
+    if forced:
+        print("AVISO: piden la forma no automática; en el pack va la automática: "
+              + ", ".join(sorted(forced)))
     if font.unnested:
         print("AVISO: piden anidar en una palabra sin hueco y se apilan: "
               + ", ".join(sorted(font.unnested)))
     if font.suspicious:
         print(f"AVISO: {len(font.suspicious)} iconos con el adelgazado dudoso (revísalos): "
               + ", ".join(sorted(font.suspicious)))
+    print(f"{n_own} componentes más de apps con glifo propio (resto de sus paquetes)")
     print(f"{n_category} componentes cubiertos por categorías "
           f"({len(categories)} categorías, {len(known)} paquetes conocidos)")
     n_combos = sum(len(n) for _, n in combo_categories)

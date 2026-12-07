@@ -141,15 +141,24 @@ fun IconGalleryScreen(onClose: () -> Unit) {
     }
 }
 
-/** Búsqueda por subcadena, sin distinguir mayúsculas; vacía = todo. */
-private fun matches(text: String, query: String): Boolean =
-    query.isBlank() || text.contains(query.trim(), ignoreCase = true)
+private val Separators = Regex("[\\s+\\-^_]+")
 
-private val VariantPart = Regex("v\\d+")
+/** Sin separadores de compuesto: "ilo toki", "ilo+toki", "ilo-toki" e "ilo^toki" son lo mismo. */
+private fun loose(text: String) = text.trim().lowercase().replace(Separators, " ")
 
-/** Cuántas palabras forman el icono (`toki` = 1, `ilo_en_toki` = 2); `_v1` es variante, no palabra. */
+/**
+ * Búsqueda por subcadena, sin distinguir mayúsculas; vacía = todo. Un espacio en la búsqueda
+ * vale por cualquier separador; '+' o '-' en la búsqueda piden ese tipo de compuesto.
+ */
+private fun matches(text: String, query: String): Boolean {
+    val q = query.trim()
+    if (q.isEmpty() || text.contains(q, ignoreCase = true)) return true
+    return q.none { it == '+' || it == '-' || it == '^' } && loose(text).contains(loose(q))
+}
+
+/** Cuántas palabras forman el icono (`toki` = 1, `ilo+toki` = 2). */
 private val PackIcon.parts: Int
-    get() = label.split(' ', '+').count { it.isNotEmpty() && !VariantPart.matches(it) }
+    get() = label.split('+', '-').count { it.isNotEmpty() }
 
 /**
  * Resultados de búsqueda sin categorías ni repetidos (un icono puede estar en varias):
@@ -256,8 +265,6 @@ private fun PackIconGrid(
     }
 }
 
-/** Nombre legible a partir del drawable (`ilo_en_toki` → "ilo+toki"). */
-private val PackIcon.label: String get() = name.replace("_en_", "+").replace('_', ' ')
 
 @Composable
 private fun PackIconImage(icon: PackIcon, modifier: Modifier, corner: Int = 14) {

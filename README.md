@@ -23,7 +23,7 @@ Available in English, Español, Français, Italiano and Esperanto.
   launcher and needs nothing else.
 - **Apps without an icon**: the app finds your installed apps that the pack doesn’t
   cover yet, suggests a glyph for each one and turns it into a shortcut in one tap.
-- **Icon picker** for launchers that support it (Nova, ADW…), including your saved glyphs.
+- **Icon picker** for launchers that support it (ADW…), including your saved glyphs.
 
 ## Using the icon pack
 
@@ -31,14 +31,23 @@ Open your launcher settings → Appearance → Icon pack → **Toki Pona Icon Pa
 For a single app, long-press it → edit → icon → Toki Pona Icon Pack, and choose any
 word or compound.
 
+> **Nova Launcher:** the icon pack applies fine, but Nova’s per-app icon picker shows an
+> empty list. Nova’s picker can’t draw vector icons (it fails with
+> `Bitmap.createBitmap: width and height must be > 0`), and every icon in this pack is a
+> vector. Other launchers (Lawnchair, Kvaesitso, Niagara…) aren’t affected. In Nova, use
+> the app’s **Shortcuts** feature to put a specific glyph on an app.
+
 ## Writing compounds
 
 | You type | Result |
 |---|---|
 | `toki` | a single word |
 | `ilo tenpo` | automatic: if the first word has a hollow (*tomo, lipu, toki, sona, mani, jan, poki…*) the second goes **inside** it; otherwise they are **stacked**, first word at the bottom |
-| `jan^pona` | force stacking |
+| `jan-pona` | force stacking (`jan^pona` also works) |
 | `pilin+pona` | force nesting |
+
+The same notation as Fairfax HD's glyph names: `+` puts the second word inside, `-` puts it
+on top. The gallery and the search show every compound this way (`ilo-tenpo`, `toki+pona`).
 
 ## Building
 

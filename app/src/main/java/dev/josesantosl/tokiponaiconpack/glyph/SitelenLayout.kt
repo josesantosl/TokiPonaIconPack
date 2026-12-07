@@ -24,12 +24,31 @@ class SitelenLayout(
     val nest: Map<String, RectF>,
     /** Palabras con hueco que solo anidan si se pide con '+'. */
     val neverNest: Set<String>,
+    /**
+     * Contenedor -> parte que Fairfax desplaza al anidar (los puntos de sitelen suben por encima
+     * de la palabra de dentro): la tinta dentro de la caja se mueve (dx, dy).
+     */
+    val nestMove: Map<String, NestMove> = emptyMap(),
     /** Cajas de un apilado: abajo la primera palabra, arriba la segunda. */
     val stackBottom: RectF,
     val stackTop: RectF,
+    /**
+     * Palabras que Fairfax acorta abajo de sus apilados (el ilo corto de ilo toki): la forma
+     * corta se recorta de un compuesto de Fairfax y la segunda palabra va en [StackHead.top].
+     */
+    val stackHead: Map<String, StackHead> = emptyMap(),
 ) {
     /** Palabras que anidan automáticamente (las que tienen hueco). */
     val nestHeads: Set<String> get() = nest.keys - neverNest
+
+    /** Caja (unidades de fuente, y hacia arriba) y desplazamiento de una parte del contenedor. */
+    class NestMove(val box: RectF, val dx: Float, val dy: Float)
+
+    /**
+     * Forma corta: la tinta dentro de [box] del compuesto de Fairfax «palabra + apilar + [donor]».
+     * [top]: caja de la segunda palabra. Unidades de fuente, y hacia arriba.
+     */
+    class StackHead(val donor: String, val box: RectF, val top: RectF)
 
     companion object {
         private const val ASSET = "sitelen_layout.json"
@@ -45,6 +64,18 @@ class SitelenLayout(
             val neverNest = json.optJSONArray("neverNest")
                 ?.let { a -> (0 until a.length()).map { a.getString(it) }.toSet() }
                 .orEmpty()
+            val nestMove = json.optJSONObject("nestMove")?.let { o ->
+                o.keys().asSequence().associateWith { w ->
+                    val a = o.getJSONArray(w)
+                    NestMove(box(a), a.getDouble(4).toFloat(), a.getDouble(5).toFloat())
+                }
+            }.orEmpty()
+            val stackHead = json.optJSONObject("stackHead")?.let { o ->
+                o.keys().asSequence().associateWith { w ->
+                    val a = o.getJSONArray(w)
+                    StackHead(a.getString(0), box(a.getJSONArray(1)), box(a.getJSONArray(2)))
+                }
+            }.orEmpty()
             val stack = json.getJSONArray("stack")
             return SitelenLayout(
                 em = json.getDouble("em").toFloat(),
@@ -53,8 +84,10 @@ class SitelenLayout(
                 words = words,
                 nest = nest,
                 neverNest = neverNest,
+                nestMove = nestMove,
                 stackBottom = box(stack.getJSONArray(0)),
                 stackTop = box(stack.getJSONArray(1)),
+                stackHead = stackHead,
             )
         }
 

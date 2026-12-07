@@ -105,8 +105,11 @@ class GlyphRenderer(context: Context) {
 
         // Pedir anidar en una palabra sin hueco: se apila (como en el pack).
         val box = if (parsed.nested) layout.nest[a] else null
+        val head = layout.stackHead[a]
         return if (box != null) {
-            textPath(chars[0]).apply { addPath(piece(chars[1], box)) }
+            container(a, chars[0]).apply { addPath(piece(chars[1], box)) }
+        } else if (head != null) {
+            shortForm(chars[0], head).apply { addPath(piece(chars[1], head.top)) }
         } else {
             piece(chars[0], layout.stackBottom).apply { addPath(piece(chars[1], layout.stackTop)) }
         }
@@ -114,6 +117,36 @@ class GlyphRenderer(context: Context) {
 
     /** Glifo(s) de [text] en la posición de la fuente (origen en la línea base, y hacia abajo). */
     private fun textPath(text: String) = Path().also { textPaint.getTextPath(text, 0, text.length, 0f, 0f, it) }
+
+    /**
+     * Glifo del contenedor [word] listo para anidar: con las partes que Fairfax desplaza en sus
+     * compuestos ([SitelenLayout.nestMove]) ya desplazadas.
+     */
+    private fun container(word: String, char: String): Path {
+        val p = textPath(char)
+        val move = layout.nestMove[word] ?: return p
+        // La caja, con la y hacia abajo como el trazado del texto (y un margen de 1 unidad).
+        val r = Path().apply {
+            addRect(move.box.left - 1, -move.box.bottom - 1, move.box.right + 1, -move.box.top + 1,
+                Path.Direction.CW)
+        }
+        val inside = Path().apply { op(p, r, Path.Op.INTERSECT) }
+        inside.offset(move.dx, -move.dy)
+        return Path().apply {
+            op(p, r, Path.Op.DIFFERENCE)
+            op(inside, Path.Op.UNION)
+        }
+    }
+
+    /** Forma corta de la palabra de abajo, recortada del compuesto de Fairfax [SitelenLayout.StackHead.donor]. */
+    private fun shortForm(char: String, head: SitelenLayout.StackHead): Path {
+        val donor = String(Character.toChars(layout.words.getValue(head.donor)))
+        val r = Path().apply {
+            addRect(head.box.left - 1, -head.box.bottom - 1, head.box.right + 1, -head.box.top + 1,
+                Path.Direction.CW)
+        }
+        return Path().apply { op(textPath(char + STACK + donor), r, Path.Op.INTERSECT) }
+    }
 
     /**
      * Glifo suelto escalado sin deformar dentro de [box] (unidades de fuente, y hacia arriba),

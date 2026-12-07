@@ -4,9 +4,12 @@ import android.annotation.SuppressLint
 import android.content.Context
 import androidx.annotation.DrawableRes
 import dev.josesantosl.tokiponaiconpack.R
+import dev.josesantosl.tokiponaiconpack.glyph.SitelenExpression
+import dev.josesantosl.tokiponaiconpack.glyph.SitelenLayout
 import org.xmlpull.v1.XmlPullParser
 
-data class PackIcon(val name: String, @param:DrawableRes val resId: Int)
+/** Icono del pack: nombre del drawable y etiqueta legible (`toki+pona`, `ilo-tenpo`). */
+data class PackIcon(val name: String, @param:DrawableRes val resId: Int, val label: String)
 data class PackCategory(val title: String, val icons: List<PackIcon>)
 
 /** Lee res/xml/drawable.xml (el mismo índice que usan los launchers). */
@@ -15,6 +18,7 @@ object PackIcons {
     @SuppressLint("DiscouragedApi") // los nombres vienen del XML generado; ver res/raw/keep.xml
     fun load(context: Context): List<PackCategory> {
         val res = context.resources
+        val nestHeads = SitelenLayout.load(context).nestHeads
         val result = mutableListOf<PackCategory>()
         var title: String? = null
         var icons = mutableListOf<PackIcon>()
@@ -30,7 +34,7 @@ object PackIcons {
                     "item" -> {
                         val name = p.getAttributeValue(null, "drawable") ?: continue
                         val id = res.getIdentifier(name, "drawable", context.packageName)
-                        if (id != 0) icons += PackIcon(name, id)
+                        if (id != 0) icons += PackIcon(name, id, SitelenExpression.labelOf(name, nestHeads))
                     }
                 }
             }
