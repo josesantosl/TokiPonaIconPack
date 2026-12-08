@@ -358,6 +358,24 @@
     <item component="ComponentInfo{slowscript.warpinator/slowscript.warpinator.MainActivity}" drawable="pana" />
     <!-- Bluesky : waso -->
     <item component="ComponentInfo{xyz.blueskyweb.app/xyz.blueskyweb.app.MainActivity}" drawable="waso" />
+    <!-- Hide My Test : musi -->
+    <item component="ComponentInfo{com.eurekastudio.hidemytest/com.google.firebase.MessagingUnityPlayerActivity}" drawable="musi" />
+    <!-- Draw Bricks : sitelen leko -->
+    <item component="ComponentInfo{com.brunosousa.drawbricks/com.brunosousa.drawbricks.SplashScreenActivity}" drawable="sitelen_leko" />
+    <!-- LEGO Builder : leko leko -->
+    <item component="ComponentInfo{com.lego.legobuildinginstructions/com.lego.builder.MainActivity}" drawable="leko_leko" />
+    <!-- LEGO Builder : leko leko -->
+    <item component="ComponentInfo{com.lego.legobuildinginstructions/com.lego.legobuildinginstructions.MainActivity}" drawable="leko_leko" />
+    <!-- LEGO Builder : leko leko -->
+    <item component="ComponentInfo{com.lego.legobuildinginstructions/com.unity3d.player.UnityPlayerActivity}" drawable="leko_leko" />
+    <!-- LEGO Juniors : leko nanpa -->
+    <item component="ComponentInfo{com.lego.bricksmore/com.unity3d.player.UnityPlayerActivity}" drawable="leko_nanpa" />
+    <!-- LEGO Juniors : leko nanpa -->
+    <item component="ComponentInfo{com.lego.bricksmore/com.unity3d.player.UnityPlayerGameActivity}" drawable="leko_nanpa" />
+    <!-- LEGO Juniors : leko nanpa -->
+    <item component="ComponentInfo{com.lego.bricksmore/com.unity3d.player.UnityPlayerNativeActivity}" drawable="leko_nanpa" />
+    <!-- LEGO Juniors : leko nanpa -->
+    <item component="ComponentInfo{com.lego.bricksmore/com.unity3d.player.UnityPlayerProxyActivity}" drawable="leko_nanpa" />
     <!-- Balatro : lipu musi -->
     <item component="ComponentInfo{com.playstack.balatro.android/org.love2d.android.PlatformActivity}" drawable="lipu_musi" />
     <!-- MyFastweb : mani+linluwi -->

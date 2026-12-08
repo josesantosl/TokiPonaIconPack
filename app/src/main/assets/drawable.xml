@@ -54,6 +54,9 @@
     <item drawable="wawa" />
     <item drawable="utala" />
     <item drawable="pana" />
+    <item drawable="sitelen_leko" />
+    <item drawable="leko_leko" />
+    <item drawable="leko_nanpa" />
     <item drawable="lipu_musi" />
     <item drawable="mani_linluwi" />
     <item drawable="tomo_tawa" />
@@ -253,6 +256,9 @@
     <item drawable="sitelen_musi" />
     <item drawable="ilo_nimi" />
     <item drawable="tomo_sona" />
+    <item drawable="sitelen_leko" />
+    <item drawable="leko_leko" />
+    <item drawable="leko_nanpa" />
     <item drawable="lipu_musi" />
     <item drawable="mani_linluwi" />
     <item drawable="tomo_tawa" />

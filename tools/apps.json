@@ -241,7 +241,11 @@
     { "label": "Jupyter", "words": "nanpa", "components": ["org.termuxstudio.jupyternotebook/org.termuxstudio.jupyternotebook.MainActivity"]},
     { "label": "Fossify Thank You", "words": "pona", "components": ["org.fossify.thankyou/org.fossify.thankyou.activities.SplashActivity.Grey_black"]},
     { "label": "Warpinator", "words": "pana", "components": ["slowscript.warpinator/slowscript.warpinator.MainActivity"]},
-    { "label": "Bluesky", "words": "waso", "components": ["xyz.blueskyweb.app/xyz.blueskyweb.app.MainActivity"]}
+    { "label": "Bluesky", "words": "waso", "components": ["xyz.blueskyweb.app/xyz.blueskyweb.app.MainActivity"]},
+    { "label": "Hide My Test", "words": "musi", "components": ["com.eurekastudio.hidemytest/com.google.firebase.MessagingUnityPlayerActivity"]},
+    { "label": "Draw Bricks", "words": "sitelen leko", "components": ["com.brunosousa.drawbricks/com.brunosousa.drawbricks.SplashScreenActivity"]},
+    { "label": "LEGO Builder", "words": "leko leko", "components": ["com.lego.legobuildinginstructions/com.lego.builder.MainActivity", "com.lego.legobuildinginstructions/com.lego.legobuildinginstructions.MainActivity", "com.lego.legobuildinginstructions/com.unity3d.player.UnityPlayerActivity"]},
+    { "label": "LEGO Juniors", "words": "leko nanpa", "components": ["com.lego.bricksmore/com.unity3d.player.UnityPlayerActivity", "com.lego.bricksmore/com.unity3d.player.UnityPlayerGameActivity", "com.lego.bricksmore/com.unity3d.player.UnityPlayerNativeActivity", "com.lego.bricksmore/com.unity3d.player.UnityPlayerProxyActivity"]}
   ],
   "extra_compounds": [
     "ilo lukin", "ilo kalama", "ilo moku", "ilo musi", "ilo suno", "ilo lipu", "ilo linluwi",
