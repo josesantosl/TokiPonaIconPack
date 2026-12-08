@@ -1,1 +1,3 @@
 /build
+# Salida de "Generate Signed Bundle / APK" de Android Studio
+/release
