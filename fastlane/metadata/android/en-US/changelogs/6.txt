@@ -1,4 +1,6 @@
-• Cleaner thin lines: sharp corners (waso, pali, alasa…) no longer look thicker than the rest of the line
-• Compound icons no longer have blobs where their two words touch, and lili on top is no longer extra bold
-• AI assistants (ChatGPT, Gemini, Claude, Copilot…) now get sona ala instead of sona, drawn with the X reaching the corners of the box
-• Same fix in the editor, its PNG/SVG export and shortcuts
+• Cleaner thin lines: sharp corners (waso, pali, alasa…) no longer look thicker than the line
+• Compounds no longer have blobs where their two words touch; lili on top is no longer bold
+• lawa compounds are centered on the head, so the other word sits over it
+• AI assistants (ChatGPT, Gemini, Claude…) now get sona ala, with the X reaching the box corners
+• Music apps get kalama instead of kalama musi
+• Same fixes in the editor, its PNG/SVG export and shortcuts
