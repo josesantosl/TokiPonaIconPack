@@ -66,9 +66,10 @@ THIN = 25               # adelgaza el trazo: unidades de fuente que se quitan po
 MITER_LIMIT = 10        # del borrado al adelgazar: 1/sin(θ/2), cubre ángulos de hasta ~11°
 LAUNCHER_WORD = "toki pona"  # glifo del icono de la propia app (pona dentro de toki)
 
-# Variantes dibujadas: EXCEPCIÓN a la regla de que las posiciones salen de la fuente. Solo van
-# al selector del launcher, junto al compuesto base (no se asignan a apps ni se pueden escribir
-# en el editor). drawable -> (compuesto base, método de Font que la dibuja, argumentos).
+# Variantes dibujadas: EXCEPCIÓN a la regla de que las posiciones salen de la fuente. Van al
+# selector del launcher junto al compuesto base y se pueden asignar a apps o categorías poniendo
+# su nombre en "words" (no se pueden escribir en el editor de la app).
+# drawable -> (compuesto base, método de Font que la dibuja, argumentos).
 DRAWN_VARIANTS = {
     # La X de ala llega a las esquinas de sona (el sona ala de Fairfax la deja suelta dentro).
     "sona_ala_2": ("sona ala", "x_to_corners", ("sona", "ala")),
@@ -783,6 +784,14 @@ def main():
     jobs = []
 
     def write_icon(expr):
+        if expr in DRAWN_VARIANTS:              # variante dibujada: su nombre es el drawable
+            if expr not in written:
+                _, method, margs = DRAWN_VARIANTS[expr]
+                svg = icon_svg(font, expr, VIEWPORT, SAFE, FILL, OUTLINE, OUTLINE_WIDTH,
+                               drawn=getattr(font, method)(*margs, THIN))
+                jobs.append(pool.submit(rasterize, svg, png_dir / f"{expr}.png", PNG_PX))
+                written[expr] = expr
+            return expr
         expr = pack_expr(expr, forced)
         name = drawable_name(expr)
         if name not in written:
@@ -880,11 +889,8 @@ def main():
         write_icon(expr)
     # 3b) Variantes dibujadas, justo detrás de su compuesto base en el selector.
     variant_after = {}
-    for name, (base, method, margs) in DRAWN_VARIANTS.items():
-        svg = icon_svg(font, name, VIEWPORT, SAFE, FILL, OUTLINE, OUTLINE_WIDTH,
-                       drawn=getattr(font, method)(*margs, THIN))
-        jobs.append(pool.submit(rasterize, svg, png_dir / f"{name}.png", PNG_PX))
-        written[name] = name
+    for name, (base, _, _) in DRAWN_VARIANTS.items():
+        write_icon(name)
         variant_after[name] = write_icon(base)
     # Palabras guardadas en la app: categoría propia en el selector del launcher.
     saved_names = []

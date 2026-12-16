@@ -120,7 +120,7 @@
       "com.google.android.apps.authenticator2", "com.beemdevelopment.aegis", "com.authy.authy",
       "com.azure.authenticator", "proton.android.authenticator"
     ]},
-    { "label": "ai assistants", "words": "sona", "packages": [
+    { "label": "ai assistants", "words": "sona_ala_2", "packages": [
       "com.openai.chatgpt", "com.google.android.apps.bard", "com.anthropic.claude",
       "ai.perplexity.app.android", "com.microsoft.copilot", "ai.mistral.chat", "com.deepseek.chat",
       "com.samsung.android.bixby.agent", "com.huawei.vassistant"

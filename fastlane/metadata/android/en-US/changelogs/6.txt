@@ -1,4 +1,4 @@
 • Cleaner thin lines: sharp corners (waso, pali, alasa…) no longer look thicker than the rest of the line
 • Compound icons no longer have blobs where their two words touch, and lili on top is no longer extra bold
-• New alternative icon sona ala (2): the X reaches the corners of the box
+• AI assistants (ChatGPT, Gemini, Claude, Copilot…) now get sona ala instead of sona, drawn with the X reaching the corners of the box
 • Same fix in the editor, its PNG/SVG export and shortcuts
