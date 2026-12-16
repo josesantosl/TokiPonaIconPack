@@ -39,7 +39,7 @@ SHOWCASE = [
     ("ma", "maps"),
     ("kalama musi", "music"),
     ("linluwi", "browser"),
-    ("sona", "AI"),
+    ("sona ala", "AI"),
 ]
 
 
