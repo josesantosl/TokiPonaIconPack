@@ -1,0 +1,3 @@
+• Cleaner thin lines: sharp corners (waso, pali, alasa…) no longer look thicker than the rest of the line
+• Compound icons no longer have blobs where their two words touch
+• Same fix in the editor, its PNG/SVG export and shortcuts
