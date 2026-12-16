@@ -47,7 +47,7 @@ def glyph(font, expr, size, cx, cy, thin=gi.THIN):
     """Path SVG del glifo: `size` = lado de la caja em, centrado en (cx, cy) como en el pack."""
     path = font.compose(expr)
     s, ox, oy = font.place(path, size, cx, cy)
-    return font.svg(path, s, ox, oy, thin)
+    return font.svg(font.compose_parts(expr), s, ox, oy, thin)
 
 
 def svg(w, h, body):

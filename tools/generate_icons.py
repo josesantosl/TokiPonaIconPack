@@ -63,6 +63,7 @@ OUTLINE = "#59000000"   # contorno suave para que se lea en fondos claros (None 
 OUTLINE_WIDTH = 4       # en unidades del viewport
 THIN = 25               # adelgaza el trazo: unidades de fuente que se quitan por cada lado
                         # (el trazo de Fairfax HD mide 80; 0 = grosor original)
+MITER_LIMIT = 10        # del borrado al adelgazar: 1/sin(θ/2), cubre ángulos de hasta ~11°
 LAUNCHER_WORD = "toki pona"  # glifo del icono de la propia app (pona dentro de toki)
 
 # Combinaciones automáticas: cada una de estas palabras + cualquier otra palabra de la fuente.
@@ -390,7 +391,12 @@ class Font:
         return pathops.op(pathops.op(p, r, pathops.PathOp.DIFFERENCE), shifted, pathops.PathOp.UNION)
 
     def piece(self, word, box):
-        """Glifo suelto escalado sin deformar dentro de `box`, con el trazo devuelto a FONT_STROKE."""
+        """Glifo suelto escalado sin deformar dentro de `box`, y cuánto hay que engordarlo por
+        cada lado (`grow`) para devolver el trazo a FONT_STROKE: (path, grow).
+
+        No se engorda aquí: engordar y luego adelgazar crea aristas minúsculas donde las líneas
+        se tocan (la X de moli con su círculo) y el inglete del adelgazado las convierte en
+        cortes. svg() aplica un solo desplazamiento neto (thin - grow) al contorno de la fuente."""
         glyph = self.words[word]
         gx0, gy0, gx1, gy1 = self.glyph_path(glyph).bounds
         bx0, by0, bx1, by1 = box
@@ -398,54 +404,72 @@ class Font:
         tx = (bx0 + bx1) / 2 - (gx0 + gx1) / 2 * k
         ty = (by0 + by1) / 2 - (gy0 + gy1) / 2 * k
         p = self.glyph_path(glyph, (k, 0, 0, k, tx, ty))
-        grow = FONT_STROKE * (1 - k) / 2        # el trazo escalado mide FONT_STROKE·k
-        if grow > 0:
-            edge = pathops.Path(p)
-            edge.stroke(2 * grow, pathops.LineCap.BUTT_CAP, pathops.LineJoin.MITER_JOIN, 4)
-            edge.convertConicsToQuads()
-            p = pathops.op(p, edge, pathops.PathOp.UNION)
-        return p
+        return p, max(0.0, FONT_STROKE * (1 - k) / 2)   # el trazo escalado mide FONT_STROKE·k
+
+    @staticmethod
+    def grown(p, grow):
+        """`p` engordado `grow` unidades por cada lado (inglete, como las uniones de Fairfax)."""
+        if grow <= 0:
+            return p
+        edge = pathops.Path(p)
+        edge.stroke(2 * grow, pathops.LineCap.BUTT_CAP, pathops.LineJoin.MITER_JOIN, 4)
+        edge.convertConicsToQuads()
+        return pathops.op(p, edge, pathops.PathOp.UNION)
 
     def compose(self, expr: str):
-        """Path del glifo o compuesto, en unidades de fuente."""
+        """Path del glifo o compuesto, en unidades de fuente (con el grosor de la fuente)."""
+        out = None
+        for p, grow in self.compose_parts(expr):
+            p = self.grown(p, grow)
+            out = p if out is None else pathops.op(out, p, pathops.PathOp.UNION)
+        return out
+
+    def compose_parts(self, expr: str):
+        """Piezas del glifo o compuesto, sin unir: [(path, grow)] en unidades de fuente, con
+        `grow` lo que hay que engordar la pieza por lado (ver piece).
+
+        Se adelgazan por separado y luego se unen: adelgazar la unión crea ángulos muy agudos
+        donde dos piezas se cruzan casi tangentes (manchas con unión redonda, cortes con
+        inglete). Un glifo que Fairfax trae dibujado es una sola pieza."""
         op, tokens = parse(expr)
         if len(tokens) == 1:
-            return self.glyph_path(self.words[tokens[0]] if tokens[0] in self.words
-                                   else self.shape(self.char(tokens[0]))[0])
+            return [(self.glyph_path(self.words[tokens[0]] if tokens[0] in self.words
+                                     else self.shape(self.char(tokens[0]))[0]), 0.0)]
         if len(tokens) > 2:
             raise SystemExit(f"'{expr}': solo se admiten compuestos de dos palabras")
         a, b = tokens
         g = self.shape(self.char(a) + (SCALE if op == "+" else STACK) + self.char(b))
         if len(g) == 1:                             # Fairfax lo trae dibujado
-            return self.glyph_path(g[0])
+            return [(self.glyph_path(g[0]), 0.0)]
         if op == "+" and a not in self.nest_box:
             self.unnested.add(expr)                 # sin hueco donde anidar: se apila
             op = "^"
         if op == "+":
-            return pathops.op(self.container(a), self.piece(b, self.nest_box[a]),
-                              pathops.PathOp.UNION)
+            return [(self.container(a), 0.0), self.piece(b, self.nest_box[a])]
         if a in self.stack_head:
             donor, (x0, y0, x1, y1), top = self.stack_head[a]
             short = pathops.op(self.glyph_path(self.shape(self.char(a) + STACK + self.char(donor))[0]),
                                _rect((x0 - 1, y0 - 1, x1 + 1, y1 + 1)), pathops.PathOp.INTERSECTION)
-            return pathops.op(short, self.piece(b, top), pathops.PathOp.UNION)
+            return [(short, 0.0), self.piece(b, top)]
         bottom, top = self.stack_boxes
-        return pathops.op(self.piece(a, bottom), self.piece(b, top), pathops.PathOp.UNION)
+        return [self.piece(a, bottom), self.piece(b, top)]
 
-    def thinned(self, path, thin):
-        """Erosión: al relleno se le resta un trazo redondo que sigue su propio contorno.
+    def thinned(self, path, thin, stroke=FONT_STROKE):
+        """Erosión: al relleno se le resta un trazo en inglete que sigue su propio contorno.
 
         skia-pathops falla a veces con coordenadas decimales y rellena huecos (lawa en
-        lawa^powe). Se detecta porque la tinta apenas baja: adelgazar el trazo de FONT_STROKE a
-        FONT_STROKE - 2·thin debería dejar como mucho esa proporción (más algo por puntos y
+        lawa^powe). Se detecta porque la tinta apenas baja: adelgazar un trazo de `stroke` a
+        stroke - 2·thin debería dejar como mucho esa proporción (más algo por puntos y
         extremos). Si pasa, se reintenta con coordenadas redondeadas y desplazadas un poco."""
-        expected = (FONT_STROKE - 2 * thin) / FONT_STROKE
+        expected = (stroke - 2 * thin) / stroke
         for shift in (0, 0.37, 0.71, 1.13):
             p = pathops.Path()
             path.draw(TransformPen(RoundingPen(p.getPen()), (1, 0, 0, 1, shift, shift)))
             p.simplify()
             edge = pathops.Path(p)
-            edge.stroke(2 * thin, pathops.LineCap.ROUND_CAP, pathops.LineJoin.ROUND_JOIN, 4)
+            # Inglete, no redondo: en los ángulos interiores (punta de waso, V de pali) la unión
+            # redonda deja un arco de tinta y la esquina queda más gruesa que la línea.
+            edge.stroke(2 * thin, pathops.LineCap.BUTT_CAP, pathops.LineJoin.MITER_JOIN, MITER_LIMIT)
             edge.convertConicsToQuads()
             out = pathops.op(p, edge, pathops.PathOp.DIFFERENCE)
             if out.area <= path.area * min(1.0, expected + 0.25):
@@ -455,12 +479,19 @@ class Font:
         return out, False
 
     def svg(self, path, s, ox, oy, thin=0.0, name=None) -> str:
-        """Adelgaza `path` (unidades de fuente) y lo pasa a coordenadas SVG (y hacia abajo)."""
-        p = pathops.Path(path)
-        if thin > 0:
-            p, ok = self.thinned(p, thin)
-            if not ok:
-                self.suspicious.add(name or "?")
+        """Adelgaza `path` (unidades de fuente; o lista de piezas de compose_parts, que se
+        adelgazan por separado y se unen) y lo pasa a coordenadas SVG (y hacia abajo)."""
+        p = None
+        for part, grow in (path if isinstance(path, list) else [(path, 0.0)]):
+            q = pathops.Path(part)
+            net = thin - grow                       # desplazamiento neto por lado
+            if net > 0:
+                q, ok = self.thinned(q, net, FONT_STROKE - 2 * grow)
+                if not ok:
+                    self.suspicious.add(name or "?")
+            else:
+                q = self.grown(q, -net)
+            p = q if p is None else pathops.op(p, q, pathops.PathOp.UNION)
         q = pathops.Path()
         p.draw(TransformPen(q.getPen(), (s, 0, 0, -s, ox, oy)))
         q.convertConicsToQuads()
@@ -491,7 +522,7 @@ def parse(expr: str):
 def vector_xml(font: Font, expr: str, viewport, safe, size_dp, fill, outline, outline_w):
     path = font.compose(expr)
     s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
-    d = font.svg(path, s, ox, oy, THIN, name=expr)
+    d = font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
     lines = [
         '<?xml version="1.0" encoding="utf-8"?>',
         f"<!-- {expr} — {MARKER} (Kreative Software, licencia OFL) -->",
@@ -528,7 +559,7 @@ def icon_svg(font: Font, expr: str, viewport, safe, fill, outline, outline_w):
     """El mismo dibujo que vector_xml, en SVG (para rasterizarlo con rsvg-convert)."""
     path = font.compose(expr)
     s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
-    d = font.svg(path, s, ox, oy, THIN, name=expr)
+    d = font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{viewport}" height="{viewport}" '
              f'viewBox="0 0 {viewport} {viewport}">']
     if outline:

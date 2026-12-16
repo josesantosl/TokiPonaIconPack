@@ -7,7 +7,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.StrokeCap
@@ -16,6 +20,7 @@ import androidx.compose.ui.graphics.asComposePath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import dev.josesantosl.tokiponaiconpack.glyph.GlyphRenderer
+import kotlin.math.abs
 
 /**
  * Dibuja la expresión con la fuente. [thin] adelgaza el trazo (unidades de fuente por lado);
@@ -38,22 +43,39 @@ fun GlyphPreview(
         Box(
             Modifier
                 .fillMaxSize()
-                // Capa propia: el borrado (BlendMode.Clear) solo afecta al glifo.
-                .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+                // Capa propia con la opacidad del color: las piezas se solapan sin oscurecerse.
+                .graphicsLayer {
+                    compositingStrategy = CompositingStrategy.Offscreen
+                    alpha = foreground.alpha
+                }
                 .drawWithCache {
                     val side = size.minDimension
-                    val path = renderer.iconPath(expr, side)?.asComposePath()
-                    val erode = if (thin > 0f) {
-                        Stroke(
-                            width = renderer.erodeWidth(side, thin),
-                            join = StrokeJoin.Round,
-                            cap = StrokeCap.Round,
+                    val ink = foreground.copy(alpha = 1f)
+                    val layerPaint = Paint()
+                    val bounds = Rect(Offset.Zero, size)
+                    // Cada pieza con su desplazamiento neto: borrar (>0, adelgazar) o pintar
+                    // (<0, engordar una pieza reducida) un trazo sobre su contorno.
+                    val parts = renderer.iconParts(expr, side).orEmpty().map { p ->
+                        val net = renderer.netOffset(p, side, thin)
+                        val edge = if (net == 0f) null else Stroke(
+                            width = 2f * abs(net),
+                            miter = if (net > 0f) GlyphRenderer.ERODE_MITER_LIMIT else GlyphRenderer.GROW_MITER_LIMIT,
+                            join = StrokeJoin.Miter,
+                            cap = StrokeCap.Butt,
                         )
-                    } else null
+                        Triple(p.path.asComposePath(), edge, net > 0f)
+                    }
                     onDrawBehind {
-                        path?.let {
-                            drawPath(it, foreground)
-                            erode?.let { s -> drawPath(it, Color.Black, style = s, blendMode = BlendMode.Clear) }
+                        // Una capa por pieza del compuesto: su borrado (BlendMode.Clear) solo
+                        // afecta a ella, no a la otra pieza donde se cruzan.
+                        for ((path, edge, erase) in parts) {
+                            drawIntoCanvas { it.saveLayer(bounds, layerPaint) }
+                            drawPath(path, ink)
+                            edge?.let { s ->
+                                if (erase) drawPath(path, Color.Black, style = s, blendMode = BlendMode.Clear)
+                                else drawPath(path, ink, style = s)
+                            }
+                            drawIntoCanvas { it.restore() }
                         }
                     }
                 }

@@ -12,27 +12,43 @@ object SvgExport {
     const val SIZE = 192
 
     fun toSvg(renderer: GlyphRenderer, expr: String, style: GlyphStyle): String? {
-        val path = renderer.iconPath(expr, SIZE.toFloat()) ?: return null
+        val parts = renderer.iconParts(expr, SIZE.toFloat()) ?: return null
         val fg = style.foreground
-        val d = pathData(path)
+        val ds = parts.map { pathData(it.path) }
+        // Desplazamiento neto de cada pieza: >0 adelgazar (máscara), <0 engordar (trazo).
+        val nets = parts.map { renderer.netOffset(it, SIZE.toFloat(), style.thin) }
         return buildString {
             appendLine("""<?xml version="1.0" encoding="UTF-8"?>""")
             appendLine("<!-- ${expr.trim()} — sitelen pona, fuente Fairfax HD de Kreative Software (licencia OFL) -->")
             appendLine("""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $SIZE $SIZE" width="$SIZE" height="$SIZE">""")
-            var mask = ""
-            if (style.thin > 0f) {
-                // Adelgazado: la máscara quita (negro) un trazo redondo sobre el contorno.
-                val w = n(renderer.erodeWidth(SIZE.toFloat(), style.thin))
-                appendLine("""  <defs><mask id="fino" maskUnits="userSpaceOnUse" x="0" y="0" width="$SIZE" height="$SIZE">""")
-                appendLine("""    <path fill="#fff" d="$d"/>""")
-                appendLine("""    <path fill="none" stroke="#000" stroke-width="$w" stroke-linejoin="round" stroke-linecap="round" d="$d"/>""")
-                appendLine("""  </mask></defs>""")
-                mask = """ mask="url(#fino)""""
+            if (nets.any { it > 0f }) {
+                // Adelgazado: cada pieza del compuesto tiene su máscara, que le quita (negro) un
+                // trazo en inglete sobre su contorno sin tocar la otra pieza donde se cruzan.
+                appendLine("  <defs>")
+                ds.forEachIndexed { i, d ->
+                    if (nets[i] <= 0f) return@forEachIndexed
+                    appendLine("""    <mask id="fino$i" maskUnits="userSpaceOnUse" x="0" y="0" width="$SIZE" height="$SIZE">""")
+                    appendLine("""      <path fill="#fff" d="$d"/>""")
+                    appendLine("""      <path fill="none" stroke="#000" stroke-width="${n(2 * nets[i])}" stroke-linejoin="miter" stroke-miterlimit="${n(GlyphRenderer.ERODE_MITER_LIMIT)}" d="$d"/>""")
+                    appendLine("    </mask>")
+                }
+                appendLine("  </defs>")
             }
             style.background?.let {
                 appendLine("""  <rect width="$SIZE" height="$SIZE" fill="${hex(it)}"${opacity(it, "fill-opacity")}/>""")
             }
-            appendLine("""  <path fill="${hex(fg)}"${opacity(fg, "fill-opacity")}$mask d="$d"/>""")
+            // Grupo con la opacidad del color: las piezas se solapan sin oscurecerse.
+            appendLine("""  <g fill="${hex(fg)}"${opacity(fg, "opacity")}>""")
+            ds.forEachIndexed { i, d ->
+                val net = nets[i]
+                val extra = when {
+                    net > 0f -> """ mask="url(#fino$i)""""
+                    net < 0f -> """ stroke="${hex(fg)}" stroke-width="${n(-2 * net)}" stroke-linejoin="miter" stroke-miterlimit="${n(GlyphRenderer.GROW_MITER_LIMIT)}""""
+                    else -> ""
+                }
+                appendLine("""    <path$extra d="$d"/>""")
+            }
+            appendLine("  </g>")
             appendLine("</svg>")
         }
     }

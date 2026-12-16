@@ -39,28 +39,32 @@ class GlyphRenderer(context: Context) {
     fun isValid(expr: String): Boolean = SitelenExpression.parse(expr, layout) != null
 
     /**
-     * Trazado del glifo dentro de un cuadrado de [size]×[size], centrado y con la caja em
+     * Piezas del glifo dentro de un cuadrado de [size]×[size], centrado y con la caja em
      * ocupando [safeRatio] del lado (misma escala para todos: el trazo tiene el mismo grosor).
+     * Cada pieza se adelgaza (o engorda, [netOffset]) en su capa y luego se juntan: hacerlo
+     * sobre el conjunto borraría el contorno de una pieza encima de la otra donde se cruzan,
+     * igual que en tools/generate_icons.py. [Part.grow] va en px del lienzo.
      */
-    fun iconPath(expr: String, size: Float, safeRatio: Float = DEFAULT_SAFE_RATIO): Path? {
-        val path = fontPath(expr) ?: return null
-        val bounds = RectF().also { path.computeBounds(it, true) }
+    fun iconParts(expr: String, size: Float, safeRatio: Float = DEFAULT_SAFE_RATIO): List<Part>? {
+        val parts = fontParts(expr) ?: return null
+        val bounds = RectF().also { Path().apply { parts.forEach { p -> addPath(p.path) } }.computeBounds(it, true) }
         if (bounds.isEmpty) return null
         val s = scale(size, safeRatio)
-        path.transform(Matrix().apply {
+        val m = Matrix().apply {
             setScale(s, s)
             // Horizontal: centrado por la tinta. Vertical: centrado por la caja de los glifos.
             postTranslate(size / 2 - bounds.centerX() * s, size / 2 + layout.centerY * s)
-        })
-        return path
+        }
+        return parts.map { p -> Part(Path(p.path).apply { transform(m) }, p.grow * s) }
     }
 
     /**
-     * Ancho (en px del lienzo) del trazo que se borra sobre el contorno para adelgazar el glifo
-     * [thin] unidades de fuente por cada lado. El trazo va centrado en el contorno: el doble.
+     * Desplazamiento neto del contorno de [part], en px del lienzo por lado: positivo = borrar
+     * (adelgazar) un trazo del doble de ancho sobre el contorno; negativo = añadirlo (engordar
+     * una pieza reducida). [thin] en unidades de fuente quitadas por lado.
      */
-    fun erodeWidth(size: Float, thin: Float, safeRatio: Float = DEFAULT_SAFE_RATIO): Float =
-        2f * thin * scale(size, safeRatio)
+    fun netOffset(part: Part, size: Float, thin: Float, safeRatio: Float = DEFAULT_SAFE_RATIO): Float =
+        thin * scale(size, safeRatio) - part.grow
 
     fun renderBitmap(
         expr: String,
@@ -69,49 +73,65 @@ class GlyphRenderer(context: Context) {
         safeRatio: Float = DEFAULT_SAFE_RATIO,
     ): Bitmap? {
         val size = sizePx.toFloat()
-        val path = iconPath(expr, size, safeRatio) ?: return null
+        val parts = iconParts(expr, size, safeRatio) ?: return null
+        val ink = style.foreground or 0xFF000000.toInt()
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = ink }
         return Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.ARGB_8888).also { bmp ->
             val canvas = Canvas(bmp)
             style.background?.let { canvas.drawColor(it) }
-            // Capa aparte: el borrado del contorno solo afecta al glifo, no al fondo.
-            val layer = canvas.saveLayer(null, null)
-            canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply { color = style.foreground })
-            if (style.thin > 0f) {
-                canvas.drawPath(path, Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                    this.style = Paint.Style.STROKE
-                    strokeWidth = erodeWidth(size, style.thin, safeRatio)
-                    strokeJoin = Paint.Join.ROUND
-                    strokeCap = Paint.Cap.ROUND
-                    xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
-                })
+            // Capa del glifo con la opacidad del color: las piezas se solapan sin oscurecerse.
+            val glyph = canvas.saveLayerAlpha(null, style.foreground ushr 24)
+            for (p in parts) {
+                // Una capa por pieza: su borrado solo afecta a ella, no al fondo ni a la otra.
+                val layer = canvas.saveLayer(null, null)
+                canvas.drawPath(p.path, fill)
+                val net = netOffset(p, size, style.thin, safeRatio)
+                if (net != 0f) canvas.drawPath(p.path, edgePaint(net).apply { color = ink })
+                canvas.restoreToCount(layer)
             }
-            canvas.restoreToCount(layer)
+            canvas.restoreToCount(glyph)
         }
     }
 
     private fun scale(size: Float, safeRatio: Float) = size * safeRatio / em
 
+    /**
+     * Trazo sobre el contorno para un desplazamiento [net] ([netOffset]): borra si es positivo,
+     * pinta si es negativo. Inglete ([ERODE_MITER_LIMIT]) al borrar, no redondo: en los ángulos
+     * interiores (punta de waso, V de pali) la unión redonda deja un arco de tinta y la esquina
+     * sale más gruesa que la línea.
+     */
+    private fun edgePaint(net: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 2f * kotlin.math.abs(net)
+        strokeJoin = Paint.Join.MITER
+        strokeMiter = if (net > 0f) ERODE_MITER_LIMIT else GROW_MITER_LIMIT
+        strokeCap = Paint.Cap.BUTT
+        if (net > 0f) xfermode = PorterDuffXfermode(PorterDuff.Mode.CLEAR)
+    }
+
     // -- composición ---------------------------------------------------------------------
 
-    private fun fontPath(expr: String): Path? {
+    /** Piezas del glifo o compuesto, sin juntar (un glifo que trae la fuente es una sola). */
+    private fun fontParts(expr: String): List<Part>? {
         val parsed = SitelenExpression.parse(expr, layout) ?: return null
         val chars = parsed.tokens.map { String(Character.toChars(layout.words.getValue(it))) }
-        if (chars.size == 1) return textPath(chars[0])
+        if (chars.size == 1) return listOf(Part(textPath(chars[0])))
 
         val (a, _) = parsed.tokens
         // ¿La fuente trae el compuesto? Entonces es un solo glifo, con el avance de uno.
         val seq = chars[0] + (if (parsed.nested) SCALE else STACK) + chars[1]
-        if (textPaint.measureText(seq) < textPaint.measureText(chars[0]) * 1.5f) return textPath(seq)
+        if (textPaint.measureText(seq) < textPaint.measureText(chars[0]) * 1.5f) return listOf(Part(textPath(seq)))
 
         // Pedir anidar en una palabra sin hueco: se apila (como en el pack).
         val box = if (parsed.nested) layout.nest[a] else null
         val head = layout.stackHead[a]
         return if (box != null) {
-            container(a, chars[0]).apply { addPath(piece(chars[1], box)) }
+            listOf(Part(container(a, chars[0])), piece(chars[1], box))
         } else if (head != null) {
-            shortForm(chars[0], head).apply { addPath(piece(chars[1], head.top)) }
+            listOf(Part(shortForm(chars[0], head)), piece(chars[1], head.top))
         } else {
-            piece(chars[0], layout.stackBottom).apply { addPath(piece(chars[1], layout.stackTop)) }
+            listOf(piece(chars[0], layout.stackBottom), piece(chars[1], layout.stackTop))
         }
     }
 
@@ -149,10 +169,14 @@ class GlyphRenderer(context: Context) {
     }
 
     /**
-     * Glifo suelto escalado sin deformar dentro de [box] (unidades de fuente, y hacia arriba),
-     * con el trazo devuelto al grosor de la fuente, como hace Fairfax en sus compuestos.
+     * Glifo suelto escalado sin deformar dentro de [box] (unidades de fuente, y hacia arriba).
+     * [Part.grow] es lo que hay que engordarlo por lado para devolver el trazo al grosor de la
+     * fuente, como hace Fairfax en sus compuestos. No se engorda aquí: engordar y luego
+     * adelgazar crea aristas minúsculas donde las líneas se tocan (la X de moli con su círculo)
+     * y el inglete del adelgazado las convierte en cortes; se aplica un solo desplazamiento neto
+     * ([netOffset]) al contorno de la fuente.
      */
-    private fun piece(char: String, box: RectF): Path {
+    private fun piece(char: String, box: RectF): Part {
         val p = textPath(char)
         val g = RectF().also { p.computeBounds(it, true) }
         // La caja, con la y hacia abajo como el trazado del texto.
@@ -162,25 +186,24 @@ class GlyphRenderer(context: Context) {
             setScale(k, k)
             postTranslate(b.centerX() - g.centerX() * k, b.centerY() - g.centerY() * k)
         })
-        val grow = layout.stroke * (1 - k) / 2       // el trazo escalado mide stroke·k
-        if (grow > 0f) {
-            val edge = Path()
-            Paint().apply {
-                style = Paint.Style.STROKE
-                strokeWidth = 2 * grow
-                strokeJoin = Paint.Join.MITER
-                strokeMiter = 4f
-                strokeCap = Paint.Cap.BUTT
-            }.getFillPath(p, edge)
-            p.op(edge, Path.Op.UNION)
-        }
-        return p
+        // El trazo escalado mide stroke·k.
+        return Part(p, (layout.stroke * (1 - k) / 2).coerceAtLeast(0f))
     }
+
+    /**
+     * Pieza de un compuesto: [path] con el contorno de la fuente y [grow] lo que hay que
+     * engordarla por lado (unidades de fuente al componer; px del lienzo en [iconParts]).
+     */
+    class Part(val path: Path, val grow: Float = 0f)
 
     companion object {
         /** Controles UCSUR para pedir a la fuente un compuesto apilado o escalado (anidado). */
         private const val STACK = "󱦕"   // U+F1995
         private const val SCALE = "󱦖"   // U+F1996
+        /** Igual que MITER_LIMIT en tools/generate_icons.py: cubre ángulos de hasta ~11°. */
+        const val ERODE_MITER_LIMIT = 10f
+        /** Inglete al engordar las piezas reducidas (como Font.grown en tools/generate_icons.py). */
+        const val GROW_MITER_LIMIT = 4f
         /** Igual que SAFE / VIEWPORT en tools/generate_icons.py. */
         const val DEFAULT_SAFE_RATIO = 0.78f
         /** Para iconos adaptativos (108dp con zona segura de 66dp). */
