@@ -1,0 +1,1 @@
+• Icons are now PNG images instead of vectors, so the pack works in launchers that only read bitmaps, such as Before Launcher
