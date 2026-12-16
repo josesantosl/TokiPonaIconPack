@@ -6,7 +6,7 @@ An Android icon pack made of **sitelen pona** glyphs, drawn with the
 Every app gets a toki pona word or compound: the phone is *ilo toki*, the clock and the
 calendar *tenpo*, maps *ma*, Bluesky *waso*…
 Apps without a glyph of their own get the one of their **category**: banks *mani*,
-email *toki*, browsers *linluwi*, music *kalama musi*, AI assistants *sona*, and so on
+email *toki*, browsers *linluwi*, music *kalama*, AI assistants *sona ala*, and so on
 (~1,500 apps covered).
 
 Available in English, Español, Français, Italiano and Esperanto.

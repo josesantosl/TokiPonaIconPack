@@ -66,6 +66,11 @@ THIN = 25               # adelgaza el trazo: unidades de fuente que se quitan po
 MITER_LIMIT = 10        # del borrado al adelgazar: 1/sin(θ/2), cubre ángulos de hasta ~11°
 LAUNCHER_WORD = "toki pona"  # glifo del icono de la propia app (pona dentro de toki)
 
+# Palabras que en los compuestos (abajo, arriba o dentro) se centran por la cabeza y no por toda
+# la tinta: la otra palabra queda encima de la cabeza y no del conjunto cabeza + gorra. Fairfax no
+# trae compuestos apilados de lawa de los que aprenderlo; la cabeza sí sale de la fuente (head_x).
+HEAD_WORDS = {"lawa"}
+
 # Variantes dibujadas: EXCEPCIÓN a la regla de que las posiciones salen de la fuente. Van al
 # selector del launcher junto al compuesto base y se pueden asignar a apps o categorías poniendo
 # su nombre en "words" (no se pueden escribir en el editor de la app).
@@ -409,13 +414,30 @@ class Font:
         glyph = self.words[word]
         gx0, gy0, gx1, gy1 = self.glyph_path(glyph).bounds
         bx0, by0, bx1, by1 = box
-        k = min((bx1 - bx0) / (gx1 - gx0), (by1 - by0) / (gy1 - gy0))
-        tx = (bx0 + bx1) / 2 - (gx0 + gx1) / 2 * k
+        # Centro horizontal: el de la tinta, o el de la cabeza en HEAD_WORDS (lawa sin la gorra).
+        ax = self.head_x(word)
+        if ax is None:
+            ax, half = (gx0 + gx1) / 2, (gx1 - gx0) / 2
+        else:
+            half = max(ax - gx0, gx1 - ax)       # que quepa entero centrado en la cabeza
+        k = min((bx1 - bx0) / (2 * half), (by1 - by0) / (gy1 - gy0))
+        tx = (bx0 + bx1) / 2 - ax * k
         ty = (by0 + by1) / 2 - (gy0 + gy1) / 2 * k
         p = self.glyph_path(glyph, (k, 0, 0, k, tx, ty))
         # El trazo escalado mide FONT_STROKE·k. Negativo si se amplía (lili, pequeño, en la caja
         # de arriba): entonces hay que adelgazarlo de más para volver a FONT_STROKE.
         return p, FONT_STROKE * (1 - k) / 2
+
+    def head_x(self, word):
+        """Centro horizontal de la cabeza de `word` si está en HEAD_WORDS (si no, None): sus
+        huecos (todos los contornos menos el exterior) ensanchados un trazo por cada lado. En lawa
+        es el óvalo sin la línea que sale a la derecha."""
+        if word not in HEAD_WORDS:
+            return None
+        cs = sorted(self.glyph_path(self.words[word]).contours, key=lambda c: c.area)[:-1]
+        x0 = min(c.bounds[0] for c in cs) - FONT_STROKE
+        x1 = max(c.bounds[2] for c in cs) + FONT_STROKE
+        return (x0 + x1) / 2
 
     @staticmethod
     def grown(p, grow):
@@ -656,6 +678,8 @@ def layout_json(font: Font) -> str:
         # Forma corta abajo de los apilados: [compuesto de Fairfax del que se recorta (palabra de
         # arriba), caja de la forma corta, caja para la segunda palabra].
         "stackHead": {w: [d, box(r), box(t)] for w, (d, r, t) in sorted(font.stack_head.items())},
+        # Centro horizontal de la cabeza (HEAD_WORDS): en los compuestos se centran por ahí.
+        "heads": {w: round(font.head_x(w)) for w in sorted(HEAD_WORDS)},
     }
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 

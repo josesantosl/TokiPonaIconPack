@@ -118,7 +118,7 @@ class GlyphRenderer(context: Context) {
         val chars = parsed.tokens.map { String(Character.toChars(layout.words.getValue(it))) }
         if (chars.size == 1) return listOf(Part(textPath(chars[0])))
 
-        val (a, _) = parsed.tokens
+        val (a, bWord) = parsed.tokens
         // ¿La fuente trae el compuesto? Entonces es un solo glifo, con el avance de uno.
         val seq = chars[0] + (if (parsed.nested) SCALE else STACK) + chars[1]
         if (textPaint.measureText(seq) < textPaint.measureText(chars[0]) * 1.5f) return listOf(Part(textPath(seq)))
@@ -127,11 +127,11 @@ class GlyphRenderer(context: Context) {
         val box = if (parsed.nested) layout.nest[a] else null
         val head = layout.stackHead[a]
         return if (box != null) {
-            listOf(Part(container(a, chars[0])), piece(chars[1], box))
+            listOf(Part(container(a, chars[0])), piece(bWord, chars[1], box))
         } else if (head != null) {
-            listOf(Part(shortForm(chars[0], head)), piece(chars[1], head.top))
+            listOf(Part(shortForm(chars[0], head)), piece(bWord, chars[1], head.top))
         } else {
-            listOf(piece(chars[0], layout.stackBottom), piece(chars[1], layout.stackTop))
+            listOf(piece(a, chars[0], layout.stackBottom), piece(bWord, chars[1], layout.stackTop))
         }
     }
 
@@ -169,22 +169,26 @@ class GlyphRenderer(context: Context) {
     }
 
     /**
-     * Glifo suelto escalado sin deformar dentro de [box] (unidades de fuente, y hacia arriba).
+     * Glifo suelto [word] escalado sin deformar dentro de [box] (unidades de fuente, y hacia arriba).
      * [Part.grow] es lo que hay que engordarlo por lado para devolver el trazo al grosor de la
      * fuente, como hace Fairfax en sus compuestos. No se engorda aquí: engordar y luego
      * adelgazar crea aristas minúsculas donde las líneas se tocan (la X de moli con su círculo)
      * y el inglete del adelgazado las convierte en cortes; se aplica un solo desplazamiento neto
      * ([netOffset]) al contorno de la fuente.
      */
-    private fun piece(char: String, box: RectF): Part {
+    private fun piece(word: String, char: String, box: RectF): Part {
         val p = textPath(char)
         val g = RectF().also { p.computeBounds(it, true) }
         // La caja, con la y hacia abajo como el trazado del texto.
         val b = RectF(box.left, -box.bottom, box.right, -box.top)
-        val k = min(b.width() / g.width(), b.height() / g.height())
+        // Centro horizontal: el de la tinta, o el de la cabeza ([SitelenLayout.heads], lawa sin
+        // la gorra), con la escala justa para que quepa entero centrado ahí.
+        val ax = layout.heads[word] ?: g.centerX()
+        val half = maxOf(ax - g.left, g.right - ax)
+        val k = min(b.width() / (2 * half), b.height() / g.height())
         p.transform(Matrix().apply {
             setScale(k, k)
-            postTranslate(b.centerX() - g.centerX() * k, b.centerY() - g.centerY() * k)
+            postTranslate(b.centerX() - ax * k, b.centerY() - g.centerY() * k)
         })
         // El trazo escalado mide stroke·k. Negativo si se amplía (lili, pequeño, en la caja de
         // arriba): entonces [netOffset] adelgaza de más para volver al grosor de la fuente.

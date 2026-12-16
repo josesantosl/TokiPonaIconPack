@@ -19,7 +19,7 @@ object GlyphSuggestions {
         listOf("camera", "camara", "cam", "fotocamera") to "ilo sitelen",
         listOf("gallery", "galeria", "galleria", "photos", "photo", "foto", "fotos") to "sitelen",
         listOf("podcast", "podcasts", "antennapod") to "kute",
-        listOf("music", "musica", "radio", "spotify", "player") to "kalama musi",
+        listOf("music", "musica", "radio", "spotify", "player") to "kalama",
         listOf("video", "tv", "movie", "movies", "stream", "streaming", "twitch", "film") to "sitelen tawa",
         listOf("mail", "email", "correo", "posta", "gmail", "inbox") to "lipu",
         listOf("messenger", "message", "messages", "messaging", "chat", "sms", "mensajes") to "toki",

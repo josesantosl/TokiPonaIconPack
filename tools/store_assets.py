@@ -37,7 +37,7 @@ SHOWCASE = [
     ("ilo toki", "phone"),
     ("tenpo", "clock"),
     ("ma", "maps"),
-    ("kalama musi", "music"),
+    ("kalama", "music"),
     ("linluwi", "browser"),
     ("sona_ala_2", "AI"),          # variante dibujada (DRAWN_VARIANTS): la X llega a las esquinas
 ]

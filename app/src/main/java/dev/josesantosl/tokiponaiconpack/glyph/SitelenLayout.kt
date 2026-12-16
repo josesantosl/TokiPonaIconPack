@@ -37,6 +37,11 @@ class SitelenLayout(
      * corta se recorta de un compuesto de Fairfax y la segunda palabra va en [StackHead.top].
      */
     val stackHead: Map<String, StackHead> = emptyMap(),
+    /**
+     * Palabra -> centro horizontal de su cabeza (unidades de fuente): en los compuestos se centra
+     * por ahí y no por toda la tinta (lawa: el óvalo, sin la gorra).
+     */
+    val heads: Map<String, Float> = emptyMap(),
 ) {
     /** Palabras que anidan automáticamente (las que tienen hueco). */
     val nestHeads: Set<String> get() = nest.keys - neverNest
@@ -76,6 +81,9 @@ class SitelenLayout(
                     StackHead(a.getString(0), box(a.getJSONArray(1)), box(a.getJSONArray(2)))
                 }
             }.orEmpty()
+            val heads = json.optJSONObject("heads")?.let { o ->
+                o.keys().asSequence().associateWith { o.getDouble(it).toFloat() }
+            }.orEmpty()
             val stack = json.getJSONArray("stack")
             return SitelenLayout(
                 em = json.getDouble("em").toFloat(),
@@ -88,6 +96,7 @@ class SitelenLayout(
                 stackBottom = box(stack.getJSONArray(0)),
                 stackTop = box(stack.getJSONArray(1)),
                 stackHead = stackHead,
+                heads = heads,
             )
         }
 

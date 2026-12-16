@@ -48,7 +48,7 @@
       "bbc.iplayer.android", "com.globo.globotv",
       "com.samsung.android.video", "com.samsung.android.videolist", "com.miui.videoplayer", "com.huawei.himovie"
     ]},
-    { "label": "music", "words": "kalama musi", "packages": [
+    { "label": "music", "words": "kalama", "packages": [
       "com.spotify.music", "com.google.android.apps.youtube.music", "deezer.android.app",
       "com.soundcloud.android", "com.apple.android.music", "com.aspiro.tidal", "com.amazon.mp3",
       "com.shazam.android",

@@ -63,7 +63,6 @@
     <item drawable="jan_toki" />
     <item drawable="pona_kalama" />
     <item drawable="toki_lukin" />
-    <item drawable="kalama_musi" />
     <item drawable="tomo_lape" />
     <item drawable="len" />
     <item drawable="sona_ala_2" />
@@ -266,7 +265,6 @@
     <item drawable="jan_toki" />
     <item drawable="pona_kalama" />
     <item drawable="toki_lukin" />
-    <item drawable="kalama_musi" />
     <item drawable="tomo_lape" />
     <item drawable="kama_sona" />
     <item drawable="lipu_sin" />
@@ -308,6 +306,7 @@
     <item drawable="toki_musi" />
     <item drawable="sona_toki" />
     <item drawable="kalama_toki" />
+    <item drawable="kalama_musi" />
     <item drawable="ma_kasi" />
     <item drawable="tomo_nanpa" />
     <item drawable="tomo_lili" />
