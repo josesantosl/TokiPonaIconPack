@@ -186,8 +186,9 @@ class GlyphRenderer(context: Context) {
             setScale(k, k)
             postTranslate(b.centerX() - g.centerX() * k, b.centerY() - g.centerY() * k)
         })
-        // El trazo escalado mide stroke·k.
-        return Part(p, (layout.stroke * (1 - k) / 2).coerceAtLeast(0f))
+        // El trazo escalado mide stroke·k. Negativo si se amplía (lili, pequeño, en la caja de
+        // arriba): entonces [netOffset] adelgaza de más para volver al grosor de la fuente.
+        return Part(p, layout.stroke * (1 - k) / 2)
     }
 
     /**

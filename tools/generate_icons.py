@@ -66,6 +66,14 @@ THIN = 25               # adelgaza el trazo: unidades de fuente que se quitan po
 MITER_LIMIT = 10        # del borrado al adelgazar: 1/sin(θ/2), cubre ángulos de hasta ~11°
 LAUNCHER_WORD = "toki pona"  # glifo del icono de la propia app (pona dentro de toki)
 
+# Variantes dibujadas: EXCEPCIÓN a la regla de que las posiciones salen de la fuente. Solo van
+# al selector del launcher, junto al compuesto base (no se asignan a apps ni se pueden escribir
+# en el editor). drawable -> (compuesto base, método de Font que la dibuja, argumentos).
+DRAWN_VARIANTS = {
+    # La X de ala llega a las esquinas de sona (el sona ala de Fairfax la deja suelta dentro).
+    "sona_ala_2": ("sona ala", "x_to_corners", ("sona", "ala")),
+}
+
 # Combinaciones automáticas: cada una de estas palabras + cualquier otra palabra de la fuente.
 # Si la primera tiene hueco (contenedor), la segunda va dentro; si no, apiladas.
 # [] = desactivado. Cada cabeza añade ~170 iconos (~3-6 KB cada uno en PNG).
@@ -404,7 +412,9 @@ class Font:
         tx = (bx0 + bx1) / 2 - (gx0 + gx1) / 2 * k
         ty = (by0 + by1) / 2 - (gy0 + gy1) / 2 * k
         p = self.glyph_path(glyph, (k, 0, 0, k, tx, ty))
-        return p, max(0.0, FONT_STROKE * (1 - k) / 2)   # el trazo escalado mide FONT_STROKE·k
+        # El trazo escalado mide FONT_STROKE·k. Negativo si se amplía (lili, pequeño, en la caja
+        # de arriba): entonces hay que adelgazarlo de más para volver a FONT_STROKE.
+        return p, FONT_STROKE * (1 - k) / 2
 
     @staticmethod
     def grown(p, grow):
@@ -453,6 +463,26 @@ class Font:
             return [(short, 0.0), self.piece(b, top)]
         bottom, top = self.stack_boxes
         return [self.piece(a, bottom), self.piece(b, top)]
+
+    # -- variantes dibujadas (DRAWN_VARIANTS) --------------------------------------------------
+    def offset(self, p, grow, thin):
+        """Desplazamiento neto de una pieza: adelgaza thin - grow o, si sale negativo, engorda."""
+        net = thin - grow
+        return self.thinned(p, net, FONT_STROKE - 2 * grow)[0] if net > 0 else self.grown(p, -net)
+
+    def x_to_corners(self, frame_word, x_word, thin):
+        """`x_word` (una X a 45°, ala) dentro del marco cuadrado de `frame_word` (sona) con las
+        puntas tocando las esquinas: la X se escala algo más grande que el marco, se adelgaza y se
+        recorta por el borde exterior del marco ya adelgazado. Como es simétrica y está centrada,
+        sus diagonales pasan justo por las esquinas. El marco es el contorno más grande del glifo.
+        Devuelve (path adelgazado, path de referencia para colocarlo = el glifo del marco)."""
+        frame = self.glyph_path(self.words[frame_word])
+        x0, y0, x1, y1 = max(frame.contours, key=lambda c: c.area).bounds
+        pad = (x1 - x0) / 10
+        x, grow = self.piece(x_word, (x0 - pad, y0 - pad, x1 + pad, y1 + pad))
+        x = pathops.op(self.offset(x, grow, thin), _rect((x0 + thin, y0 + thin, x1 - thin, y1 - thin)),
+                       pathops.PathOp.INTERSECTION)
+        return pathops.op(self.offset(pathops.Path(frame), 0.0, thin), x, pathops.PathOp.UNION), frame
 
     def thinned(self, path, thin, stroke=FONT_STROKE):
         """Erosión: al relleno se le resta un trazo en inglete que sigue su propio contorno.
@@ -555,11 +585,18 @@ def svg_color(argb: str):
     return f"#{h[2:]}", int(h[:2], 16) / 255
 
 
-def icon_svg(font: Font, expr: str, viewport, safe, fill, outline, outline_w):
-    """El mismo dibujo que vector_xml, en SVG (para rasterizarlo con rsvg-convert)."""
-    path = font.compose(expr)
-    s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
-    d = font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
+def icon_svg(font: Font, expr: str, viewport, safe, fill, outline, outline_w, drawn=None):
+    """El mismo dibujo que vector_xml, en SVG (para rasterizarlo con rsvg-convert).
+
+    `drawn` = (path ya adelgazado, path de referencia para colocarlo): variantes dibujadas."""
+    if drawn:
+        thin_path, ref = drawn
+        s, ox, oy = font.place(ref, safe, viewport / 2, viewport / 2)
+        d = font.svg(thin_path, s, ox, oy, 0.0, name=expr)
+    else:
+        path = font.compose(expr)
+        s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
+        d = font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{viewport}" height="{viewport}" '
              f'viewBox="0 0 {viewport} {viewport}">']
     if outline:
@@ -841,6 +878,14 @@ def main():
     # 3) Compuestos extra (sin app asignada) para el selector manual.
     for expr in json.loads(Path(args.apps).read_text(encoding="utf-8")).get("extra_compounds", []):
         write_icon(expr)
+    # 3b) Variantes dibujadas, justo detrás de su compuesto base en el selector.
+    variant_after = {}
+    for name, (base, method, margs) in DRAWN_VARIANTS.items():
+        svg = icon_svg(font, name, VIEWPORT, SAFE, FILL, OUTLINE, OUTLINE_WIDTH,
+                       drawn=getattr(font, method)(*margs, THIN))
+        jobs.append(pool.submit(rasterize, svg, png_dir / f"{name}.png", PNG_PX))
+        written[name] = name
+        variant_after[name] = write_icon(base)
     # Palabras guardadas en la app: categoría propia en el selector del launcher.
     saved_names = []
     for expr in device_saved:
@@ -876,7 +921,9 @@ def main():
     def items(names):
         return "\n".join(f'    <item drawable="{n}" />' for n in names)
 
-    compounds = [n for n in curated if n not in all_words]
+    compounds = [n for n in curated if n not in all_words and n not in variant_after]
+    for name, base in variant_after.items():
+        compounds.insert(compounds.index(base) + 1 if base in compounds else len(compounds), name)
     combos_xml = "".join(
         f'    <category title="{head} …" />\n' + items(names) + "\n"
         for head, names in combo_categories if names

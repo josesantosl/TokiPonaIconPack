@@ -54,6 +54,9 @@ class SitelenExpressionTest {
         assertEquals("ilo-tenpo", l("ilo_tenpo"))
         assertEquals("ilo-en", l("ilo_en"))
         assertEquals("tomo+en", l("tomo_en"))
+        // Variantes dibujadas: número al final.
+        assertEquals("sona+ala (2)", l("sona_ala_2"))
+        assertEquals("toki (2)", l("toki_2"))
     }
 
     @Test fun invalid() {

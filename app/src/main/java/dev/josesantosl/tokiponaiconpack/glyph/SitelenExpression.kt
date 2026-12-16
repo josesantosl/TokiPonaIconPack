@@ -42,8 +42,14 @@ object SitelenExpression {
      * Etiqueta con la notación de Fairfax a partir del nombre del drawable del pack. En el pack
      * cada par está en su forma automática y el nombre son solo las palabras (`toki_pona`), así
      * que la forma sale de [nestHeads]: `toki_pona` → "toki+pona", `ilo_tenpo` → "ilo-tenpo".
+     * Las variantes dibujadas (DRAWN_VARIANTS en tools/generate_icons.py) terminan en un número:
+     * `sona_ala_2` → "sona+ala (2)".
      */
     fun labelOf(drawableName: String, nestHeads: Set<String>): String {
+        val variant = drawableName.substringAfterLast('_', "").takeIf { it.isNotEmpty() && it.all(Char::isDigit) }
+        if (variant != null) {
+            return labelOf(drawableName.substringBeforeLast('_'), nestHeads) + " ($variant)"
+        }
         val words = drawableName.split('_')
         if (words.size != 2) return words.joinToString(" ")
         return words[0] + (if (words[0] in nestHeads) "+" else "-") + words[1]
