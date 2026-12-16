@@ -3,7 +3,8 @@
 Genera el icon pack a partir de la fuente Fairfax Pona HD (Kreative Software, OFL), recortada a
 su parte de sitelen pona en app/src/main/res/font/fairfax_pona_hd.ttf.
 
-  - app/src/main/res/drawable/<palabra>.xml      (un vector por glifo / compuesto)
+  - app/src/main/res/drawable-nodpi/<palabra>.png (un PNG por glifo / compuesto; PNG y no
+    vector porque algunos launchers, como Before, y el selector de Nova solo leen bitmaps)
   - app/src/main/res/xml/appfilter.xml           (componente -> drawable)
   - app/src/main/res/xml/drawable.xml            (lista para el selector de iconos del launcher)
   - copias de ambos XML en app/src/main/assets/
@@ -28,10 +29,12 @@ recupera el grosor de trazo de la fuente, como en los compuestos de Fairfax.
 Uso:
   python3 -m venv ~/.venvs/tokipona-icons
   ~/.venvs/tokipona-icons/bin/pip install -r tools/requirements.txt
+  (además, rsvg-convert de librsvg en el PATH: convierte cada icono a PNG)
   ~/.venvs/tokipona-icons/bin/python -I tools/generate_icons.py [--from-device] [--font RUTA.ttf]
 """
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 import os
 import re
 import shutil
@@ -52,7 +55,8 @@ RES = MAIN / "res"
 
 # ---- Estilo (edita aquí) ----------------------------------------------------
 VIEWPORT = 192          # unidades del viewport del vector
-ICON_SIZE_DP = 96       # tamaño intrínseco del drawable
+ICON_SIZE_DP = 96       # tamaño intrínseco del icono de la app (vector)
+PNG_PX = 192            # lado de los PNG del pack (1 px = 1 unidad del viewport)
 SAFE = 150              # lado del área donde cabe el glifo (dentro del viewport)
 FILL = "#FFFFFFFF"      # color del glifo
 OUTLINE = "#59000000"   # contorno suave para que se lea en fondos claros (None = sin contorno)
@@ -63,7 +67,7 @@ LAUNCHER_WORD = "toki pona"  # glifo del icono de la propia app (pona dentro de 
 
 # Combinaciones automáticas: cada una de estas palabras + cualquier otra palabra de la fuente.
 # Si la primera tiene hueco (contenedor), la segunda va dentro; si no, apiladas.
-# [] = desactivado. Cada cabeza añade ~170 iconos (~0,6 KB cada uno en el APK).
+# [] = desactivado. Cada cabeza añade ~170 iconos (~3-6 KB cada uno en PNG).
 COMBO_HEADS = [
     "ilo", "tomo", "lipu", "jan", "sitelen", "toki", "poki", "ma", "kalama", "musi",
     "esun", "mani", "nasin", "tenpo", "kulupu", "pilin", "lawa", "sona", "telo", "moku",
@@ -514,6 +518,36 @@ def vector_xml(font: Font, expr: str, viewport, safe, size_dp, fill, outline, ou
     return "\n".join(lines) + "\n"
 
 
+def svg_color(argb: str):
+    """'#AARRGGBB' -> ('#RRGGBB', opacidad 0-1)."""
+    h = argb.lstrip("#")
+    return f"#{h[2:]}", int(h[:2], 16) / 255
+
+
+def icon_svg(font: Font, expr: str, viewport, safe, fill, outline, outline_w):
+    """El mismo dibujo que vector_xml, en SVG (para rasterizarlo con rsvg-convert)."""
+    path = font.compose(expr)
+    s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
+    d = font.svg(path, s, ox, oy, THIN, name=expr)
+    parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{viewport}" height="{viewport}" '
+             f'viewBox="0 0 {viewport} {viewport}">']
+    if outline:
+        c, a = svg_color(outline)
+        parts.append(f'<path d="{d}" fill="none" stroke="{c}" stroke-opacity="{a:.4f}" '
+                     f'stroke-width="{outline_w}" stroke-linejoin="round"/>')
+    c, a = svg_color(fill)
+    parts.append(f'<path d="{d}" fill="{c}" fill-opacity="{a:.4f}"/>')
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
+def rasterize(svg: str, dest: Path, px: int):
+    r = subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), "-f", "png", "-o", str(dest)],
+                       input=svg.encode("utf-8"), capture_output=True)
+    if r.returncode != 0:
+        raise SystemExit(f"rsvg-convert falló con {dest.name}: {r.stderr.decode(errors='replace')}")
+
+
 def pack_expr(expr: str, forced: set) -> str:
     """En el pack cada par de palabras tiene un solo icono, en su forma automática (dentro si la
     primera tiene hueco, si no arriba): así el nombre del drawable son solo las palabras. Si se
@@ -670,17 +704,22 @@ def main():
         text = old.read_text(encoding="utf-8")
         if old.name.startswith("tp_") or any(m in text for m in (MARKER, *OLD_MARKERS)):
             old.unlink()
+    # Los PNG del pack: drawable-nodpi solo contiene lo que genera este script.
+    png_dir = RES / "drawable-nodpi"
+    png_dir.mkdir(parents=True, exist_ok=True)
+    for old in png_dir.glob("*.png"):
+        old.unlink()
 
     written, forced = {}, set()
+    pool = ThreadPoolExecutor(max_workers=os.cpu_count() or 4)
+    jobs = []
 
     def write_icon(expr):
         expr = pack_expr(expr, forced)
         name = drawable_name(expr)
         if name not in written:
-            (drawable_dir / f"{name}.xml").write_text(
-                vector_xml(font, expr, VIEWPORT, SAFE, ICON_SIZE_DP, FILL, OUTLINE, OUTLINE_WIDTH),
-                encoding="utf-8",
-            )
+            svg = icon_svg(font, expr, VIEWPORT, SAFE, FILL, OUTLINE, OUTLINE_WIDTH)
+            jobs.append(pool.submit(rasterize, svg, png_dir / f"{name}.png", PNG_PX))
             written[name] = expr
         return name
 
@@ -832,6 +871,13 @@ def main():
     # 5) Icono de la propia app (adaptive icon: viewport 108, zona segura 66).
     fg = vector_xml(font, LAUNCHER_WORD, 108, 60, 108, "#FFFFFFFF", None, 0)
     (drawable_dir / "ic_launcher_foreground.xml").write_text(fg, encoding="utf-8")
+
+    for job in jobs:
+        job.result()     # propaga el error si rsvg-convert falló
+    pool.shutdown()
+    png_bytes = sum(p.stat().st_size for p in png_dir.glob("*.png"))
+    print(f"{len(jobs)} PNG de {PNG_PX} px en {png_dir.relative_to(ROOT)} "
+          f"({png_bytes / 1e6:.1f} MB en total)")
 
     learned = sorted(font.containers)
     print(f"{len(font.tokens)} palabras; {len(learned)} contenedores (anidan): " + " ".join(learned))
