@@ -24,16 +24,16 @@ install it from the new source and re-apply the icon pack in your launcher.
 ## Screenshots
 
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Niagara home screen with the pack">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="Home screen grid with the pack">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Icon gallery">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="24%" alt="Glyph editor showing sitelen o">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="24%" alt="Niagara home screen with the pack">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="24%" alt="Home screen grid with the pack">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="24%" alt="Icon gallery">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/7.png" width="24%" alt="Glyph editor showing sitelen o">
 </p>
 <p>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Niagara app drawer (C–F)">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="Niagara app drawer (R–T)">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%" alt="Searching the gallery">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="24%" alt="Picking an ilo compound in the launcher">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="24%" alt="Niagara app drawer (C–F)">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/4.png" width="24%" alt="Niagara app drawer (R–T)">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/6.png" width="24%" alt="Searching the gallery">
+  <img src="app/src/dark/fastlane/metadata/android/en-US/images/phoneScreenshots/8.png" width="24%" alt="Picking an ilo compound in the launcher">
 </p>
 
 ## Features
@@ -117,8 +117,8 @@ Files:
   `appfilter.xml` (no icons are taken from it).
 - At the top of the script: style (`FILL`, `OUTLINE`, `THIN` for stroke weight) and
   `COMBO_HEADS` (the words used to generate the automatic compounds).
-- `tools/store_assets.py`: regenerates the store icon and feature graphic in
-  `fastlane/metadata/android/en-US/images/`.
+- `tools/store_assets.py`: regenerates the store icon and feature graphic of both editions in
+  `app/src/<dark|light>/fastlane/metadata/android/en-US/images/`.
 
 The font in the app is Fairfax Pona HD cut down to its sitelen pona part (plus ASCII, so
 its word ligatures keep working):

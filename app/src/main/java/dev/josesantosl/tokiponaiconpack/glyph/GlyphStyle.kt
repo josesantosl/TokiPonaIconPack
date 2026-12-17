@@ -1,6 +1,7 @@
 package dev.josesantosl.tokiponaiconpack.glyph
 
 import androidx.annotation.ColorInt
+import dev.josesantosl.tokiponaiconpack.BuildConfig
 
 /**
  * Estilo con el que se dibuja un glifo.
@@ -20,6 +21,11 @@ data class GlyphStyle(
         const val DEFAULT_THIN = 25f
         /** Lo más fino: deja un trazo de 16 unidades (un 20 %). */
         const val MAX_THIN = 32f
-        val Default = GlyphStyle(foreground = 0xFFFFFFFF.toInt(), background = 0xFF1B1B1F.toInt())
+        /** Como los iconos del flavor: blanco sobre oscuro (dark) o pimeja sobre walo (light). */
+        val Default = if (BuildConfig.DARK_UI) {
+            GlyphStyle(foreground = 0xFFFFFFFF.toInt(), background = 0xFF1B1B1F.toInt())
+        } else {
+            GlyphStyle(foreground = 0xFF1B1B1F.toInt(), background = 0xFFF6F1E7.toInt())
+        }
     }
 }

@@ -1,5 +1,5 @@
 <resources>
-    <string name="how_to_apply">Por uzi la tutan piktogramaron: agordoj de via lanĉilo (Nova, Lawnchair, Niagara, Smart Launcher…) → Aspekto → Piktogramaro → Toki Pona Icon Pack.</string>
+    <string name="how_to_apply">Por uzi la tutan piktogramaron: agordoj de via lanĉilo (Nova, Lawnchair, Niagara, Smart Launcher…) → Aspekto → Piktogramaro → %1$s.</string>
     <string name="credits_link">Glifoj: tiparo Fairfax HD de Kreative Software (Open Font License). Vidu kreditojn kaj permesilojn.</string>
 
     <string name="credits_title">Kreditoj kaj permesiloj</string>

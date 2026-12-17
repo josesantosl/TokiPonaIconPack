@@ -1,5 +1,5 @@
 <resources>
-    <string name="how_to_apply">Per usare il pacchetto di icone completo: impostazioni del tuo launcher (Nova, Lawnchair, Niagara, Smart Launcher…) → Aspetto → Pacchetto di icone → Toki Pona Icon Pack.</string>
+    <string name="how_to_apply">Per usare il pacchetto di icone completo: impostazioni del tuo launcher (Nova, Lawnchair, Niagara, Smart Launcher…) → Aspetto → Pacchetto di icone → %1$s.</string>
     <string name="credits_link">Glifi: font Fairfax HD di Kreative Software (Open Font License). Vedi crediti e licenze.</string>
 
     <string name="credits_title">Crediti e licenze</string>

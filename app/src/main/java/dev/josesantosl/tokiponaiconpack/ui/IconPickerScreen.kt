@@ -49,6 +49,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import dev.josesantosl.tokiponaiconpack.BuildConfig
 import dev.josesantosl.tokiponaiconpack.IconPickerActivity
 import dev.josesantosl.tokiponaiconpack.R
 import dev.josesantosl.tokiponaiconpack.data.PackCategory
@@ -58,8 +59,8 @@ import dev.josesantosl.tokiponaiconpack.data.SavedWordsStore
 import dev.josesantosl.tokiponaiconpack.data.StyleStore
 import dev.josesantosl.tokiponaiconpack.glyph.GlyphRenderer
 
-/** Fondo de las miniaturas del pack (los glifos del pack son blancos, sin fondo). */
-private val PackTileBg = Color(0xFF3A4556)
+/** Fondo de las miniaturas del pack (glifos sin fondo: blancos en el flavor dark, negros en light). */
+private val PackTileBg = if (BuildConfig.DARK_UI) Color(0xFF3A4556) else Color(0xFFE4DFD3)
 
 /** Selector para launchers: devuelve el icono elegido (del pack o una palabra guardada). */
 @Composable

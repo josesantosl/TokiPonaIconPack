@@ -256,8 +256,10 @@
     <item component="ComponentInfo{com.linkedin.android/com.linkedin.android.authenticator.LaunchActivityDefault}" drawable="pali" />
     <!-- Wikipedia : sona -->
     <item component="ComponentInfo{org.wikipedia/org.wikipedia.main.MainActivity}" drawable="sona" />
-    <!-- Toki Pona Icon Pack : toki pona -->
+    <!-- Toki Pona Icon Pack (dark + light) : toki pona -->
     <item component="ComponentInfo{dev.josesantosl.tokiponaiconpack/dev.josesantosl.tokiponaiconpack.MainActivity}" drawable="toki_pona" />
+    <!-- Toki Pona Icon Pack (dark + light) : toki pona -->
+    <item component="ComponentInfo{dev.josesantosl.tokiponaiconpack.light/dev.josesantosl.tokiponaiconpack.MainActivity}" drawable="toki_pona" />
     <!-- Scontrino : lipu mani -->
     <item component="ComponentInfo{dev.josesantosl.scontrino/dev.josesantosl.scontrino.MainActivity}" drawable="lipu_mani" />
     <!-- Scontrino : lipu mani -->

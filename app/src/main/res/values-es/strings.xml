@@ -1,5 +1,5 @@
 <resources>
-    <string name="how_to_apply">Para usar el icon pack completo: ajustes de tu launcher (Nova, Lawnchair, Niagara, Smart Launcher…) → Apariencia → Paquete de iconos → Toki Pona Icon Pack.</string>
+    <string name="how_to_apply">Para usar el icon pack completo: ajustes de tu launcher (Nova, Lawnchair, Niagara, Smart Launcher…) → Apariencia → Paquete de iconos → %1$s.</string>
     <string name="credits_link">Glifos: fuente Fairfax HD de Kreative Software (Open Font License). Ver créditos y licencias.</string>
 
     <string name="credits_title">Créditos y licencias</string>

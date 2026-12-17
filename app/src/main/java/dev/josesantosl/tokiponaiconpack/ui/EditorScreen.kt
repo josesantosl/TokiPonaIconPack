@@ -291,7 +291,7 @@ fun EditorScreen(onOpenGallery: () -> Unit, vm: EditorViewModel = viewModel()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
                 Column(Modifier.padding(top = 16.dp)) {
                     Text(
-                        stringResource(R.string.how_to_apply),
+                        stringResource(R.string.how_to_apply, stringResource(R.string.app_name)),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

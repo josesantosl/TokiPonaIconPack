@@ -28,6 +28,22 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Dos apps desde el mismo código: líneas blancas para fondos oscuros (la original, su
+    // applicationId no se puede tocar) y líneas negras para fondos claros. El tema de la app
+    // va fijo según el flavor (BuildConfig.DARK_UI), no según el del sistema.
+    flavorDimensions += "tema"
+    productFlavors {
+        create("dark") {
+            dimension = "tema"
+            buildConfigField("boolean", "DARK_UI", "true")
+        }
+        create("light") {
+            dimension = "tema"
+            applicationIdSuffix = ".light"
+            buildConfigField("boolean", "DARK_UI", "false")
+        }
+    }
+
     signingConfigs {
         if (keystoreProperties.isNotEmpty()) {
             create("release") {

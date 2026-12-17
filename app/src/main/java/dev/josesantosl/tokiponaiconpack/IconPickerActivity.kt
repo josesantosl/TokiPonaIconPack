@@ -5,7 +5,7 @@ import android.graphics.Bitmap
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
+import dev.josesantosl.tokiponaiconpack.ui.theme.enableTokiPonaEdgeToEdge
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toBitmap
@@ -20,7 +20,7 @@ import dev.josesantosl.tokiponaiconpack.ui.theme.TokiPonaTheme
  */
 class IconPickerActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
-        enableEdgeToEdge()
+        enableTokiPonaEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
             TokiPonaTheme {

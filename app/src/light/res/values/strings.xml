@@ -1,0 +1,4 @@
+<resources>
+    <!-- Flavor light: nombre bajo el icono (corto; en las tiendas, "Toki Pona Icon Pack Light"). -->
+    <string name="app_name" translatable="false">Toki Pona Light</string>
+</resources>

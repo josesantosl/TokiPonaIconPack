@@ -5,6 +5,7 @@ su parte de sitelen pona en app/src/main/res/font/fairfax_pona_hd.ttf.
 
   - app/src/main/res/drawable-nodpi/<palabra>.png (un PNG por glifo / compuesto; PNG y no
     vector porque algunos launchers, como Before, y el selector de Nova solo leen bitmaps)
+  - app/src/light/res/drawable-nodpi/<palabra>.png (los mismos en negro, para el flavor light)
   - app/src/main/res/xml/appfilter.xml           (componente -> drawable)
   - app/src/main/res/xml/drawable.xml            (lista para el selector de iconos del launcher)
   - copias de ambos XML en app/src/main/assets/
@@ -52,6 +53,7 @@ import uharfbuzz as hb
 ROOT = Path(__file__).resolve().parent.parent
 MAIN = ROOT / "app" / "src" / "main"
 RES = MAIN / "res"
+LIGHT_RES = ROOT / "app" / "src" / "light" / "res"
 
 # ---- Estilo (edita aquí) ----------------------------------------------------
 VIEWPORT = 192          # unidades del viewport del vector
@@ -60,6 +62,10 @@ PNG_PX = 192            # lado de los PNG del pack (1 px = 1 unidad del viewport
 SAFE = 150              # lado del área donde cabe el glifo (dentro del viewport)
 FILL = "#FFFFFFFF"      # color del glifo
 OUTLINE = "#59000000"   # contorno suave para que se lea en fondos claros (None = sin contorno)
+# Flavor light (fondos claros): el mismo icono en negro, con el contorno suave invertido.
+# Sus PNG van a app/src/light/res/drawable-nodpi y sustituyen a los de main con el mismo nombre.
+FILL_LIGHT = "#FF000000"
+OUTLINE_LIGHT = "#59FFFFFF"
 OUTLINE_WIDTH = 4       # en unidades del viewport
 THIN = 25               # adelgaza el trazo: unidades de fuente que se quitan por cada lado
                         # (el trazo de Fairfax HD mide 80; 0 = grosor original)
@@ -608,18 +614,21 @@ def svg_color(argb: str):
     return f"#{h[2:]}", int(h[:2], 16) / 255
 
 
-def icon_svg(font: Font, expr: str, viewport, safe, fill, outline, outline_w, drawn=None):
-    """El mismo dibujo que vector_xml, en SVG (para rasterizarlo con rsvg-convert).
+def icon_path(font: Font, expr: str, viewport, safe, drawn=None):
+    """El trazado del icono (el mismo dibujo que vector_xml), como atributo `d` de SVG.
 
     `drawn` = (path ya adelgazado, path de referencia para colocarlo): variantes dibujadas."""
     if drawn:
         thin_path, ref = drawn
         s, ox, oy = font.place(ref, safe, viewport / 2, viewport / 2)
-        d = font.svg(thin_path, s, ox, oy, 0.0, name=expr)
-    else:
-        path = font.compose(expr)
-        s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
-        d = font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
+        return font.svg(thin_path, s, ox, oy, 0.0, name=expr)
+    path = font.compose(expr)
+    s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
+    return font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
+
+
+def icon_svg(d: str, viewport, fill, outline, outline_w):
+    """SVG del trazado `d` con sus colores (para rasterizarlo con rsvg-convert)."""
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{viewport}" height="{viewport}" '
              f'viewBox="0 0 {viewport} {viewport}">']
     if outline:
@@ -798,29 +807,36 @@ def main():
         if old.name.startswith("tp_") or any(m in text for m in (MARKER, *OLD_MARKERS)):
             old.unlink()
     # Los PNG del pack: drawable-nodpi solo contiene lo que genera este script.
+    #    Cada icono sale dos veces: blanco en main (flavor dark) y negro en el flavor light.
     png_dir = RES / "drawable-nodpi"
-    png_dir.mkdir(parents=True, exist_ok=True)
-    for old in png_dir.glob("*.png"):
-        old.unlink()
+    light_png_dir = LIGHT_RES / "drawable-nodpi"
+    for d in (png_dir, light_png_dir):
+        d.mkdir(parents=True, exist_ok=True)
+        for old in d.glob("*.png"):
+            old.unlink()
+    styles = ((png_dir, FILL, OUTLINE), (light_png_dir, FILL_LIGHT, OUTLINE_LIGHT))
 
     written, forced = {}, set()
     pool = ThreadPoolExecutor(max_workers=os.cpu_count() or 4)
     jobs = []
 
+    def rasterize_styles(d, name):
+        for out_dir, fill, outline in styles:
+            svg = icon_svg(d, VIEWPORT, fill, outline, OUTLINE_WIDTH)
+            jobs.append(pool.submit(rasterize, svg, out_dir / f"{name}.png", PNG_PX))
+
     def write_icon(expr):
         if expr in DRAWN_VARIANTS:              # variante dibujada: su nombre es el drawable
             if expr not in written:
                 _, method, margs = DRAWN_VARIANTS[expr]
-                svg = icon_svg(font, expr, VIEWPORT, SAFE, FILL, OUTLINE, OUTLINE_WIDTH,
-                               drawn=getattr(font, method)(*margs, THIN))
-                jobs.append(pool.submit(rasterize, svg, png_dir / f"{expr}.png", PNG_PX))
+                d = icon_path(font, expr, VIEWPORT, SAFE, drawn=getattr(font, method)(*margs, THIN))
+                rasterize_styles(d, expr)
                 written[expr] = expr
             return expr
         expr = pack_expr(expr, forced)
         name = drawable_name(expr)
         if name not in written:
-            svg = icon_svg(font, expr, VIEWPORT, SAFE, FILL, OUTLINE, OUTLINE_WIDTH)
-            jobs.append(pool.submit(rasterize, svg, png_dir / f"{name}.png", PNG_PX))
+            rasterize_styles(icon_path(font, expr, VIEWPORT, SAFE), name)
             written[name] = expr
         return name
 
@@ -979,13 +995,19 @@ def main():
     # 5) Icono de la propia app (adaptive icon: viewport 108, zona segura 66).
     fg = vector_xml(font, LAUNCHER_WORD, 108, 60, 108, "#FFFFFFFF", None, 0)
     (drawable_dir / "ic_launcher_foreground.xml").write_text(fg, encoding="utf-8")
+    #    Flavor light: invertido (glifo pimeja; el fondo walo está en ic_launcher_background.xml).
+    light_drawable_dir = LIGHT_RES / "drawable"
+    light_drawable_dir.mkdir(parents=True, exist_ok=True)
+    fg = vector_xml(font, LAUNCHER_WORD, 108, 60, 108, "#FF1B1B1F", None, 0)
+    (light_drawable_dir / "ic_launcher_foreground.xml").write_text(fg, encoding="utf-8")
 
     for job in jobs:
         job.result()     # propaga el error si rsvg-convert falló
     pool.shutdown()
-    png_bytes = sum(p.stat().st_size for p in png_dir.glob("*.png"))
-    print(f"{len(jobs)} PNG de {PNG_PX} px en {png_dir.relative_to(ROOT)} "
-          f"({png_bytes / 1e6:.1f} MB en total)")
+    for d in (png_dir, light_png_dir):
+        pngs = list(d.glob("*.png"))
+        print(f"{len(pngs)} PNG de {PNG_PX} px en {d.relative_to(ROOT)} "
+              f"({sum(p.stat().st_size for p in pngs) / 1e6:.1f} MB en total)")
 
     learned = sorted(font.containers)
     print(f"{len(font.tokens)} palabras; {len(learned)} contenedores (anidan): " + " ".join(learned))

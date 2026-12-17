@@ -1,8 +1,8 @@
 <resources>
     <!-- Idioma por defecto: inglés. Traducciones en values-es, values-fr, values-eo.
          Las etiquetas en toki pona (nimi, kule sitelen, nimi sina…) no se traducen. -->
-    <string name="app_name" translatable="false">Toki Pona Icon Pack</string>
-    <string name="how_to_apply">To use the full icon pack: your launcher settings (Nova, Lawnchair, Niagara, Smart Launcher…) → Appearance → Icon pack → Toki Pona Icon Pack.</string>
+    <string name="app_name" translatable="false">Toki Pona</string>
+    <string name="how_to_apply">To use the full icon pack: your launcher settings (Nova, Lawnchair, Niagara, Smart Launcher…) → Appearance → Icon pack → %1$s.</string>
     <string name="credits_link">Glyphs: Fairfax HD font by Kreative Software (Open Font License). See credits and licenses.</string>
 
     <string name="made_by" translatable="false">Made by</string>

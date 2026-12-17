@@ -2,8 +2,10 @@
 """
 Genera las imágenes de la ficha de la tienda (Google Play / F-Droid, formato fastlane):
 
-  - fastlane/metadata/android/en-US/images/icon.png            512×512
-  - fastlane/metadata/android/en-US/images/featureGraphic.png  1024×500
+  - app/src/<flavor>/fastlane/metadata/android/en-US/images/icon.png            512×512
+  - app/src/<flavor>/fastlane/metadata/android/en-US/images/featureGraphic.png  1024×500
+
+Un juego por flavor: dark (líneas blancas sobre oscuro) y light (líneas pimeja sobre walo).
 
 Los glifos se dibujan con la misma fuente y las mismas reglas que el pack
 (tools/generate_icons.py); el SVG se pasa a PNG con rsvg-convert (librsvg).
@@ -21,16 +23,19 @@ from xml.sax.saxutils import escape
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I no añade la carpeta del script
 import generate_icons as gi  # noqa: E402
 
-OUT = gi.ROOT / "fastlane" / "metadata" / "android" / "en-US" / "images"
+def out_dir(flavor):
+    return gi.ROOT / "app" / "src" / flavor / "fastlane" / "metadata" / "android" / "en-US" / "images"
 
-# Mismos colores que la app: fondo del icono de la app y de las miniaturas del pack.
-BG = "#1B1B1F"
-TILE = "#3A4556"
-FG = "#FFFFFF"
-MUTED = "#B8C0CC"
+
+# Mismos colores que la app de cada flavor: fondo del icono de la app y de las miniaturas del pack.
+STYLES = {
+    "dark": dict(bg="#1B1B1F", tile="#3A4556", fg="#FFFFFF", muted="#B8C0CC",
+                 title="Toki Pona Icon Pack", title_size=68),
+    "light": dict(bg="#F6F1E7", tile="#E4DFD3", fg="#1B1B1F", muted="#5E5A52",
+                  title="Toki Pona Icon Pack Light", title_size=58),
+}
 TEXT_FONT = "Roboto, Inter, 'Noto Sans', sans-serif"
 
-TITLE = "Toki Pona Icon Pack"
 SUBTITLE = "Your apps, written in sitelen pona"
 # Glifo y traducción que se muestran en el feature graphic.
 SHOWCASE = [
@@ -65,14 +70,15 @@ def svg(w, h, body):
             f'viewBox="0 0 {w} {h}">\n{body}\n</svg>\n')
 
 
-def icon_svg(font):
+def icon_svg(font, st):
     # Cuadrado completo: Play aplica su propia máscara de esquinas redondeadas.
     d = glyph(font, gi.LAUNCHER_WORD, 512 * 0.66, 256, 256)
-    return svg(512, 512, f'<rect width="512" height="512" fill="{BG}"/>\n'
-                         f'<path fill="{FG}" d="{d}"/>')
+    return svg(512, 512, f'<rect width="512" height="512" fill="{st["bg"]}"/>\n'
+                         f'<path fill="{st["fg"]}" d="{d}"/>')
 
 
-def feature_svg(font):
+def feature_svg(font, st):
+    BG, TILE, FG, MUTED = st["bg"], st["tile"], st["fg"], st["muted"]
     w, h = 1024, 500
     tile, gap = 124, 28
     x = (w - (len(SHOWCASE) * tile + (len(SHOWCASE) - 1) * gap)) / 2
@@ -80,7 +86,7 @@ def feature_svg(font):
     body = [
         f'<rect width="{w}" height="{h}" fill="{BG}"/>',
         f'<text x="{w / 2}" y="138" text-anchor="middle" font-family="{TEXT_FONT}" '
-        f'font-size="68" font-weight="bold" fill="{FG}">{escape(TITLE)}</text>',
+        f'font-size="{st["title_size"]}" font-weight="bold" fill="{FG}">{escape(st["title"])}</text>',
         f'<text x="{w / 2}" y="196" text-anchor="middle" font-family="{TEXT_FONT}" '
         f'font-size="32" fill="{MUTED}">{escape(SUBTITLE)}</text>',
     ]
@@ -100,10 +106,10 @@ def feature_svg(font):
     return svg(w, h, "\n".join(body))
 
 
-def render(svg_text, w, h, dest: Path, tmp: Path):
+def render(svg_text, w, h, dest: Path, tmp: Path, bg):
     src = tmp / (dest.stem + ".svg")
     src.write_text(svg_text, encoding="utf-8")
-    subprocess.run(["rsvg-convert", "-w", str(w), "-h", str(h), "-b", BG,
+    subprocess.run(["rsvg-convert", "-w", str(w), "-h", str(h), "-b", bg,
                     "-o", str(dest), str(src)], check=True)
     print(f"{dest.relative_to(gi.ROOT)} ({w}×{h})")
 
@@ -113,11 +119,13 @@ def main():
         raise SystemExit("Falta rsvg-convert (paquete librsvg)")
     font = gi.Font(gi.RES / "font" / "fairfax_pona_hd.ttf")
     gi.NEST_HEADS.update(font.containers - gi.NEVER_NEST)
-    OUT.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory() as t:
-        tmp = Path(t)
-        render(icon_svg(font), 512, 512, OUT / "icon.png", tmp)
-        render(feature_svg(font), 1024, 500, OUT / "featureGraphic.png", tmp)
+    for flavor, st in STYLES.items():
+        out = out_dir(flavor)
+        out.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory() as t:
+            tmp = Path(t)
+            render(icon_svg(font, st), 512, 512, out / "icon.png", tmp, st["bg"])
+            render(feature_svg(font, st), 1024, 500, out / "featureGraphic.png", tmp, st["bg"])
 
 
 if __name__ == "__main__":
