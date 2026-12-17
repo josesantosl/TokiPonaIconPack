@@ -1,0 +1,3 @@
+• First release: the whole pack (about 3,700 icons) in black lines, for light wallpapers
+• Strokes are slightly bolder than in the white pack, so thin lines stay crisp at launcher size
+• Light app theme, with the same glyph editor, icon gallery and shortcuts

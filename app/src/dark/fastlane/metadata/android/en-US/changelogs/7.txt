@@ -1,0 +1,3 @@
+• New: Toki Pona Icon Pack Light, the same pack in black lines for light wallpapers (a separate app)
+• The app now always uses its dark theme, with white accents to match the icons
+• Shorter name under the app icon: "Toki Pona"
