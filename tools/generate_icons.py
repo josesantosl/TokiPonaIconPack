@@ -32,6 +32,8 @@ Uso:
   ~/.venvs/tokipona-icons/bin/pip install -r tools/requirements.txt
   (además, rsvg-convert de librsvg en el PATH: convierte cada icono a PNG)
   ~/.venvs/tokipona-icons/bin/python -I tools/generate_icons.py [--from-device] [--font RUTA.ttf]
+  Solo algunos iconos (mucho más rápido; no borra los demás PNG):
+  ... generate_icons.py --only tenpo,ilo_toki [--flavor dark|light]
 """
 import argparse
 import json
@@ -66,6 +68,10 @@ OUTLINE = "#59000000"   # contorno suave para que se lea en fondos claros (None 
 # Sus PNG van a app/src/light/res/drawable-nodpi y sustituyen a los de main con el mismo nombre.
 FILL_LIGHT = "#FF000000"
 OUTLINE_LIGHT = "#59FFFFFF"
+# Trazo algo más grueso en light: al reducir el icono al tamaño del launcher una línea de 30
+# unidades queda en ~1,4 px y, si cae entre dos píxeles, sale gris; en negro sobre claro se nota
+# mucho más que en blanco sobre oscuro (agujas de tenpo). 22 deja 36 unidades (+20 %).
+THIN_LIGHT = 22
 OUTLINE_WIDTH = 4       # en unidades del viewport
 THIN = 25               # adelgaza el trazo: unidades de fuente que se quitan por cada lado
                         # (el trazo de Fairfax HD mide 80; 0 = grosor original)
@@ -578,10 +584,10 @@ def parse(expr: str):
     return ("+" if len(tokens) > 1 and tokens[0] in NEST_HEADS else "^"), tokens
 
 
-def vector_xml(font: Font, expr: str, viewport, safe, size_dp, fill, outline, outline_w):
+def vector_xml(font: Font, expr: str, viewport, safe, size_dp, fill, outline, outline_w, thin=None):
     path = font.compose(expr)
     s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
-    d = font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
+    d = font.svg(font.compose_parts(expr), s, ox, oy, THIN if thin is None else thin, name=expr)
     lines = [
         '<?xml version="1.0" encoding="utf-8"?>',
         f"<!-- {expr} — {MARKER} (Kreative Software, licencia OFL) -->",
@@ -614,17 +620,18 @@ def svg_color(argb: str):
     return f"#{h[2:]}", int(h[:2], 16) / 255
 
 
-def icon_path(font: Font, expr: str, viewport, safe, drawn=None):
+def icon_path(font: Font, expr: str, viewport, safe, drawn=None, thin=None):
     """El trazado del icono (el mismo dibujo que vector_xml), como atributo `d` de SVG.
 
-    `drawn` = (path ya adelgazado, path de referencia para colocarlo): variantes dibujadas."""
+    `drawn` = (path ya adelgazado, path de referencia para colocarlo): variantes dibujadas.
+    `thin` = adelgazado (por defecto THIN; el flavor light usa THIN_LIGHT)."""
     if drawn:
         thin_path, ref = drawn
         s, ox, oy = font.place(ref, safe, viewport / 2, viewport / 2)
         return font.svg(thin_path, s, ox, oy, 0.0, name=expr)
     path = font.compose(expr)
     s, ox, oy = font.place(path, safe, viewport / 2, viewport / 2)
-    return font.svg(font.compose_parts(expr), s, ox, oy, THIN, name=expr)
+    return font.svg(font.compose_parts(expr), s, ox, oy, THIN if thin is None else thin, name=expr)
 
 
 def icon_svg(d: str, viewport, fill, outline, outline_w):
@@ -772,7 +779,13 @@ def main():
     ap.add_argument("--known-components", default=str(ROOT / "tools" / "known_components.json"))
     ap.add_argument("--refresh-components", action="store_true",
                     help="actualiza known_components.json desde el appfilter de Arcticons")
+    ap.add_argument("--only", default="",
+                    help="solo regenera estos PNG (nombres de drawable separados por comas, p. ej. "
+                         "tenpo,ilo_toki); no borra los demás. Los XML se escriben igual")
+    ap.add_argument("--flavor", choices=("dark", "light", "both"), default="both",
+                    help="qué PNG regenerar: blancos (dark), negros (light) o ambos")
     args = ap.parse_args()
+    only = {n.strip() for n in args.only.split(",") if n.strip()}
 
     categories_file = Path(args.categories)
     categories = (json.loads(categories_file.read_text(encoding="utf-8"))["categories"]
@@ -808,35 +821,53 @@ def main():
             old.unlink()
     # Los PNG del pack: drawable-nodpi solo contiene lo que genera este script.
     #    Cada icono sale dos veces: blanco en main (flavor dark) y negro en el flavor light.
+    #    Regeneración parcial (--only / --flavor): solo se rehacen esos PNG (y los que falten, para
+    #    que drawable.xml nunca liste uno sin imagen); los demás se quedan como están y no se borra
+    #    nada. Para quitar PNG que ya no se usan, regenera todo.
     png_dir = RES / "drawable-nodpi"
     light_png_dir = LIGHT_RES / "drawable-nodpi"
+    styles = ((png_dir, FILL, OUTLINE, THIN), (light_png_dir, FILL_LIGHT, OUTLINE_LIGHT, THIN_LIGHT))
+    selected_dirs = {"dark": {png_dir}, "light": {light_png_dir},
+                     "both": {png_dir, light_png_dir}}[args.flavor]
     for d in (png_dir, light_png_dir):
         d.mkdir(parents=True, exist_ok=True)
-        for old in d.glob("*.png"):
-            old.unlink()
-    styles = ((png_dir, FILL, OUTLINE), (light_png_dir, FILL_LIGHT, OUTLINE_LIGHT))
+        if not only and d in selected_dirs:
+            for old in d.glob("*.png"):
+                old.unlink()
 
     written, forced = {}, set()
     pool = ThreadPoolExecutor(max_workers=os.cpu_count() or 4)
     jobs = []
 
-    def rasterize_styles(d, name):
-        for out_dir, fill, outline in styles:
-            svg = icon_svg(d, VIEWPORT, fill, outline, OUTLINE_WIDTH)
+    def wanted(out_dir, name):
+        if not (out_dir / f"{name}.png").exists():
+            return True
+        return out_dir in selected_dirs and (not only or name in only)
+
+    def rasterize_styles(path_for_thin, name):
+        """`path_for_thin(thin)` da el trazado; se calcula una vez por grosor distinto, y solo si
+        hace falta algún PNG de este icono."""
+        paths = {}
+        for out_dir, fill, outline, thin in styles:
+            if not wanted(out_dir, name):
+                continue
+            if thin not in paths:
+                paths[thin] = path_for_thin(thin)
+            svg = icon_svg(paths[thin], VIEWPORT, fill, outline, OUTLINE_WIDTH)
             jobs.append(pool.submit(rasterize, svg, out_dir / f"{name}.png", PNG_PX))
 
     def write_icon(expr):
         if expr in DRAWN_VARIANTS:              # variante dibujada: su nombre es el drawable
             if expr not in written:
                 _, method, margs = DRAWN_VARIANTS[expr]
-                d = icon_path(font, expr, VIEWPORT, SAFE, drawn=getattr(font, method)(*margs, THIN))
-                rasterize_styles(d, expr)
+                rasterize_styles(lambda thin: icon_path(
+                    font, expr, VIEWPORT, SAFE, drawn=getattr(font, method)(*margs, thin)), expr)
                 written[expr] = expr
             return expr
         expr = pack_expr(expr, forced)
         name = drawable_name(expr)
         if name not in written:
-            rasterize_styles(icon_path(font, expr, VIEWPORT, SAFE), name)
+            rasterize_styles(lambda thin: icon_path(font, expr, VIEWPORT, SAFE, thin=thin), name)
             written[name] = expr
         return name
 
@@ -998,12 +1029,18 @@ def main():
     #    Flavor light: invertido (glifo pimeja; el fondo walo está en ic_launcher_background.xml).
     light_drawable_dir = LIGHT_RES / "drawable"
     light_drawable_dir.mkdir(parents=True, exist_ok=True)
-    fg = vector_xml(font, LAUNCHER_WORD, 108, 60, 108, "#FF1B1B1F", None, 0)
+    fg = vector_xml(font, LAUNCHER_WORD, 108, 60, 108, "#FF1B1B1F", None, 0, thin=THIN_LIGHT)
     (light_drawable_dir / "ic_launcher_foreground.xml").write_text(fg, encoding="utf-8")
 
     for job in jobs:
         job.result()     # propaga el error si rsvg-convert falló
     pool.shutdown()
+    if only or args.flavor != "both":
+        print(f"Regeneración parcial: {len(jobs)} PNG rehechos (--only {args.only or '-'}, "
+              f"--flavor {args.flavor})")
+        unknown = sorted(only - set(written))
+        if unknown:
+            print("AVISO: --only con nombres que no son drawables del pack: " + ", ".join(unknown))
     for d in (png_dir, light_png_dir):
         pngs = list(d.glob("*.png"))
         print(f"{len(pngs)} PNG de {PNG_PX} px en {d.relative_to(ROOT)} "

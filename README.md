@@ -87,12 +87,15 @@ The PNG icons (`res/drawable-nodpi`), `appfilter.xml` and `drawable.xml` are gen
 `tools/generate_icons.py` from `app/src/main/res/font/fairfax_pona_hd.ttf`. It uses
 HarfBuzz, so words and compounds come from the font itself, and `rsvg-convert` (librsvg)
 to turn each icon into a 192 px PNG. Icons are PNG rather than vectors because some
-launchers, such as Before, only draw bitmap icons.
+launchers, such as Before, only draw bitmap icons. Every icon is written twice: white lines
+in `app/src/main` (the regular app) and black lines in `app/src/light` (the Light edition).
 
 ```sh
 python3 -m venv ~/.venvs/tokipona-icons
 ~/.venvs/tokipona-icons/bin/pip install -r tools/requirements.txt
 ~/.venvs/tokipona-icons/bin/python -I tools/generate_icons.py
+# only some icons (seconds instead of minutes; other PNGs are left as they are):
+~/.venvs/tokipona-icons/bin/python -I tools/generate_icons.py --only tenpo,ilo_toki --flavor light
 ```
 
 How compounds are built:

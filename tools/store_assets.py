@@ -30,9 +30,9 @@ def out_dir(flavor):
 # Mismos colores que la app de cada flavor: fondo del icono de la app y de las miniaturas del pack.
 STYLES = {
     "dark": dict(bg="#1B1B1F", tile="#3A4556", fg="#FFFFFF", muted="#B8C0CC",
-                 title="Toki Pona Icon Pack", title_size=68),
+                 title="Toki Pona Icon Pack", title_size=68, thin=gi.THIN),
     "light": dict(bg="#F6F1E7", tile="#E4DFD3", fg="#1B1B1F", muted="#5E5A52",
-                  title="Toki Pona Icon Pack Light", title_size=58),
+                  title="Toki Pona Icon Pack Light", title_size=58, thin=gi.THIN_LIGHT),
 }
 TEXT_FONT = "Roboto, Inter, 'Noto Sans', sans-serif"
 
@@ -72,7 +72,7 @@ def svg(w, h, body):
 
 def icon_svg(font, st):
     # Cuadrado completo: Play aplica su propia máscara de esquinas redondeadas.
-    d = glyph(font, gi.LAUNCHER_WORD, 512 * 0.66, 256, 256)
+    d = glyph(font, gi.LAUNCHER_WORD, 512 * 0.66, 256, 256, st["thin"])
     return svg(512, 512, f'<rect width="512" height="512" fill="{st["bg"]}"/>\n'
                          f'<path fill="{st["fg"]}" d="{d}"/>')
 
@@ -94,7 +94,7 @@ def feature_svg(font, st):
         tx = x + i * (tile + gap)
         cx, cy = tx + tile / 2, y + tile / 2
         # Misma proporción glifo/miniatura que en el pack (SAFE / VIEWPORT).
-        d = glyph(font, expr, tile * gi.SAFE / gi.VIEWPORT, cx, cy)
+        d = glyph(font, expr, tile * gi.SAFE / gi.VIEWPORT, cx, cy, st["thin"])
         body += [
             f'<rect x="{tx}" y="{y}" width="{tile}" height="{tile}" rx="30" fill="{TILE}"/>',
             f'<path fill="{FG}" d="{d}"/>',
