@@ -1,7 +1,10 @@
 # Privacy Policy
 
-*Toki Pona Icon Pack* (`dev.josesantosl.tokiponaiconpack`)
-Last updated: December 7, 2026
+*Toki Pona Icon Pack* (`dev.josesantosl.tokiponaiconpack`) and
+*Toki Pona Icon Pack Light* (`dev.josesantosl.tokiponaiconpack.light`)
+Last updated: December 17, 2026
+
+Both editions share the same code and behave identically; this policy applies to both.
 
 **In short: the app collects nothing, sends nothing, and has no internet access.**
 
