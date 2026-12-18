@@ -22,7 +22,7 @@ android {
         applicationId = "dev.josesantosl.tokiponaiconpack"
         minSdk = 26
         targetSdk = 37
-        versionCode = 7
+        versionCode = 8
         versionName = "1.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

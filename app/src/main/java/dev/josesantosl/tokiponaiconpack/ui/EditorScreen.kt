@@ -157,13 +157,11 @@ fun EditorScreen(onOpenGallery: () -> Unit, vm: EditorViewModel = viewModel()) {
                         singleLine = true,
                         isError = vm.expr.isNotBlank() && !vm.isValid,
                         supportingText = {
-                            Text(
-                                if (vm.expr.isNotBlank() && !vm.isValid) {
-                                    stringResource(R.string.expr_invalid)
-                                } else {
-                                    "toki · ilo tenpo · poki+sewi · ilo-toki"
-                                }
-                            )
+                            if (vm.expr.isNotBlank() && !vm.isValid) {
+                                Text(stringResource(R.string.expr_invalid))
+                            } else {
+                                OperatorHint(vm)
+                            }
                         },
                         keyboardOptions = KeyboardOptions(
                             capitalization = KeyboardCapitalization.None,
@@ -398,6 +396,36 @@ private fun AppPicker(
                         modifier = Modifier.clickable { onPick(app) },
                     )
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Leyenda mínima bajo el campo de texto: qué hacen `+` (dentro / encima) y `-` (al lado).
+ * Se dibuja con el grosor original de la fuente: el trazo fino apenas se ve a este tamaño.
+ */
+@Composable
+private fun OperatorHint(vm: EditorViewModel) {
+    val color = LocalContentColor.current
+    // Cuatro columnas de igual ancho a lo largo del campo: queda simétrico sea cual sea la etiqueta.
+    Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+        listOf("lipu", "lili", "lipu+lili", "lipu-lili").forEach { example ->
+            Column(
+                Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable { vm.load(example) },
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                GlyphPreview(
+                    renderer = vm.renderer,
+                    expr = example,
+                    foreground = color,
+                    background = null,
+                    modifier = Modifier.size(32.dp),
+                )
+                Text(example, style = MaterialTheme.typography.labelSmall)
             }
         }
     }
