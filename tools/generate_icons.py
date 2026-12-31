@@ -543,6 +543,37 @@ class Font:
                 return back, True
         return out, False
 
+    def union(self, a, b, name=None):
+        """Unión de dos piezas ya adelgazadas. skia-pathops a veces invierte el sentido de un
+        hueco y lo rellena (tenpo abajo en el flavor light: el reloj salía como un círculo
+        negro). Se detecta porque la unión tiene más tinta que las dos piezas juntas; entonces
+        se reintenta con coordenadas redondeadas y desplazadas, como en thinned."""
+        limit = a.area + b.area + 1
+        out = pathops.op(a, b, pathops.PathOp.UNION)
+        if out.area <= limit:
+            return out
+        for shift in (0.37, 0.71, 1.13):
+            moved = []
+            for src in (a, b):
+                m = pathops.Path()
+                src.draw(TransformPen(RoundingPen(m.getPen()), (1, 0, 0, 1, shift, shift)))
+                m.simplify()
+                moved.append(m)
+            joined = pathops.op(moved[0], moved[1], pathops.PathOp.UNION)
+            if joined.area <= limit:
+                back = pathops.Path()
+                joined.draw(TransformPen(back.getPen(), (1, 0, 0, 1, -shift, -shift)))
+                return back
+        # Piezas que no se tocan (apilados): basta juntar sus contornos, cada uno con su sentido.
+        ax0, ay0, ax1, ay1 = a.bounds
+        bx0, by0, bx1, by1 = b.bounds
+        if ax1 < bx0 or bx1 < ax0 or ay1 < by0 or by1 < ay0:
+            both = pathops.Path(a)
+            b.draw(both.getPen())
+            return both
+        self.suspicious.add(name or "?")
+        return out
+
     def svg(self, path, s, ox, oy, thin=0.0, name=None) -> str:
         """Adelgaza `path` (unidades de fuente; o lista de piezas de compose_parts, que se
         adelgazan por separado y se unen) y lo pasa a coordenadas SVG (y hacia abajo)."""
@@ -556,7 +587,7 @@ class Font:
                     self.suspicious.add(name or "?")
             else:
                 q = self.grown(q, -net)
-            p = q if p is None else pathops.op(p, q, pathops.PathOp.UNION)
+            p = q if p is None else self.union(p, q, name)
         q = pathops.Path()
         p.draw(TransformPen(q.getPen(), (s, 0, 0, -s, ox, oy)))
         q.convertConicsToQuads()
