@@ -81,7 +81,12 @@ LAUNCHER_WORD = "toki pona"  # glifo del icono de la propia app (pona dentro de 
 # Palabras que en los compuestos (abajo, arriba o dentro) se centran por la cabeza y no por toda
 # la tinta: la otra palabra queda encima de la cabeza y no del conjunto cabeza + gorra. Fairfax no
 # trae compuestos apilados de lawa de los que aprenderlo; la cabeza sí sale de la fuente (head_x).
-HEAD_WORDS = {"lawa"}
+# pali: la cabeza (su hueco), no la mano que sale a la izquierda; moku, igual con la boca. pana:
+# los rayos, que caen sobre la mano; centrar toda la tinta la deja corrida (pana pona, pana sona).
+HEAD_WORDS = {"lawa", "moku", "pali", "pana"}
+# Palabras que se centran por su palo (el trazo vertical más largo, medido en la fuente): el de
+# wan queda sobre el centro de la otra palabra (nanpa wan), no el conjunto palo + bandera.
+STEM_WORDS = {"wan"}
 
 # Variantes dibujadas: EXCEPCIÓN a la regla de que las posiciones salen de la fuente. Van al
 # selector del launcher junto al compuesto base y se pueden asignar a apps o categorías poniendo
@@ -90,6 +95,16 @@ HEAD_WORDS = {"lawa"}
 DRAWN_VARIANTS = {
     # La X de ala llega a las esquinas de sona (el sona ala de Fairfax la deja suelta dentro).
     "sona_ala_2": ("sona ala", "x_to_corners", ("sona", "ala")),
+}
+# Compuestos dibujados: la misma EXCEPCIÓN, pero sustituyen al compuesto automático con su mismo
+# nombre de drawable (no son una variante aparte). El editor de la app los sigue componiendo igual
+# que los demás. drawable -> (método de Font que lo dibuja, argumentos).
+DRAWN_COMPOUNDS = {
+    # Los rayos de sin salen de la cabeza / la boca, con el margen de nimisin.
+    "pali_sin": ("rays_around", ("pali", "nimisin")),
+    "moku_sin": ("rays_around", ("moku", "nimisin")),
+    # Un ojo tachado (no ver), que sigue teniendo su pupila.
+    "lukin_ala": ("eye_crossed", ("lukin", "ala")),
 }
 
 # Combinaciones automáticas: cada una de estas palabras + cualquier otra palabra de la fuente.
@@ -176,6 +191,13 @@ def _rect(box):
     p.lineTo(x1, y1)
     p.lineTo(x0, y1)
     p.close()
+    return p
+
+
+def _moved(path, dx, dy):
+    """Copia de `path` desplazada (dx, dy)."""
+    p = pathops.Path()
+    path.draw(TransformPen(p.getPen(), (1, 0, 0, 1, dx, dy)))
     return p
 
 
@@ -423,8 +445,15 @@ class Font:
         No se engorda aquí: engordar y luego adelgazar crea aristas minúsculas donde las líneas
         se tocan (la X de moli con su círculo) y el inglete del adelgazado las convierte en
         cortes. svg() aplica un solo desplazamiento neto (thin - grow) al contorno de la fuente."""
-        glyph = self.words[word]
-        gx0, gy0, gx1, gy1 = self.glyph_path(glyph).bounds
+        k, tx, ty = self.piece_transform(word, box)
+        p = self.glyph_path(self.words[word], (k, 0, 0, k, tx, ty))
+        # El trazo escalado mide FONT_STROKE·k. Negativo si se amplía (lili, pequeño, en la caja
+        # de arriba): entonces hay que adelgazarlo de más para volver a FONT_STROKE.
+        return p, FONT_STROKE * (1 - k) / 2
+
+    def piece_transform(self, word, box):
+        """Escala y desplazamiento (k, tx, ty) con que piece() mete `word` en `box`."""
+        gx0, gy0, gx1, gy1 = self.glyph_path(self.words[word]).bounds
         bx0, by0, bx1, by1 = box
         # Centro horizontal: el de la tinta, o el de la cabeza en HEAD_WORDS (lawa sin la gorra).
         ax = self.head_x(word)
@@ -433,17 +462,27 @@ class Font:
         else:
             half = max(ax - gx0, gx1 - ax)       # que quepa entero centrado en la cabeza
         k = min((bx1 - bx0) / (2 * half), (by1 - by0) / (gy1 - gy0))
-        tx = (bx0 + bx1) / 2 - ax * k
-        ty = (by0 + by1) / 2 - (gy0 + gy1) / 2 * k
-        p = self.glyph_path(glyph, (k, 0, 0, k, tx, ty))
-        # El trazo escalado mide FONT_STROKE·k. Negativo si se amplía (lili, pequeño, en la caja
-        # de arriba): entonces hay que adelgazarlo de más para volver a FONT_STROKE.
-        return p, FONT_STROKE * (1 - k) / 2
+        return k, (bx0 + bx1) / 2 - ax * k, (by0 + by1) / 2 - (gy0 + gy1) / 2 * k
 
     def head_x(self, word):
         """Centro horizontal de la cabeza de `word` si está en HEAD_WORDS (si no, None): sus
         huecos (todos los contornos menos el exterior) ensanchados un trazo por cada lado. En lawa
-        es el óvalo sin la línea que sale a la derecha."""
+        es el óvalo sin la línea que sale a la derecha.
+
+        En STEM_WORDS, el centro de su palo: el tramo de tinta que más se repite en cortes
+        horizontales a lo largo de toda la altura del glifo."""
+        if word in STEM_WORDS:
+            p = self.glyph_path(self.words[word])
+            _, y0, _, y1 = p.bounds
+            seen = {}
+            for i in range(1, 20):
+                y = y0 + (y1 - y0) * i / 20
+                cut = pathops.op(p, _rect((-10000, y, 10000, y + 2)), pathops.PathOp.INTERSECTION)
+                for c in cut.contours:
+                    span = (round(c.bounds[0]), round(c.bounds[2]))
+                    seen[span] = seen.get(span, 0) + 1
+            x0, x1 = max(seen, key=seen.get)
+            return (x0 + x1) / 2
         if word not in HEAD_WORDS:
             return None
         cs = sorted(self.glyph_path(self.words[word]).contours, key=lambda c: c.area)[:-1]
@@ -518,6 +557,50 @@ class Font:
         x = pathops.op(self.offset(x, grow, thin), _rect((x0 + thin, y0 + thin, x1 - thin, y1 - thin)),
                        pathops.PathOp.INTERSECTION)
         return pathops.op(self.offset(pathops.Path(frame), 0.0, thin), x, pathops.PathOp.UNION), frame
+
+    def rays_around(self, word, model, thin):
+        """`word` (pali, moku) en su caja de abajo de los apilados, con los rayos de sin alrededor
+        de su hueco (la cabeza, la boca) como los dibuja Fairfax en `model` (nimisin): guiones a
+        los lados a media altura y un palo encima, con el largo y la separación de la fuente. El
+        conjunto se centra en vertical por la tinta. Devuelve (path adelgazado, referencia)."""
+        cs = sorted(self.glyph_path(self.words[model]).contours, key=lambda c: -abs(c.area))
+        core = cs[0].bounds
+        side = min(cs[2:], key=lambda c: c.bounds[0]).bounds
+        top = max(cs[2:], key=lambda c: c.bounds[3]).bounds
+        gap, ray, gap_top = core[0] - side[2], side[2] - side[0], top[1] - core[3]
+        stroke = side[3] - side[1]
+
+        base, grow = self.piece(word, self.stack_boxes[0])
+        k, tx, ty = self.piece_transform(word, self.stack_boxes[0])
+        glyph = self.glyph_path(self.words[word])
+        hole = sorted(glyph.contours, key=lambda c: abs(c.area))[-2].bounds
+        hx0, hy0 = (hole[0] - FONT_STROKE) * k + tx, (hole[1] - FONT_STROKE) * k + ty
+        hx1, hy1 = (hole[2] + FONT_STROKE) * k + tx, (hole[3] + FONT_STROKE) * k + ty
+        cx, cy = (hx0 + hx1) / 2, (hy0 + hy1) / 2
+        rays = [_rect((hx0 - gap - ray, cy - stroke / 2, hx0 - gap, cy + stroke / 2)),
+                _rect((hx1 + gap, cy - stroke / 2, hx1 + gap + ray, cy + stroke / 2)),
+                _rect((cx - stroke / 2, hy1 + gap_top, cx + stroke / 2, hy1 + gap_top + ray))]
+        out, ref = self.offset(pathops.Path(base), grow, thin), pathops.Path(base)
+        for r in rays:
+            out = self.union(out, self.offset(r, 0.0, thin), word)
+            ref = pathops.op(ref, r, pathops.PathOp.UNION)
+        dy = EM_CENTER_Y - (ref.bounds[1] + ref.bounds[3]) / 2
+        return _moved(out, 0, dy), _moved(ref, 0, dy)
+
+    def eye_crossed(self, eye_word, x_word, thin):
+        """`eye_word` (lukin) tachado con la X de `x_word` (ala): la X, centrada en la pupila, se
+        recorta por el borde exterior del ojo para que sus puntas lleguen justo al borde. La pupila
+        se queda, para que se siga leyendo como un ojo. Devuelve (path adelgazado, referencia)."""
+        eye = self.glyph_path(self.words[eye_word])
+        cs = sorted(eye.contours, key=lambda c: -abs(c.area))
+        outer = pathops.Path()
+        cs[0].draw(outer.getPen())
+        px0, py0, px1, py1 = cs[-1].bounds              # la pupila: el contorno más pequeño
+        cx, cy = (px0 + px1) / 2, (py0 + py1) / 2
+        half = max(eye.bounds[2] - eye.bounds[0], eye.bounds[3] - eye.bounds[1]) / 2
+        x, grow = self.piece(x_word, (cx - half, cy - half, cx + half, cy + half))
+        x = pathops.op(self.offset(x, grow, thin), self.offset(outer, 0.0, thin), pathops.PathOp.INTERSECTION)
+        return self.union(self.offset(pathops.Path(eye), 0.0, thin), x, eye_word), eye
 
     def thinned(self, path, thin, stroke=FONT_STROKE):
         """Erosión: al relleno se le resta un trazo en inglete que sigue su propio contorno.
@@ -726,7 +809,7 @@ def layout_json(font: Font) -> str:
         # arriba), caja de la forma corta, caja para la segunda palabra].
         "stackHead": {w: [d, box(r), box(t)] for w, (d, r, t) in sorted(font.stack_head.items())},
         # Centro horizontal de la cabeza (HEAD_WORDS): en los compuestos se centran por ahí.
-        "heads": {w: round(font.head_x(w)) for w in sorted(HEAD_WORDS)},
+        "heads": {w: round(font.head_x(w)) for w in sorted(HEAD_WORDS | STEM_WORDS)},
     }
     return json.dumps(data, indent=1, ensure_ascii=False) + "\n"
 
@@ -897,6 +980,11 @@ def main():
             return expr
         expr = pack_expr(expr, forced)
         name = drawable_name(expr)
+        if name not in written and name in DRAWN_COMPOUNDS:
+            method, margs = DRAWN_COMPOUNDS[name]
+            rasterize_styles(lambda thin: icon_path(
+                font, expr, VIEWPORT, SAFE, drawn=getattr(font, method)(*margs, thin)), name)
+            written[name] = expr
         if name not in written:
             rasterize_styles(lambda thin: icon_path(font, expr, VIEWPORT, SAFE, thin=thin), name)
             written[name] = expr
