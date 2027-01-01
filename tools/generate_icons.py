@@ -105,7 +105,23 @@ DRAWN_COMPOUNDS = {
     "moku_sin": ("rays_around", ("moku", "nimisin")),
     # Un ojo tachado (no ver), que sigue teniendo su pupila.
     "lukin_ala": ("eye_crossed", ("lukin", "ala")),
+    # Fairfax trae mama mama dibujado, con la mama de dentro corrida y montada en el óvalo:
+    # se compone como los demás, en la caja centrada (RECENTER_NEST).
+    "mama_mama": ("nested", ("mama", "mama")),
+    # Madre y padre con los símbolos de femenino y masculino (EXTRA_WORDS).
+    "mama_meli": ("nested", ("mama", "meli2")),
+    "mama_mije": ("nested", ("mama", "mije2")),
+    # El óvalo de wawa tachado con la X de ala hasta su borde, como lukin ala.
+    "wawa_ala": ("ring_crossed", ("wawa", "ala")),
+    # La pata de waso sobre la punta de tawa: una sola figura.
+    "tawa_waso": ("stack_joined", ("tawa", "waso")),
 }
+# Variantes de la fuente que también son palabras del pack (con sus combinaciones): Fairfax las
+# escribe con un número (meli2 = ♀, mije2 = ♂) y no están en los rangos de WORD_RANGES.
+EXTRA_WORDS = ("meli2", "mije2")
+# Contenedores cuya caja de anidar (la aprendida de Fairfax sale corrida) se centra en su hueco:
+# la mama de mama mama se montaba en el óvalo y la X de wawa ala salía torcida.
+RECENTER_NEST = {"mama", "wawa"}
 
 # Combinaciones automáticas: cada una de estas palabras + cualquier otra palabra de la fuente.
 # Si la primera tiene hueco (contenedor), la segunda va dentro; si no, apiladas.
@@ -116,7 +132,9 @@ COMBO_HEADS = [
     "nimi", "kama",
 ]
 # Palabras con hueco que NO quieres anidar automáticamente (se apilan salvo que uses '+').
-NEVER_NEST: set = set()
+# sike: con algo dentro se confunde con ijo; va abajo, como las palabras sin hueco (salvo los
+# compuestos que Fairfax trae dibujados, como sike lili).
+NEVER_NEST: set = {"sike"}
 # Nombres de personas (no son palabras del idioma y confunden en el pack) y te/to, que son las
 # comillas.
 NOT_WORDS = {"itan", "lepeka", "lipamanka", "te", "to"}
@@ -171,6 +189,18 @@ def _bbox(contours):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def _bbox_of(boxes):
+    """Caja que abarca varias cajas (x0, y0, x1, y1)."""
+    return (min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+
+def _inside(inner, outer):
+    """¿La caja `inner` está dentro de `outer`?"""
+    return (inner[0] >= outer[0] and inner[1] >= outer[1]
+            and inner[2] <= outer[2] and inner[3] <= outer[3] and inner != outer)
+
+
 def _offset(c, d):
     """(dx, dy) si el contorno `d` es `c` desplazado; None si no."""
     if len(c) != len(d) or not c:
@@ -215,6 +245,17 @@ class Font:
         self.words = self._read_words()             # palabra -> glifo
         self.tokens = sorted(self.words, key=lambda w: self._cp(w))
         self.nest_box, self.nest_move, self.stack_boxes, self.stack_head = self._learn()
+        for w in RECENTER_NEST & set(self.nest_box):
+            self.nest_box[w] = self._centered_in_hole(w, self.nest_box[w])
+        # Tinta del contenedor dentro de su caja de anidar (el círculo de dentro de sike): se
+        # quita al anidar, si no queda debajo de la otra palabra. Caja [x0, y0, x1, y1] de cada una.
+        self.nest_clear = {}
+        for w, (x0, y0, x1, y1) in self.nest_box.items():
+            boxes = [c.bounds for c in self.container(w).contours
+                     if c.bounds[0] >= x0 - 1 and c.bounds[1] >= y0 - 1
+                     and c.bounds[2] <= x1 + 1 and c.bounds[3] <= y1 + 1]
+            if boxes:
+                self.nest_clear[w] = _bbox_of(boxes)
         self.containers = set(self.nest_box)
         self.unnested = set()                       # compuestos con '+' que se apilaron
         self.suspicious = set()                     # iconos cuyo adelgazado no salió bien
@@ -247,6 +288,10 @@ class Font:
             word = sorted(ns, key=lambda n: (n not in PREFERRED_NAMES, -len(n), n))[0]
             if word not in NOT_WORDS:
                 words[word] = glyph
+        for word in EXTRA_WORDS:                     # meli2, mije2: ligadura con un número
+            g = self.shape(word)
+            if len(g) == 1 and g[0] not in words.values():
+                words[word] = g[0]
         return words
 
     def _cp(self, word):
@@ -429,6 +474,10 @@ class Font:
         """Glifo del contenedor listo para anidar: con las partes que Fairfax desplaza en sus
         compuestos (nest_move) ya desplazadas."""
         p = self.glyph_path(self.words[word])
+        clear = getattr(self, "nest_clear", {}).get(word)    # aún no existe mientras se calcula
+        if clear:
+            x0, y0, x1, y1 = clear
+            p = pathops.op(p, _rect((x0 - 1, y0 - 1, x1 + 1, y1 + 1)), pathops.PathOp.DIFFERENCE)
         if word not in self.nest_move:
             return p
         (x0, y0, x1, y1), dx, dy = self.nest_move[word]
@@ -437,6 +486,16 @@ class Font:
         shifted = pathops.Path()
         inside.draw(TransformPen(shifted.getPen(), (1, 0, 0, 1, dx, dy)))
         return pathops.op(pathops.op(p, r, pathops.PathOp.DIFFERENCE), shifted, pathops.PathOp.UNION)
+
+    def _centered_in_hole(self, word, box):
+        """`box` (mismo tamaño) centrada en el hueco más grande de `word`: el contorno más grande
+        que está dentro de otro (el óvalo de mama, no su círculo; el óvalo de wawa)."""
+        bounds = [c.bounds for c in self.glyph_path(self.words[word]).contours]
+        holes = [b for b in bounds if any(_inside(b, o) for o in bounds)]
+        hx0, hy0, hx1, hy1 = max(holes, key=lambda b: (b[2] - b[0]) * (b[3] - b[1]))
+        w, h = box[2] - box[0], box[3] - box[1]
+        cx, cy = (hx0 + hx1) / 2, (hy0 + hy1) / 2
+        return cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
 
     def piece(self, word, box):
         """Glifo suelto escalado sin deformar dentro de `box`, y cuánto hay que engordarlo por
@@ -601,6 +660,58 @@ class Font:
         x, grow = self.piece(x_word, (cx - half, cy - half, cx + half, cy + half))
         x = pathops.op(self.offset(x, grow, thin), self.offset(outer, 0.0, thin), pathops.PathOp.INTERSECTION)
         return self.union(self.offset(pathops.Path(eye), 0.0, thin), x, eye_word), eye
+
+    def _joined(self, parts, thin, name):
+        """Piezas [(path, grow)] adelgazadas por separado y unidas, y su referencia sin adelgazar."""
+        out = ref = None
+        for p, grow in parts:
+            q, r = self.offset(p, grow, thin), self.grown(p, grow)
+            out = q if out is None else self.union(out, q, name)
+            ref = r if ref is None else pathops.op(ref, r, pathops.PathOp.UNION)
+        return out, ref
+
+    def nested(self, container_word, word, thin):
+        """`word` dentro de `container_word` como en los compuestos automáticos, aunque Fairfax
+        traiga el compuesto dibujado (mama mama) o `word` sea una variante (meli2)."""
+        return self._joined([(self.container(container_word), 0.0),
+                             self.piece(word, self.nest_box[container_word])],
+                            thin, f"{container_word}_{word}")
+
+    def ring_crossed(self, word, x_word, thin):
+        """El anillo de `word` (el óvalo de wawa: el contorno que tiene el hueco más grande)
+        tachado con la X de `x_word` (ala), centrada y recortada por su borde exterior para que
+        las puntas lo toquen, como eye_crossed. Devuelve (path adelgazado, referencia)."""
+        glyph = self.glyph_path(self.words[word])
+        cs = list(glyph.contours)
+        pairs = [(h, o) for h in cs for o in cs if _inside(h.bounds, o.bounds)]
+        _, ring = max(pairs, key=lambda p: abs(p[0].area))
+        outer = pathops.Path()
+        ring.draw(outer.getPen())
+        x0, y0, x1, y1 = ring.bounds
+        cx, cy, half = (x0 + x1) / 2, (y0 + y1) / 2, max(x1 - x0, y1 - y0) / 2
+        x, grow = self.piece(x_word, (cx - half, cy - half, cx + half, cy + half))
+        x = pathops.op(self.offset(x, grow, thin), self.offset(outer, 0.0, thin), pathops.PathOp.INTERSECTION)
+        return self.union(self.offset(pathops.Path(glyph), 0.0, thin), x, word), glyph
+
+    def stack_joined(self, bottom_word, top_word, thin):
+        """Apilado en que el punto más bajo de `top_word` (la pata de waso) se apoya en el más
+        alto de `bottom_word` (la punta de tawa): la de arriba baja y se corre hasta tocarla, un
+        poco solapada para que no quede rendija al adelgazar los extremos. El conjunto se centra
+        en vertical por la tinta. Devuelve (path adelgazado, referencia)."""
+        (pa, ga), (pb, gb) = self.compose_parts(f"{bottom_word}^{top_word}")
+        band = FONT_STROKE / 2
+
+        def tip(p, top):
+            x0, y0, x1, y1 = p.bounds
+            cut = _rect((x0 - 1, y1 - band, x1 + 1, y1 + 1) if top else (x0 - 1, y0 - 1, x1 + 1, y0 + band))
+            b = pathops.op(p, cut, pathops.PathOp.INTERSECTION).bounds
+            return (b[0] + b[2]) / 2, (y1 if top else y0)
+
+        (px, py), (fx, fy) = tip(pa, True), tip(pb, False)
+        pb = _moved(pb, px - fx, py - fy - 2 * thin)
+        out, ref = self._joined([(pa, ga), (pb, gb)], thin, f"{bottom_word}_{top_word}")
+        dy = EM_CENTER_Y - (ref.bounds[1] + ref.bounds[3]) / 2
+        return _moved(out, 0, dy), _moved(ref, 0, dy)
 
     def thinned(self, path, thin, stroke=FONT_STROKE):
         """Erosión: al relleno se le resta un trazo en inglete que sigue su propio contorno.
@@ -803,6 +914,8 @@ def layout_json(font: Font) -> str:
         # Al anidar, la tinta del contenedor dentro de la caja [x0, y0, x1, y1] se desplaza (dx, dy).
         "nestMove": {w: box(r) + [round(dx), round(dy)]
                      for w, (r, dx, dy) in sorted(font.nest_move.items())},
+        # Al anidar, la tinta del contenedor dentro de esta caja se quita (el círculo de dentro de sike).
+        "nestClear": {w: box(b) for w, b in sorted(font.nest_clear.items())},
         "neverNest": sorted(NEVER_NEST),     # tienen hueco pero solo anidan con '+'
         "stack": [box(font.stack_boxes[0]), box(font.stack_boxes[1])],
         # Forma corta abajo de los apilados: [compuesto de Fairfax del que se recorta (palabra de

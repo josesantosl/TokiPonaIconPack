@@ -29,6 +29,8 @@ class SitelenLayout(
      * de la palabra de dentro): la tinta dentro de la caja se mueve (dx, dy).
      */
     val nestMove: Map<String, NestMove> = emptyMap(),
+    /** Contenedor -> caja cuya tinta se quita al anidar (el círculo de dentro de sike). */
+    val nestClear: Map<String, RectF> = emptyMap(),
     /** Cajas de un apilado: abajo la primera palabra, arriba la segunda. */
     val stackBottom: RectF,
     val stackTop: RectF,
@@ -75,6 +77,9 @@ class SitelenLayout(
                     NestMove(box(a), a.getDouble(4).toFloat(), a.getDouble(5).toFloat())
                 }
             }.orEmpty()
+            val nestClear = json.optJSONObject("nestClear")?.let { o ->
+                o.keys().asSequence().associateWith { box(o.getJSONArray(it)) }
+            }.orEmpty()
             val stackHead = json.optJSONObject("stackHead")?.let { o ->
                 o.keys().asSequence().associateWith { w ->
                     val a = o.getJSONArray(w)
@@ -93,6 +98,7 @@ class SitelenLayout(
                 nest = nest,
                 neverNest = neverNest,
                 nestMove = nestMove,
+                nestClear = nestClear,
                 stackBottom = box(stack.getJSONArray(0)),
                 stackTop = box(stack.getJSONArray(1)),
                 stackHead = stackHead,

@@ -238,6 +238,8 @@
     <item drawable="wa" />
     <item drawable="wuwojiti" />
     <item drawable="yupekosi" />
+    <item drawable="meli2" />
+    <item drawable="mije2" />
     <category title="nimi tu (compounds)" />
     <item drawable="ilo_toki" />
     <item drawable="ilo_sitelen" />
@@ -373,6 +375,32 @@
     <item drawable="pan_suwi" />
     <item drawable="pana_pona" />
     <item drawable="pana_sona" />
+    <item drawable="mama_mama" />
+    <item drawable="mama_meli" />
+    <item drawable="mama_mije" />
+    <item drawable="mi_pakala" />
+    <item drawable="mi_tawa" />
+    <item drawable="ona_sama" />
+    <item drawable="sike_kon" />
+    <item drawable="sike_lili" />
+    <item drawable="sike_mama" />
+    <item drawable="supa_lape" />
+    <item drawable="supa_moku" />
+    <item drawable="supa_monsi" />
+    <item drawable="tawa_anpa" />
+    <item drawable="tawa_insa" />
+    <item drawable="tawa_pona" />
+    <item drawable="tawa_sewi" />
+    <item drawable="tawa_sike" />
+    <item drawable="tawa_sinpin" />
+    <item drawable="tawa_waso" />
+    <item drawable="tawa_wawa" />
+    <item drawable="wawa_ala" />
+    <item drawable="weka_sona" />
+    <item drawable="wile_ala" />
+    <item drawable="wile_moku" />
+    <item drawable="wile_sona" />
+    <item drawable="mama_tonsi" />
     <item drawable="sona_ala" />
     <item drawable="sona_ala_2" />
     <category title="ilo …" />
@@ -537,6 +565,8 @@
     <item drawable="ilo_wa" />
     <item drawable="ilo_wuwojiti" />
     <item drawable="ilo_yupekosi" />
+    <item drawable="ilo_meli2" />
+    <item drawable="ilo_mije2" />
     <category title="tomo …" />
     <item drawable="tomo_a" />
     <item drawable="tomo_akesi" />
@@ -699,6 +729,8 @@
     <item drawable="tomo_wa" />
     <item drawable="tomo_wuwojiti" />
     <item drawable="tomo_yupekosi" />
+    <item drawable="tomo_meli2" />
+    <item drawable="tomo_mije2" />
     <category title="lipu …" />
     <item drawable="lipu_a" />
     <item drawable="lipu_akesi" />
@@ -861,6 +893,8 @@
     <item drawable="lipu_wa" />
     <item drawable="lipu_wuwojiti" />
     <item drawable="lipu_yupekosi" />
+    <item drawable="lipu_meli2" />
+    <item drawable="lipu_mije2" />
     <category title="jan …" />
     <item drawable="jan_a" />
     <item drawable="jan_akesi" />
@@ -1023,6 +1057,8 @@
     <item drawable="jan_wa" />
     <item drawable="jan_wuwojiti" />
     <item drawable="jan_yupekosi" />
+    <item drawable="jan_meli2" />
+    <item drawable="jan_mije2" />
     <category title="sitelen …" />
     <item drawable="sitelen_a" />
     <item drawable="sitelen_akesi" />
@@ -1185,6 +1221,8 @@
     <item drawable="sitelen_wa" />
     <item drawable="sitelen_wuwojiti" />
     <item drawable="sitelen_yupekosi" />
+    <item drawable="sitelen_meli2" />
+    <item drawable="sitelen_mije2" />
     <category title="toki …" />
     <item drawable="toki_a" />
     <item drawable="toki_akesi" />
@@ -1347,6 +1385,8 @@
     <item drawable="toki_wa" />
     <item drawable="toki_wuwojiti" />
     <item drawable="toki_yupekosi" />
+    <item drawable="toki_meli2" />
+    <item drawable="toki_mije2" />
     <category title="poki …" />
     <item drawable="poki_a" />
     <item drawable="poki_akesi" />
@@ -1509,6 +1549,8 @@
     <item drawable="poki_wa" />
     <item drawable="poki_wuwojiti" />
     <item drawable="poki_yupekosi" />
+    <item drawable="poki_meli2" />
+    <item drawable="poki_mije2" />
     <category title="ma …" />
     <item drawable="ma_a" />
     <item drawable="ma_akesi" />
@@ -1671,6 +1713,8 @@
     <item drawable="ma_wa" />
     <item drawable="ma_wuwojiti" />
     <item drawable="ma_yupekosi" />
+    <item drawable="ma_meli2" />
+    <item drawable="ma_mije2" />
     <category title="kalama …" />
     <item drawable="kalama_a" />
     <item drawable="kalama_akesi" />
@@ -1833,6 +1877,8 @@
     <item drawable="kalama_wa" />
     <item drawable="kalama_wuwojiti" />
     <item drawable="kalama_yupekosi" />
+    <item drawable="kalama_meli2" />
+    <item drawable="kalama_mije2" />
     <category title="musi …" />
     <item drawable="musi_a" />
     <item drawable="musi_akesi" />
@@ -1995,6 +2041,8 @@
     <item drawable="musi_wa" />
     <item drawable="musi_wuwojiti" />
     <item drawable="musi_yupekosi" />
+    <item drawable="musi_meli2" />
+    <item drawable="musi_mije2" />
     <category title="esun …" />
     <item drawable="esun_a" />
     <item drawable="esun_akesi" />
@@ -2157,6 +2205,8 @@
     <item drawable="esun_wa" />
     <item drawable="esun_wuwojiti" />
     <item drawable="esun_yupekosi" />
+    <item drawable="esun_meli2" />
+    <item drawable="esun_mije2" />
     <category title="mani …" />
     <item drawable="mani_a" />
     <item drawable="mani_akesi" />
@@ -2319,6 +2369,8 @@
     <item drawable="mani_wa" />
     <item drawable="mani_wuwojiti" />
     <item drawable="mani_yupekosi" />
+    <item drawable="mani_meli2" />
+    <item drawable="mani_mije2" />
     <category title="nasin …" />
     <item drawable="nasin_a" />
     <item drawable="nasin_akesi" />
@@ -2481,6 +2533,8 @@
     <item drawable="nasin_wa" />
     <item drawable="nasin_wuwojiti" />
     <item drawable="nasin_yupekosi" />
+    <item drawable="nasin_meli2" />
+    <item drawable="nasin_mije2" />
     <category title="tenpo …" />
     <item drawable="tenpo_a" />
     <item drawable="tenpo_akesi" />
@@ -2643,6 +2697,8 @@
     <item drawable="tenpo_wa" />
     <item drawable="tenpo_wuwojiti" />
     <item drawable="tenpo_yupekosi" />
+    <item drawable="tenpo_meli2" />
+    <item drawable="tenpo_mije2" />
     <category title="kulupu …" />
     <item drawable="kulupu_a" />
     <item drawable="kulupu_akesi" />
@@ -2805,6 +2861,8 @@
     <item drawable="kulupu_wa" />
     <item drawable="kulupu_wuwojiti" />
     <item drawable="kulupu_yupekosi" />
+    <item drawable="kulupu_meli2" />
+    <item drawable="kulupu_mije2" />
     <category title="pilin …" />
     <item drawable="pilin_a" />
     <item drawable="pilin_akesi" />
@@ -2967,6 +3025,8 @@
     <item drawable="pilin_wa" />
     <item drawable="pilin_wuwojiti" />
     <item drawable="pilin_yupekosi" />
+    <item drawable="pilin_meli2" />
+    <item drawable="pilin_mije2" />
     <category title="lawa …" />
     <item drawable="lawa_a" />
     <item drawable="lawa_akesi" />
@@ -3129,6 +3189,8 @@
     <item drawable="lawa_wa" />
     <item drawable="lawa_wuwojiti" />
     <item drawable="lawa_yupekosi" />
+    <item drawable="lawa_meli2" />
+    <item drawable="lawa_mije2" />
     <category title="sona …" />
     <item drawable="sona_a" />
     <item drawable="sona_akesi" />
@@ -3291,6 +3353,8 @@
     <item drawable="sona_wa" />
     <item drawable="sona_wuwojiti" />
     <item drawable="sona_yupekosi" />
+    <item drawable="sona_meli2" />
+    <item drawable="sona_mije2" />
     <category title="telo …" />
     <item drawable="telo_a" />
     <item drawable="telo_akesi" />
@@ -3453,6 +3517,8 @@
     <item drawable="telo_wa" />
     <item drawable="telo_wuwojiti" />
     <item drawable="telo_yupekosi" />
+    <item drawable="telo_meli2" />
+    <item drawable="telo_mije2" />
     <category title="moku …" />
     <item drawable="moku_a" />
     <item drawable="moku_akesi" />
@@ -3615,6 +3681,8 @@
     <item drawable="moku_wa" />
     <item drawable="moku_wuwojiti" />
     <item drawable="moku_yupekosi" />
+    <item drawable="moku_meli2" />
+    <item drawable="moku_mije2" />
     <category title="nimi …" />
     <item drawable="nimi_a" />
     <item drawable="nimi_akesi" />
@@ -3777,6 +3845,8 @@
     <item drawable="nimi_wa" />
     <item drawable="nimi_wuwojiti" />
     <item drawable="nimi_yupekosi" />
+    <item drawable="nimi_meli2" />
+    <item drawable="nimi_mije2" />
     <category title="kama …" />
     <item drawable="kama_a" />
     <item drawable="kama_akesi" />
@@ -3939,4 +4009,6 @@
     <item drawable="kama_wa" />
     <item drawable="kama_wuwojiti" />
     <item drawable="kama_yupekosi" />
+    <item drawable="kama_meli2" />
+    <item drawable="kama_mije2" />
 </resources>

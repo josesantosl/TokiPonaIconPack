@@ -144,6 +144,12 @@ class GlyphRenderer(context: Context) {
      */
     private fun container(word: String, char: String): Path {
         val p = textPath(char)
+        layout.nestClear[word]?.let { c ->
+            // Como en el pack: fuera la tinta que queda dentro del hueco (el círculo de sike).
+            p.op(Path().apply {
+                addRect(c.left - 1, -c.bottom - 1, c.right + 1, -c.top + 1, Path.Direction.CW)
+            }, Path.Op.DIFFERENCE)
+        }
         val move = layout.nestMove[word] ?: return p
         // La caja, con la y hacia abajo como el trazado del texto (y un margen de 1 unidad).
         val r = Path().apply {
