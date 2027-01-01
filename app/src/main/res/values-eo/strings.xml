@@ -4,6 +4,8 @@
 
     <string name="credits_title">Kreditoj kaj permesiloj</string>
     <string name="credits_body_fairfax">Ĉiuj glifoj de sitelen pona en ĉi tiu aplikaĵo kaj en la piktogramaro venas el la tiparo Fairfax HD de Kreative Software (Rebecca Bettencourt, jan Lepeka), laŭ la permesilo SIL Open Font License. Kunmetaĵoj, kiujn la tiparo ne havas, estas kunmetitaj laŭ ĝiaj propraj.</string>
+    <string name="credits_body_linku">Longe premu piktogramon por vidi, kion signifas ĝiaj vortoj. Difinoj el sona Linku (kontribuantoj de lipu Linku), laŭ la permesilo Creative Commons Atribuite-Samkondiĉe 4.0.</string>
+    <string name="credits_body_compounds">La tradukoj de kunmetitaj vortoj (ilo toki = telefono…) estas niaj, kun la publika listo de oftaj kunmetaĵoj kaj iliaj tradukoj de Sonja Lang kiel referenco.</string>
     <string name="credits_license_note">La permesilo de la tiparo estas montrata en sia originala lingvo (la angla).</string>
 
     <string name="expr_invalid">Nekonata vorto aŭ kunmetaĵo</string>

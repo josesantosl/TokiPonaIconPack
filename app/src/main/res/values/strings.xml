@@ -8,6 +8,8 @@
     <string name="made_by" translatable="false">Made by</string>
     <string name="credits_title">Credits and licenses</string>
     <string name="credits_body_fairfax">All sitelen pona glyphs in this app and in the icon pack come from the Fairfax HD font by Kreative Software (Rebecca Bettencourt, jan Lepeka), under the SIL Open Font License. Compounds the font doesn’t include are composed following its own.</string>
+    <string name="credits_body_linku">Long-press an icon to see what its words mean. Definitions from sona Linku (lipu Linku contributors), under the Creative Commons Attribution-ShareAlike 4.0 license.</string>
+    <string name="credits_body_compounds">Translations of compound words (ilo toki = phone…) are our own, using Sonja Lang’s public list of common compounds and their translations as a reference.</string>
     <string name="credits_license_note">The font license is shown in its original language (English).</string>
 
     <string name="expr_invalid">Unknown word or compound</string>

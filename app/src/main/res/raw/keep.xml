@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Los launchers (y PackIcons) buscan los iconos por nombre: que el shrinker no los quite. -->
+<!-- Los launchers (y PackIcons) buscan los iconos por nombre: que el shrinker no los quite.
+     Las glosas (gloss_<palabra>) también se buscan por nombre, en Glosses. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@drawable/*,@xml/appfilter,@xml/drawable" />
+    tools:keep="@drawable/*,@xml/appfilter,@xml/drawable,@string/gloss_*" />

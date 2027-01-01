@@ -1,0 +1,12 @@
+Word definitions: sona Linku (https://linku.la, https://github.com/lipu-linku/sona),
+by the lipu Linku contributors.
+
+Licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+license (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: only the "definition" field of the words used by this icon pack, in
+English, Spanish, French, Italian and Esperanto; whitespace normalized. These
+adapted definitions are distributed under the same license.
+
+The material is provided as-is, without warranties of any kind (see Section 5
+of the license).

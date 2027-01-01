@@ -4,6 +4,8 @@
 
     <string name="credits_title">Crédits et licences</string>
     <string name="credits_body_fairfax">Tous les glyphes de sitelen pona de cette app et du pack d’icônes proviennent de la police Fairfax HD de Kreative Software (Rebecca Bettencourt, jan Lepeka), sous licence SIL Open Font License. Les composés que la police n’inclut pas sont composés d’après les siens.</string>
+    <string name="credits_body_linku">Appuyez longuement sur une icône pour voir ce que signifient ses mots. Définitions de sona Linku (contributeurs de lipu Linku), sous licence Creative Commons Attribution - Partage dans les mêmes conditions 4.0.</string>
+    <string name="credits_body_compounds">Les traductions des mots composés (ilo toki = téléphone…) sont les nôtres, avec la liste publique des composés courants et de leurs traductions de Sonja Lang comme référence.</string>
     <string name="credits_license_note">La licence de la police est affichée dans sa langue d’origine (anglais).</string>
 
     <string name="expr_invalid">Mot ou composé inconnu</string>

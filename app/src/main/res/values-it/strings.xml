@@ -4,6 +4,8 @@
 
     <string name="credits_title">Crediti e licenze</string>
     <string name="credits_body_fairfax">Tutti i glifi di sitelen pona di questa app e del pacchetto di icone provengono dal font Fairfax HD di Kreative Software (Rebecca Bettencourt, jan Lepeka), con licenza SIL Open Font License. I composti che il font non include sono composti seguendo i suoi.</string>
+    <string name="credits_body_linku">Tieni premuta un’icona per vedere cosa significano le sue parole. Definizioni di sona Linku (collaboratori di lipu Linku), con licenza Creative Commons Attribuzione - Condividi allo stesso modo 4.0.</string>
+    <string name="credits_body_compounds">Le traduzioni delle parole composte (ilo toki = telefono…) sono nostre, con l’elenco pubblico dei composti comuni e delle loro traduzioni di Sonja Lang come riferimento.</string>
     <string name="credits_license_note">La licenza del font è mostrata nella sua lingua originale (inglese).</string>
 
     <string name="expr_invalid">Parola o composto sconosciuto</string>

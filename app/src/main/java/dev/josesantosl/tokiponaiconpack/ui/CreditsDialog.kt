@@ -19,8 +19,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import dev.josesantosl.tokiponaiconpack.R
 
-/** Una fuente usada por la app: texto, enlace y licencia (literal, de assets/licenses/). */
-private data class FontCredit(val body: Int, val url: String, val urlLabel: String, val licenseAsset: String)
+/** Una fuente usada por la app: texto, enlace y licencia (literal, de assets/licenses/; null = sin licencia). */
+private data class FontCredit(val body: Int, val url: String, val urlLabel: String, val licenseAsset: String?)
 
 private val FONTS = listOf(
     // Todos los glifos: icon pack y editor (y los compuestos que se componen con ella).
@@ -29,6 +29,20 @@ private val FONTS = listOf(
         "https://www.kreativekorp.com/software/fonts/fairfaxhd/",
         "kreativekorp.com/software/fonts/fairfaxhd",
         "licenses/fairfax-hd.txt",
+    ),
+    // No es una fuente: las glosas de la pulsación larga (tools/generate_glosses.py).
+    FontCredit(
+        R.string.credits_body_linku,
+        "https://linku.la",
+        "linku.la",
+        "licenses/linku.txt",
+    ),
+    // Referencia para las traducciones propias de compuestos; pide un enlace, sin licencia.
+    FontCredit(
+        R.string.credits_body_compounds,
+        "https://tokipona.org/compounds.txt",
+        "tokipona.org/compounds.txt",
+        null,
     ),
 )
 
@@ -39,8 +53,9 @@ fun CreditsDialog(onDismiss: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     val licenses = remember {
         FONTS.associateWith { f ->
-            runCatching { context.assets.open(f.licenseAsset).bufferedReader().use { it.readText() } }
-                .getOrDefault("")
+            f.licenseAsset?.let { asset ->
+                runCatching { context.assets.open(asset).bufferedReader().use { it.readText() } }.getOrNull()
+            }.orEmpty()
         }
     }
 
@@ -63,7 +78,7 @@ fun CreditsDialog(onDismiss: () -> Unit) {
                     stringResource(R.string.credits_license_note),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                FONTS.forEach { f ->
+                FONTS.filter { !licenses[it].isNullOrEmpty() }.forEach { f ->
                     Text(
                         licenses[f].orEmpty(),
                         style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
