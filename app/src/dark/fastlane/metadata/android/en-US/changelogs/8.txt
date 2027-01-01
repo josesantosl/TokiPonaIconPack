@@ -1,0 +1,1 @@
+• Editor: a small visual guide under the text field shows what + and - do (lipu, lili, lipu+lili, lipu-lili). Tap an example to try it
